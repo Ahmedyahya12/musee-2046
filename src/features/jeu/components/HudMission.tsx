@@ -70,7 +70,7 @@ export function HudMission() {
         </span>
       </button>
       <div id={ID_LISTE_MISSION} hidden={!ouvert}>
-        <ListeObjectifs compacte pastilles sallesCliquables />
+        <ListeObjectifs compacte pastilles />
       </div>
     </Vitre>
   );

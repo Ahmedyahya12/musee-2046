@@ -4,49 +4,45 @@ import { FUTUR } from "@/lib/oeuvres";
 import { SALLES } from "@/lib/salles";
 import type { Salle } from "@/lib/types";
 import { useMusee, type EtatMusee } from "@/store";
-import { ORDRE_SALLES, standsDe, useObjectifs, vuesDans } from "../lib/objectifs";
+import {
+  NOMS_COURTS,
+  ORDRE_SALLES,
+  premierStandNonVisite,
+  standsDe,
+  useObjectifs,
+  vuesDans,
+} from "../lib/objectifs";
 import { estMobile, replierMission } from "../lib/panneau";
-
-/**
- * Noms courts des salles sur les pastilles (écran de départ, Mission, Menu) : deux lignes de
- * pastilles au plus dans le panneau. Le nom complet reste dans aria-label et title.
- */
-const NOMS_COURTS: Record<Salle, string> = {
-  numerique: "Numérique",
-  sante: "Santé",
-  environnement: "Environnement",
-  espace: "Espace",
-  education: "Éducation",
-};
 
 /** Œuvres vues par salle (dans l'ordre de ORDRE_SALLES), en une chaîne : pas de re-rendu inutile */
 const vuesTexte = (s: EtatMusee) =>
   ORDRE_SALLES.map((salle) => (s.missionCommencee ? vuesDans(s, salle) : 0)).join(",");
 
+/** Choix de salle de l'écran de départ : sélection locale, sans fermer l'écran ni lancer la mission */
+export type ChoixSalle = { choisie: Salle | null; onChoisir: (salle: Salle | null) => void };
+
+type PropsPastilles = {
+  /** Salle sélectionnée (aria-pressed) */
+  choisie: Salle | null;
+  /** Clic sur une salle non complète */
+  onChoisir: (salle: Salle) => void;
+  /** Phrase au-dessus des pastilles */
+  intro: string;
+  /** Fin de l'aria-label : ce que fait le clic */
+  action: string;
+};
+
 /**
  * V2 (phase 1) : objectif « Visiter toutes les œuvres d'une salle » = N'IMPORTE QUELLE salle.
- * Toutes les salles en pastilles avec leur progression (« Santé 1/3 »), même texte partout.
- * - `cliquables` (panneau Mission, Menu) : une pastille mène au premier stand non visité de la salle
- *   (la salle est aussi choisie : ses stands s'illuminent, le guide la suit) ;
- * - sinon (écran de départ) : lecture seule, seul « Commencer la mission » lance la mission.
+ * Toutes les salles en pastilles avec leur progression (« Santé 1/3 »), noms courts partout.
+ * Une salle complète n'est pas cliquable (style terminé, « salle complète » lu).
  */
-function PastillesSalles({ cliquables }: { cliquables: boolean }) {
+function PastillesSalles({ choisie, onChoisir, intro, action }: PropsPastilles) {
   const vues = useMusee(vuesTexte).split(",").map(Number);
-  // Salle choisie (celle que suit le guide et dont l'arche s'illumine en 3D)
-  const choisie = useMusee((s) => (s.missionCommencee && s.pavillon !== "libre" ? s.pavillon : null));
-  const aller = (salle: Salle) => {
-    const etat = useMusee.getState();
-    const prochain = standsDe(salle).find((o) => !etat.standsVisites.includes(o.id));
-    if (!prochain) return;
-    etat.choisirPavillon(salle);
-    etat.viser(prochain.id);
-    // Mobile : la feuille Mission se replie pour laisser voir le chemin jusqu'au stand
-    if (estMobile()) replierMission();
-  };
 
   return (
     <div className="flex flex-col">
-      <span className="text-encre-douce text-sm">N&apos;importe quelle salle :</span>
+      <span className="text-encre-douce text-sm">{intro}</span>
       <ul aria-label="Progression par salle" className="m-0 flex list-none flex-wrap gap-x-1 p-0">
         {ORDRE_SALLES.map((salle, i) => {
           const total = standsDe(salle).length;
@@ -62,9 +58,8 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
             : selectionnee
               ? `border-[3px] border-encre ${SALLES[salle].classeFond} text-encre`
               : "border-2 border-ligne bg-sable-clair text-encre";
-          const cliquable = cliquables && !complete;
           // Survol discret, seulement sur une pastille cliquable (le bouton porte la classe `group`)
-          const survol = !cliquable
+          const survol = complete
             ? ""
             : selectionnee
               ? "group-hover:shadow-vitre-sm"
@@ -87,31 +82,53 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
           );
           return (
             <li key={salle}>
-              {cliquable ? (
+              {complete ? (
+                <span title={SALLES[salle].nom} className="inline-flex min-h-11 cursor-default items-center">
+                  {contenu}
+                  <span className="sr-only"> : salle complète{selectionnee ? " (salle choisie)" : ""}</span>
+                </span>
+              ) : (
                 <button
                   type="button"
                   aria-pressed={selectionnee}
                   title={SALLES[salle].nom}
-                  onClick={() => aller(salle)}
-                  aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. Aller à la prochaine œuvre de cette salle`}
+                  aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. ${action}`}
+                  onClick={() => onChoisir(salle)}
                   className="group inline-flex min-h-11 cursor-pointer items-center rounded-full"
                 >
                   {contenu}
                 </button>
-              ) : (
-                <span title={SALLES[salle].nom} className="inline-flex min-h-11 cursor-default items-center">
-                  {contenu}
-                  <span className="sr-only">
-                    {complete ? " : salle complète" : ""}
-                    {selectionnee ? " (salle choisie)" : ""}
-                  </span>
-                </span>
               )}
             </li>
           );
         })}
       </ul>
     </div>
+  );
+}
+
+/**
+ * Panneau Mission et Menu : la salle choisie est celle du store (suivie par le guide, arche en 3D).
+ * Un clic la choisit et mène la caméra à son premier stand non visité (progression gardée).
+ */
+function PastillesSallesMission() {
+  const choisie = useMusee((s) => (s.missionCommencee && s.pavillon !== "libre" ? s.pavillon : null));
+  const aller = (salle: Salle) => {
+    const etat = useMusee.getState();
+    const prochain = premierStandNonVisite(etat, salle);
+    if (!prochain) return;
+    etat.choisirPavillon(salle);
+    etat.viser(prochain.id);
+    // Mobile : la feuille Mission se replie pour laisser voir le chemin jusqu'au stand
+    if (estMobile()) replierMission();
+  };
+  return (
+    <PastillesSalles
+      choisie={choisie}
+      onChoisir={aller}
+      intro="N'importe quelle salle :"
+      action="Aller à la prochaine œuvre de cette salle"
+    />
   );
 }
 
@@ -163,11 +180,14 @@ type Props = {
   compacte?: boolean;
   /** Pastilles des souvenirs (années) sous l'objectif « souvenirs » (panneau Mission) */
   pastilles?: boolean;
-  /** Pastilles de salles cliquables (panneau Mission, Menu) ; lecture seule sur l'écran de départ */
-  sallesCliquables?: boolean;
+  /**
+   * Écran de départ : choix local de la première salle (sans fermer l'écran ni lancer la mission).
+   * Sans lui (panneau Mission, Menu) : salle du store, un clic mène à son premier stand non visité.
+   */
+  choixDepart?: ChoixSalle;
 };
 
-export function ListeObjectifs({ compacte = false, pastilles = false, sallesCliquables = false }: Props) {
+export function ListeObjectifs({ compacte = false, pastilles = false, choixDepart }: Props) {
   const objectifs = useObjectifs();
   return (
     <ul className={`m-0 flex list-none flex-col p-0 ${compacte ? "gap-1 text-sm" : "gap-2 text-base"}`}>
@@ -184,7 +204,19 @@ export function ListeObjectifs({ compacte = false, pastilles = false, sallesCliq
             {o.detail ? <span className="font-chiffre text-encre-douce"> · {o.detail}</span> : null}
             <span className="sr-only">{o.fait ? " : fait" : " : à faire"}</span>
             {pastilles && o.id === "souvenirs" ? <PastillesSouvenirs /> : null}
-            {o.id === "pavillon" ? <PastillesSalles cliquables={sallesCliquables} /> : null}
+            {o.id === "pavillon" ? (
+              choixDepart ? (
+                <PastillesSalles
+                  choisie={choixDepart.choisie}
+                  // Nouveau clic sur la salle choisie : retour à la visite libre
+                  onChoisir={(salle) => choixDepart.onChoisir(salle === choixDepart.choisie ? null : salle)}
+                  intro="Choisissez votre première salle (vous pourrez en changer)"
+                  action="Choisir cette salle"
+                />
+              ) : (
+                <PastillesSallesMission />
+              )
+            ) : null}
           </div>
         </li>
       ))}

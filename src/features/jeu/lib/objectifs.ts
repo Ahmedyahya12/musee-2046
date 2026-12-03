@@ -13,6 +13,22 @@ export const standsDe = (salle: Salle) => OEUVRES.filter((o) => o.salle === sall
 export const salleComplete = (etat: EtatMusee, salle: Salle) =>
   standsDe(salle).every((o) => etat.standsVisites.includes(o.id));
 
+/** Premier stand non visité d'une salle (ordre du chemin), ou undefined si la salle est complète */
+export const premierStandNonVisite = (etat: EtatMusee, salle: Salle) =>
+  standsDe(salle).find((o) => !etat.standsVisites.includes(o.id));
+
+/**
+ * Noms courts des salles sur les pastilles et le bouton de départ (écran de départ, Mission, Menu).
+ * Le nom complet (SALLES[salle].nom) reste dans aria-label et title.
+ */
+export const NOMS_COURTS: Record<Salle, string> = {
+  numerique: "Numérique",
+  sante: "Santé",
+  environnement: "Environnement",
+  espace: "Espace",
+  education: "Éducation",
+};
+
 /** Œuvres d'une salle déjà vues (cartel ouvert) pendant la mission */
 export const vuesDans = (etat: EtatMusee, salle: Salle) =>
   standsDe(salle).filter((o) => etat.standsVisites.includes(o.id)).length;

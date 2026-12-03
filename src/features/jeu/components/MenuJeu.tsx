@@ -23,7 +23,7 @@ export function MenuJeu() {
         </h3>
         <p className="font-chiffre font-bold">{score} pts</p>
       </div>
-      <ListeObjectifs compacte sallesCliquables />
+      <ListeObjectifs compacte />
       <Bouton variante="secondaire" onClick={() => useMusee.getState().ouvrirEcranMission(true)}>
         {commencee ? "Revoir la mission" : "Commencer la mission"}
       </Bouton>
