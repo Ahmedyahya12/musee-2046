@@ -13,6 +13,7 @@ let depliageInitialFait = false;
 
 /**
  * J1 : panneau « Mission » à gauche (place du cartel : 4 vitres maximum), REPLIABLE (▾).
+ * V2 (phase 3) : sous « Mode simple » (top-40) et assez étroit pour ne jamais toucher l'avatar.
  * Score et temps sont dans la pastille du haut.
  * V2 (phase 1) : l'état déplié vit dans le store (Mission, cartel et Menu exclusifs).
  * - Ordinateur (≥ 640 px) : disposition inchangée, en-tête « Mission x/4 ▾ » toujours visible.
@@ -53,7 +54,7 @@ export function HudMission() {
     <Vitre
       as="section"
       aria-label="Mission"
-      className={`pointer-events-auto flex flex-col gap-2 px-4 py-2 max-sm:order-last max-sm:max-h-[45svh] max-sm:overflow-y-auto sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-27rem))] sm:w-80 sm:overflow-y-auto sm:p-4 lg:w-[28rem] ${ouvert ? "" : "max-sm:hidden"}`}
+      className={`pointer-events-auto flex flex-col gap-2 px-4 py-2 max-sm:order-last max-sm:max-h-[45svh] max-sm:overflow-y-auto sm:absolute sm:top-40 sm:left-8 sm:max-h-[min(var(--panneau-hauteur,100svh),max(12rem,calc(100svh-28rem)))] sm:w-[19rem] sm:overflow-y-auto sm:p-4 lg:w-96 xl:w-[28rem] ${ouvert ? "" : "max-sm:hidden"}`}
     >
       <button
         id={ID_ENTETE_MISSION}

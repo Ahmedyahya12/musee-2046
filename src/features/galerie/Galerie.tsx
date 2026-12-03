@@ -34,6 +34,9 @@ const MARGE_FICHE = 12;
 const HAUTEUR_MIN_FICHE = 160;
 /** Flèches de déplacement du mode jeu (features/jeu/CommandesMarche), repérées par leur rôle */
 const SELECTEUR_FLECHES = '[role="group"][aria-label="Se déplacer"]';
+/** Panneaux de gauche (Mission de features/jeu, ou fiche) et ce qui peut se trouver dessous (bulle et avatar du jeu) */
+const SELECTEUR_PANNEAUX = 'section[aria-label="Mission"], section[aria-labelledby="titre-cartel"]';
+const SELECTEURS_SOUS_PANNEAU = ".jeu-bulle, .jeu-avatar";
 
 /**
  * Sprint 10 (lot 2) : morceaux d'interface du mini-jeu (features/jeu), assemblés par la page.
@@ -165,6 +168,20 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
       const bas = Math.min(fleches, b.getBoundingClientRect().top) - MARGE_FICHE;
       c.style.setProperty("--fiche-haut", `${Math.round(haut)}px`);
       c.style.setProperty("--fiche-hauteur", `${Math.max(HAUTEUR_MIN_FICHE, Math.round(bas - haut))}px`);
+      // Panneau de gauche (Mission, ou fiche sous 1024 px) : il s'arrête au-dessus de la bulle du guide
+      // et de l'avatar quand ils sont sous lui (tablette : l'avatar est large) ; il défile au besoin
+      const panneau = c.querySelector(SELECTEUR_PANNEAUX)?.getBoundingClientRect();
+      if (panneau) {
+        const obstacles = [...c.querySelectorAll(SELECTEURS_SOUS_PANNEAU)]
+          .map((e) => e.getBoundingClientRect())
+          .filter((r) => r.width > 0 && r.left < panneau.right && r.top > panneau.top);
+        const basPanneau =
+          Math.min(b.getBoundingClientRect().top, ...obstacles.map((r) => r.top)) - MARGE_FICHE;
+        c.style.setProperty(
+          "--panneau-hauteur",
+          `${Math.max(HAUTEUR_MIN_FICHE, Math.round(basPanneau - panneau.top))}px`,
+        );
+      }
     };
     mesurer();
     const observateur = new ResizeObserver(mesurer);
@@ -172,7 +189,8 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
     observateur.observe(d);
     // À l'ouverture d'une fiche : les flèches ont pu apparaître (mission commencée) depuis la mesure
     const desabonner = useMusee.subscribe((etat, avant) => {
-      if (etat.oeuvreOuverte && !avant.oeuvreOuverte) mesurer();
+      if (etat.oeuvreOuverte !== avant.oeuvreOuverte || etat.missionDepliee !== avant.missionDepliee)
+        requestAnimationFrame(mesurer);
     });
     return () => {
       observateur.disconnect();
@@ -233,7 +251,10 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
           </div>
         </header>
 
-        <div className="flex flex-1 flex-col items-center gap-2">
+        {/* Messages (Porte, Bravo, souvenir). V2 (phase 3) : jamais sur un panneau. 640-1023 px : à droite
+            de la Mission / de la fiche (pl-84) ; dès 1024 px : en haut au centre, entre le logo et
+            l'année (la Mission est à gauche, la fiche à droite) */}
+        <div className="flex flex-1 flex-col items-center gap-2 sm:pl-84 lg:absolute lg:top-8 lg:left-1/2 lg:w-[min(28rem,calc(100vw-37rem))] lg:-translate-x-1/2 lg:pl-0">
           <MessagePorte />
           <ToastSouvenir />
         </div>

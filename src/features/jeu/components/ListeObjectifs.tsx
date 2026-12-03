@@ -42,6 +42,7 @@ type PropsPastilles = {
  * - CHOISIE (une seule) : fond plein de la couleur de la salle, bordure encre épaisse, mot « choisie » ;
  * - TERMINÉE : fond clair, bordure fine, « ✓ », texte normal (jamais de fond foncé) ;
  * - À FAIRE : bordure moyenne, fond sable.
+ * Les pastilles prennent toute la largeur (sous la coche aussi) : 3 lignes au plus, dès 360 px.
  * Au-dessus : « Salle choisie : Santé (1/3) ». Objectif atteint : une ligne « ✓ Salle X entièrement
  * visitée » et « Voir les salles » pour les réafficher.
  */
@@ -95,7 +96,7 @@ function PastillesSalles({ choisie, onChoisir, consigne, action, objectifFait = 
           <ul
             id={idListe}
             aria-label="Progression par salle"
-            className="m-0 flex list-none flex-wrap gap-x-0.5 p-0"
+            className="m-0 -ml-7 flex list-none flex-wrap gap-x-0.5 p-0"
           >
             {ORDRE_SALLES.map((salle) => {
               const { n, total } = progression(salle);
@@ -128,7 +129,7 @@ function PastillesSalles({ choisie, onChoisir, consigne, action, objectifFait = 
                     {n}/{total}
                   </span>
                   {finie ? <span aria-hidden="true">✓</span> : null}
-                  {selectionnee ? <span className="font-bold">· choisie</span> : null}
+                  {selectionnee ? <span className="font-bold">choisie</span> : null}
                 </span>
               );
               return (

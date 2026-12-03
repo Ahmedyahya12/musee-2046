@@ -29,7 +29,7 @@ export function Cartel({ oeuvre, masque, onLire, onFermer, feuille = false }: Pr
     <Vitre
       as="section"
       aria-labelledby="titre-cartel"
-      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-27rem))] sm:w-80 sm:overflow-y-auto sm:p-5 lg:top-(--fiche-haut) lg:right-8 lg:left-auto lg:max-h-(--fiche-hauteur) lg:w-96 xl:w-[28rem] ${feuille ? "max-sm:order-last max-sm:max-h-[50svh] max-sm:overflow-y-auto" : ""} ${masque ? "invisible" : ""}`}
+      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-40 sm:left-8 sm:max-h-[min(var(--panneau-hauteur,100svh),max(12rem,calc(100svh-28rem)))] sm:w-[19rem] sm:overflow-y-auto sm:p-5 lg:top-(--fiche-haut) lg:right-8 lg:left-auto lg:max-h-(--fiche-hauteur) lg:w-96 xl:w-[28rem] ${feuille ? "max-sm:order-last max-sm:max-h-[50svh] max-sm:overflow-y-auto" : ""} ${masque ? "invisible" : ""}`}
     >
       <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:pr-12 sm:text-[13px]">
         <span>{numero(oeuvre.numero)}</span>
