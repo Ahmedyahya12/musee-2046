@@ -14,9 +14,9 @@ const INTERVALLE_MS = 3000;
 /** « Salle … complétée ! » reste 6 s, puis la bulle reprend les conseils (Porte, souvenirs, livre) */
 const DUREE_FELICITATIONS_MS = 6000;
 
-/** « court|long » : version courte sur mobile, longue ailleurs (2 lignes au plus dans les deux cas) */
+/** « court|long » : version courte sur mobile, longue ailleurs (jamais coupée : 3 lignes au plus sur mobile) */
 const BULLE_STANDS_GRIS =
-  "Stands gris = souvenirs : cliquez pour les sauver !|Les stands gris sont des souvenirs effacés : cliquez dessus pour les sauver !";
+  "Stands gris : cliquez pour les sauver !|Les stands gris sont des souvenirs effacés : cliquez dessus pour les sauver !";
 
 /** Astuce de départ : la salle qui a le moins d'œuvres, avec leurs années (« court|long ») */
 const SALLE_COURTE = (Object.keys(SALLES) as Salle[])
@@ -26,7 +26,7 @@ const SALLE_COURTE = (Object.keys(SALLES) as Salle[])
 const ANNEES_COURTE = SALLE_COURTE ? SALLE_COURTE.oeuvres.map((o) => o.annee).join(" et ") : "";
 const NOM_COURT = SALLE_COURTE ? SALLES[SALLE_COURTE.salle].nom.split(" ")[0] : "";
 const ASTUCE = SALLE_COURTE
-  ? `Astuce : la salle ${NOM_COURT} n'a que ${SALLE_COURTE.oeuvres.length} œuvres !|Astuce : la salle ${NOM_COURT} n'a que ${SALLE_COURTE.oeuvres.length} œuvres (${ANNEES_COURTE}) !`
+  ? `Astuce : salle ${NOM_COURT}, ${SALLE_COURTE.oeuvres.length} œuvres !|Astuce : la salle ${NOM_COURT} n'a que ${SALLE_COURTE.oeuvres.length} œuvres (${ANNEES_COURTE}) !`
   : "";
 
 /** Message de la situation (valeur simple : la bulle ne se recalcule que si elle change) */
@@ -41,7 +41,7 @@ function situation(s: EtatMusee, apresFelicitations = false): string {
       // La plus proche devant ; sinon la plus proche derrière
       const devant = reste.find((o) => o.annee >= s.annee);
       const prochaine = devant ?? reste[reste.length - 1];
-      return `Prochaine œuvre de la salle ${nom} : ${prochaine.annee}`;
+      return `Prochaine œuvre : ${prochaine.annee}|Prochaine œuvre de la salle ${nom} : ${prochaine.annee}`;
     }
     if (!apresFelicitations) return `Salle ${nom} complétée !`;
   }
@@ -54,9 +54,9 @@ function situation(s: EtatMusee, apresFelicitations = false): string {
     (o) => o.annee >= s.annee && o.annee <= s.annee + 1 && !s.standsVisites.includes(o.id),
   );
   if (prochain?.futur && !s.souvenirsSauves.includes(prochain.id)) {
-    return "Un stand gris devant : cliquez pour le sauver !";
+    return "Stand gris devant : cliquez !|Un stand gris devant : cliquez pour le sauver !";
   }
-  if (prochain) return "Un stand juste devant : cliquez dessus !";
+  if (prochain) return "Un stand devant : cliquez !|Un stand juste devant : cliquez dessus !";
   const aSauver = FUTUR.filter((o) => !s.souvenirsSauves.includes(o.id));
   // Souvenirs déjà dépassés sans être sauvés : on les nomme par leur année
   const depasses = aSauver.filter((o) => o.annee < s.annee).map((o) => String(o.annee));
@@ -74,7 +74,7 @@ function situation(s: EtatMusee, apresFelicitations = false): string {
 
 /**
  * J3 : le guide en coin (bas à gauche, au-dessus de la barre) : portrait (72 px, 56 px sur mobile)
- * et bulle courte selon la situation, 2 lignes au plus. Annoncée (aria-live polite) seulement quand
+ * et bulle courte selon la situation, jamais coupée. Annoncée (aria-live polite) seulement quand
  * le message change, et au plus une fois toutes les 3 s.
  */
 export function GuideCoin() {
@@ -108,7 +108,7 @@ export function GuideCoin() {
   }, [voulu, affiche]);
 
   if (!guide || guide === "libre") return null;
-  // « court|long » : version courte sur mobile (2 lignes au plus), longue ailleurs
+  // « court|long » : version courte sur mobile, longue ailleurs (jamais coupée)
   const [court, long = court] = affiche.split("|");
   const prenom = prenomAffiche(billet);
   // ¤ = prénom du billet, toujours isolé dans un <bdi> (prénoms dans toutes les écritures)

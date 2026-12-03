@@ -65,11 +65,10 @@
   -webkit-touch-callout: none;
 }
 
-/* Bulle du guide : 2 lignes au plus */
+/*
+ * Bulle du guide : JAMAIS coupée (V2, phase 1 : l'ancienne limite à 2 lignes coupait « cliquez… »).
+ * Les messages ont une version courte pour mobile ; un mot trop long passe à la ligne.
+ */
 .jeu-bulle {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
+  overflow-wrap: anywhere;
 }
