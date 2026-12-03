@@ -1,6 +1,7 @@
 "use client";
 
 import { Bouton, BoutonEcouter, Dialog, IconeFleche, ImageOeuvre } from "@/components/ui";
+import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
 import Link from "next/link";
 import { ROUTES } from "@/lib/constantes";
 import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
@@ -33,7 +34,14 @@ export function CartelOuvert({ oeuvre, ouvert, onChange }: Props) {
   ];
 
   return (
-    <Dialog ouvert={ouvert} onChange={onChange} titre={oeuvre.titre} description={oeuvre.court}>
+    <Dialog
+      ouvert={ouvert}
+      onChange={onChange}
+      titre={oeuvre.titre}
+      description={oeuvre.court}
+      // C-1 : « Lire l'histoire » est masqué pendant la fenêtre ; on lui rend le focus explicitement
+      rendreFocusA={() => document.getElementById(ID_BOUTON_HISTOIRE)}
+    >
       <div className="mt-4 flex flex-col gap-6">
         <div className="flex flex-wrap items-center gap-3">
           <p className="font-chiffre text-encre-douce text-sm font-bold">

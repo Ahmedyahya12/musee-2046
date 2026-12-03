@@ -49,6 +49,8 @@ const CLASSES_BADGE =
 const CLASSES_ENVOL =
   "font-plume text-encre pointer-events-none fixed z-30 w-max max-w-[min(80vw,28rem)] text-center text-2xl leading-snug";
 
+const LUMIERES_MAX = 150;
+
 type Envol = { texte: string; x: number; y: number; dx: number; dy: number } | null;
 
 /** Le mot file vers sa lumière en rétrécissant ; en mouvement réduit, simple fondu sur place */
@@ -79,7 +81,9 @@ export function MurDesReves({ registre }: Props) {
   const comptees = new Set(gardien.etoiles.map((m) => m.id));
   const lumieres: Lumiere[] = gardien.messages
     .filter((m) => comptees.has(m.id) || m.id === dernierRetrait)
-    .map((m) => ({ cle: m.id, aVerifier: gardien.aVerifier.has(m.id), sortante: !comptees.has(m.id) }));
+    .map((m) => ({ cle: m.id, aVerifier: gardien.aVerifier.has(m.id), sortante: !comptees.has(m.id) }))
+    // Au plus 150 lumières dessinées (les plus récentes) : le nombre exact est écrit dans le compteur
+    .slice(-LUMIERES_MAX);
   const derniereEtoile = gardien.etoiles.at(-1);
   const derniereAuVisiteur = Boolean(
     derniereEtoile?.copies.some((c) => c.source === "appareil" || c.source === "envoi"),

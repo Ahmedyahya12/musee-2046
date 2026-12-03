@@ -2,8 +2,8 @@ import type { StateCreator } from "zustand";
 import type { CopieRecue, DecisionGardien } from "@/lib/gardien";
 import type { EtatMusee } from "./index";
 
-/** Au plus 500 copies dans le journal de la session, 100 décisions gardées */
-const MAX_COPIES = 500;
+/** Au plus 3000 copies dans le journal de la session (1000 au chargement + le temps réel), 100 décisions */
+const MAX_COPIES = 3000;
 const MAX_DECISIONS = 100;
 
 /**

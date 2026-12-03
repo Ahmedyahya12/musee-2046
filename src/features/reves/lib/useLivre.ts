@@ -50,11 +50,12 @@ export function useLivre() {
         return;
       }
       try {
-        const [mots, nombre] = await Promise.all([s.lire(), s.compter()]);
+        const [mots, nombre, registre] = await Promise.all([s.lire(), s.compter(), s.lireRegistre()]);
         if (!actif) return;
         stockage.current = s;
         // Data Detective : chaque copie reçue va au journal du gardien (même si l'id est connu)
-        useMusee.getState().noterCopies(mots.map((m) => versCopie(m, "chargement")));
+        // (jusqu'à 1000 messages : le compteur ne s'arrête pas aux 60 mots affichés dans le livre)
+        useMusee.getState().noterCopies(registre.map((m) => versCopie(m, "chargement")));
         setEnLigne(mots);
         setTotal(nombre);
         desabonner = s.ecouter((mot) => {

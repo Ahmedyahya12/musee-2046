@@ -113,14 +113,34 @@ function formes(mot: string): string[] {
   return resultat;
 }
 
-/** Les mots du texte, plus les suites de lettres isolées recollées (m.e.r.d.e → merde) */
+/** Longueur à partir de laquelle un mot interdit est aussi cherché à l'intérieur d'un mot composé */
+const COURT = 3;
+
+/**
+ * Les mots du texte, plus les suites de lettres isolées recollées (m.e.r.d.e → merde).
+ * Mot composé avec trait d'union : il est recollé (c-o-n → con), et ses parties de plus de 3 lettres
+ * sont vérifiées (fils-de-pute) ; une partie très courte n'est pas une insulte à elle seule
+ * (« con-cours », « con-voi » passent ; « sale con » reste refusé).
+ */
 function mots(texte: string): string[] {
   const morceaux = normaliser(texte)
-    .split(/[^\p{L}\p{N}]+/u)
-    .filter(Boolean);
-  const resultat = [...morceaux];
+    .split(/[^\p{L}\p{N}-]+/u)
+    .filter((m) => m.replace(/-/g, ""));
+  const resultat: string[] = [];
+  const simples: string[] = [];
+  for (const morceau of morceaux) {
+    const parties = morceau.split("-").filter(Boolean);
+    if (parties.length > 1) {
+      resultat.push(parties.join(""));
+      resultat.push(...parties.filter((p) => Array.from(p).length > COURT));
+      simples.push(parties.join(""));
+    } else {
+      resultat.push(parties[0]);
+      simples.push(parties[0]);
+    }
+  }
   let suite = "";
-  for (const m of [...morceaux, ""]) {
+  for (const m of [...simples, ""]) {
     if (Array.from(m).length === 1) {
       suite += m;
       continue;

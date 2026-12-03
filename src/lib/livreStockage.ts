@@ -31,6 +31,11 @@ export interface StockageLivre {
   /** Les mots les plus récents d'abord (60 au plus) */
   lire(): Promise<MotLivre[]>;
   compter(): Promise<number>;
+  /**
+   * Data Detective : les messages que le gardien compte (jusqu'à 1000, colonnes légères), pour que le
+   * compteur du ciel ne s'arrête pas aux 60 mots affichés dans le livre
+   */
+  lireRegistre(): Promise<MotLivre[]>;
   /** Renvoie le mot enregistré (avec son id) ; erreur en français sinon */
   ajouter(mot: NouveauMot): Promise<MotLivre>;
   /** Nouveaux mots des autres visiteurs, en direct ; renvoie la fonction de désabonnement */
@@ -38,6 +43,7 @@ export interface StockageLivre {
 }
 
 export const LIMITE_MOTS = 60;
+export const LIMITE_REGISTRE = 1000;
 const DELAI_MS = 4000;
 const COLONNES = "id, created_at, texte, prenom, billet, guide, mission_accomplie, score, rang";
 
@@ -105,6 +111,16 @@ function stockageEnLigne(client: SupabaseClient): StockageLivre {
       if (error) throw error;
       return ((data ?? []) as Ligne[]).map(versMot);
     },
+    async lireRegistre() {
+      const requete = client
+        .from("signatures")
+        .select("id, created_at, texte, prenom")
+        .order("created_at", { ascending: false })
+        .limit(LIMITE_REGISTRE);
+      const { data, error } = await avecDelai(requete);
+      if (error) throw error;
+      return ((data ?? []) as Ligne[]).map(versMot);
+    },
     async compter() {
       const { data, error } = await avecDelai(client.rpc("compter_signatures"));
       if (error) throw error;
@@ -163,6 +179,7 @@ export const stockageLocal: StockageLivre = {
   enLigne: false,
   lire: async () => motsLocaux(useMusee.getState().reves),
   compter: async () => useMusee.getState().reves.length,
+  lireRegistre: async () => motsLocaux(useMusee.getState().reves),
   // La copie locale est déjà écrite par le store (ajouterReve) : rien d'autre à faire
   ajouter: async (mot) => ({ ...mot, id: `local-${Date.now()}`, date: new Date().toISOString() }),
   ecouter: () => () => {},

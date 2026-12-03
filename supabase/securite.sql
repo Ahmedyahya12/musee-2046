@@ -73,25 +73,43 @@ language sql immutable as $$
     'aaaaaaceeeeiiiinooooouuuuyyoieastgas');
 $$;
 
--- true si le texte contient un mot interdit (mot entier, formes déguisées comprises)
+-- true si le texte contient un mot interdit (mot entier, formes déguisées comprises).
+-- Mot composé avec trait d'union : recollé (c-o-n → con) ; ses parties de plus de 3 lettres sont aussi
+-- vérifiées (fils-de-pute), mais pas une partie très courte (« con-cours » passe, « sale con » non).
 create or replace function public.khaima_contient_mot_interdit(t text) returns boolean
 language plpgsql stable security definer set search_path = public as $$
 declare
   morceaux text[];
+  candidats text[] := '{}';
+  simples text[] := '{}';
   formes text[] := '{}';
   m text;
+  p text;
+  parties text[];
   suite text := '';
 begin
-  -- Découpage sur tout ce qui n'est ni lettre ni chiffre (lettres arabes comprises)
-  morceaux := regexp_split_to_array(public.khaima_normaliser(t), '[^[:alnum:]؀-ۿ]+');
-  foreach m in array morceaux || array['']::text[] loop
-    if char_length(m) = 1 then
-      suite := suite || m;              -- lettres isolées : m.e.r.d.e → merde
-      continue;
+  morceaux := regexp_split_to_array(public.khaima_normaliser(t), '[^[:alnum:]\u0600-\u06FF-]+');
+  foreach m in array morceaux loop
+    parties := array_remove(string_to_array(m, '-'), '');
+    if coalesce(array_length(parties, 1), 0) = 0 then continue; end if;
+    if array_length(parties, 1) > 1 then
+      candidats := candidats || array_to_string(parties, '');
+      simples := simples || array_to_string(parties, '');
+      foreach p in array parties loop
+        if char_length(p) > 3 then candidats := candidats || p; end if;
+      end loop;
+    else
+      candidats := candidats || parties[1];
+      simples := simples || parties[1];
     end if;
-    if char_length(suite) >= 2 then formes := formes || suite; end if;
+  end loop;
+  -- lettres isolées : m.e.r.d.e → merde
+  foreach m in array simples || array['']::text[] loop
+    if char_length(m) = 1 then suite := suite || m; continue; end if;
+    if char_length(suite) >= 2 then candidats := candidats || suite; end if;
     suite := '';
-    if m = '' then continue; end if;
+  end loop;
+  foreach m in array candidats loop
     formes := formes || m
       || regexp_replace(m, '(.)\1{2,}', '\1', 'g')
       || regexp_replace(m, '(.)\1{2,}', '\1\1', 'g');

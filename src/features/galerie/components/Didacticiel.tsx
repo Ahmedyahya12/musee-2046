@@ -114,7 +114,9 @@ export function Didacticiel({ onFermer, depuisAide }: Props) {
       id={ID_VITRE}
       tabIndex={-1}
       aria-labelledby="titre-didacticiel"
-      className="pointer-events-auto flex w-full flex-col gap-4 p-5 sm:max-w-[560px] sm:self-center sm:p-6"
+      // Fond opaque (comme la fenêtre d'histoire, B2) : les bulles et stands de la scène 3D ne
+      // transparaissent plus derrière les consignes
+      className="bg-sable-clair! pointer-events-auto flex w-full flex-col gap-4 p-5 sm:max-w-[560px] sm:self-center sm:p-6"
     >
       {/* C4 (Sprint 6) : le guide choisi présente le didacticiel ; neutre en visite libre */}
       {guide ? (
