@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Un flacon de vaccin et une seringue stylisés sur un fond clair, à côté d'une molécule d'ARN en forme de ruban</title>
+  <rect width="1200" height="800" fill="#fbf7f0"/>
+  <circle cx="300" cy="180" r="220" fill="#f8e3c8"/>
+  <circle cx="980" cy="640" r="260" fill="#f6e7cf"/>
+  <rect x="0" y="640" width="1200" height="160" fill="#e6d6b8"/>
+  <path d="M120 300 C220 200 320 400 420 300 S620 200 720 300 S920 400 1080 280" stroke="#6baf72" stroke-width="22" fill="none" stroke-linecap="round" opacity="0.85"/>
+  <g stroke="#d7a15a" stroke-width="7" stroke-linecap="round">
+    <path d="M170 262 V228 M240 262 V300 M300 336 V372 M370 318 V354 M470 270 V236 M540 254 V220"/>
+    <path d="M770 318 V354 M840 332 V368 M920 330 V366 M990 300 V264 M1050 286 V250"/>
+  </g>
+  <g stroke="#e07b2a" stroke-width="7" stroke-linecap="round">
+    <path d="M200 238 V204 M330 346 V382 M600 230 V196 M660 272 V238 M880 340 V376"/>
+  </g>
+  <ellipse cx="470" cy="660" rx="120" ry="18" fill="#6b4a30" opacity="0.25"/>
+  <g transform="translate(470 470)">
+    <rect x="-80" y="-130" width="160" height="40" rx="8" fill="#e07b2a"/>
+    <rect x="-60" y="-96" width="120" height="24" fill="#9aa3ad"/>
+    <rect x="-90" y="-74" width="180" height="260" rx="28" fill="#fbf4e8" stroke="#9aa3ad" stroke-width="8"/>
+    <rect x="-76" y="10" width="152" height="162" rx="18" fill="#5b8fc9"/>
+    <rect x="-76" y="10" width="152" height="24" fill="#9fb8d0"/>
+    <rect x="-60" y="60" width="120" height="70" rx="6" fill="#fbf4e8"/>
+    <path d="M-40 95 H40 M0 75 V115" stroke="#6baf72" stroke-width="12" stroke-linecap="round"/>
+    <rect x="-70" y="-60" width="16" height="200" rx="8" fill="#fbf4e8" opacity="0.5"/>
+  </g>
+  <g transform="translate(790 520) rotate(-35)">
+    <rect x="-200" y="-34" width="300" height="68" rx="14" fill="#fbf4e8" stroke="#9aa3ad" stroke-width="8"/>
+    <rect x="-120" y="-24" width="210" height="48" rx="8" fill="#5b8fc9" opacity="0.8"/>
+    <path d="M-170 -34 V34 M-140 -34 V-6 M-110 -34 V-6 M-80 -34 V-6 M-50 -34 V-6" stroke="#9aa3ad" stroke-width="5"/>
+    <rect x="100" y="-14" width="50" height="28" fill="#9aa3ad"/>
+    <path d="M150 -4 H260 V4 H150 Z" fill="#6b4a30"/>
+    <rect x="-280" y="-12" width="80" height="24" fill="#d7a15a"/>
+    <rect x="-300" y="-46" width="22" height="92" rx="8" fill="#d7a15a"/>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">De jeunes plants alignés dans le sable du Sahel au lever du soleil, avec des arrosoirs posés entre les rangs</title>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4b9a0"/>
+      <stop offset="1" stop-color="#f8e3c8"/>
+    </linearGradient>
+    <g id="plant">
+      <path d="M0 0 V-34" stroke="#3f2416" stroke-width="4"/>
+      <path d="M0 -20 C-22 -28 -30 -46 -26 -54 C-12 -50 -2 -38 0 -24 Z" fill="#6baf72"/>
+      <path d="M0 -26 C20 -36 30 -54 26 -62 C10 -58 0 -44 0 -30 Z" fill="#6baf72"/>
+      <ellipse cx="0" cy="2" rx="24" ry="6" fill="#a76b3a" opacity="0.5"/>
+    </g>
+  </defs>
+  <rect width="1200" height="800" fill="url(#ciel)"/>
+  <circle cx="600" cy="400" r="150" fill="#ffd27a" opacity="0.45"/>
+  <circle cx="600" cy="400" r="95" fill="#fbf4e8"/>
+  <path d="M0 400 C200 360 380 390 600 372 C820 354 1000 380 1200 360 V800 H0 Z" fill="#e7c89a"/>
+  <path d="M0 470 C260 430 520 480 760 450 C960 426 1100 452 1200 440 V800 H0 Z" fill="#d7a15a" opacity="0.55"/>
+  <path d="M0 560 C300 520 620 580 900 540 C1040 522 1140 540 1200 532 V800 H0 Z" fill="#e7c89a"/>
+  <g>
+    <use href="#plant" transform="translate(240 470) scale(0.6)"/>
+    <use href="#plant" transform="translate(360 466) scale(0.6)"/>
+    <use href="#plant" transform="translate(480 462) scale(0.6)"/>
+    <use href="#plant" transform="translate(720 458) scale(0.6)"/>
+    <use href="#plant" transform="translate(840 456) scale(0.6)"/>
+    <use href="#plant" transform="translate(960 454) scale(0.6)"/>
+    <use href="#plant" transform="translate(180 580) scale(0.85)"/>
+    <use href="#plant" transform="translate(340 576) scale(0.85)"/>
+    <use href="#plant" transform="translate(500 572) scale(0.85)"/>
+    <use href="#plant" transform="translate(700 568) scale(0.85)"/>
+    <use href="#plant" transform="translate(860 566) scale(0.85)"/>
+    <use href="#plant" transform="translate(1020 562) scale(0.85)"/>
+    <use href="#plant" transform="translate(120 720) scale(1.2)"/>
+    <use href="#plant" transform="translate(340 716) scale(1.2)"/>
+    <use href="#plant" transform="translate(560 712) scale(1.2)"/>
+    <use href="#plant" transform="translate(800 708) scale(1.2)"/>
+    <use href="#plant" transform="translate(1040 704) scale(1.2)"/>
+  </g>
+  <g transform="translate(640 690)">
+    <ellipse cx="0" cy="40" rx="80" ry="12" fill="#a76b3a" opacity="0.4"/>
+    <path d="M-50 -20 H40 L30 38 H-40 Z" fill="#e07b2a"/>
+    <path d="M40 -6 L110 -50 L118 -40 L46 10 Z" fill="#e07b2a"/>
+    <path d="M-50 -10 C-90 -10 -90 30 -46 28" stroke="#a76b3a" stroke-width="8" fill="none"/>
+    <rect x="-56" y="-28" width="102" height="12" rx="6" fill="#a76b3a"/>
+  </g>
+  <g transform="translate(420 610) scale(0.7)">
+    <path d="M-50 -20 H40 L30 38 H-40 Z" fill="#5b8fc9"/>
+    <path d="M40 -6 L110 -50 L118 -40 L46 10 Z" fill="#5b8fc9"/>
+    <rect x="-56" y="-28" width="102" height="12" rx="6" fill="#3f2416" opacity="0.6"/>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+/*
+ * Mini-jeu (Sprint 10) : CSS GLOBAL de la feature, classes préfixées « jeu- » (pas de CSS module,
+ * voir CLAUDE.md). Marche de l'avatar en CSS pur ; rien ne bouge en mouvement réduit.
+ */
+
+.jeu-avatar {
+  height: clamp(72px, 13svh, 120px);
+}
+@media (min-width: 640px) {
+  .jeu-avatar {
+    height: clamp(96px, 22svh, 210px);
+  }
+}
+
+/* Jambes et bras pivotent autour de la hanche / de l'épaule */
+.jeu-jambe,
+.jeu-bras {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jeu-avatar[data-marche="oui"] .jeu-jambe-g,
+  .jeu-avatar[data-marche="oui"] .jeu-bras-d {
+    animation: jeu-pas 0.5s ease-in-out infinite alternate;
+  }
+  .jeu-avatar[data-marche="oui"] .jeu-jambe-d,
+  .jeu-avatar[data-marche="oui"] .jeu-bras-g {
+    animation: jeu-pas 0.5s ease-in-out infinite alternate-reverse;
+  }
+  .jeu-avatar[data-marche="oui"] .jeu-corps {
+    animation: jeu-rebond 0.25s ease-in-out infinite alternate;
+  }
+}
+@keyframes jeu-pas {
+  from {
+    rotate: -16deg;
+  }
+  to {
+    rotate: 16deg;
+  }
+}
+@keyframes jeu-rebond {
+  to {
+    translate: 0 -3px;
+  }
+}
+
+/* De dos en avançant, de face en reculant (on voit alors le visage) */
+.jeu-avatar .jeu-face {
+  display: none;
+}
+.jeu-avatar[data-sens="recule"] .jeu-face {
+  display: inline;
+}
+.jeu-avatar[data-sens="recule"] .jeu-sac {
+  display: none;
+}
+
+/* Boutons de marche maintenus : pas de menu contextuel, pas de sélection au toucher long */
+.jeu-bouton-marche {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Bulle du guide : 2 lignes au plus */
+.jeu-bulle {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}

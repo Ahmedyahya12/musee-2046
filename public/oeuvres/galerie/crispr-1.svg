@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Une double hélice d'ADN stylisée, et des ciseaux lumineux qui en coupent un petit segment au centre</title>
+  <defs>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#0f1a2e"/>
+  <circle cx="600" cy="400" r="330" fill="#1f2a52"/>
+  <circle cx="600" cy="400" r="230" fill="url(#halo)"/>
+  <g stroke-linecap="round">
+    <path d="M60 400 C130 260 200 260 270 400 S410 540 480 400" stroke="#5b8fc9" stroke-width="18" fill="none"/>
+    <path d="M60 400 C130 540 200 540 270 400 S410 260 480 400" stroke="#d7a15a" stroke-width="18" fill="none"/>
+    <path d="M720 400 C790 260 860 260 930 400 S1070 540 1140 400" stroke="#5b8fc9" stroke-width="18" fill="none"/>
+    <path d="M720 400 C790 540 860 540 930 400 S1070 260 1140 400" stroke="#d7a15a" stroke-width="18" fill="none"/>
+    <g stroke-width="8">
+      <path d="M110 330 V470 M165 300 V500 M220 310 V490" stroke="#e8dccb"/>
+      <path d="M320 310 V490 M375 300 V500 M430 330 V470" stroke="#6baf72"/>
+      <path d="M770 330 V470 M825 300 V500 M880 310 V490" stroke="#6baf72"/>
+      <path d="M980 310 V490 M1035 300 V500 M1090 330 V470" stroke="#e8dccb"/>
+    </g>
+  </g>
+  <g transform="rotate(-6 600 400)">
+    <path d="M520 400 C540 330 560 320 600 320" stroke="#5b8fc9" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.35"/>
+    <path d="M680 400 C660 470 640 480 600 480" stroke="#d7a15a" stroke-width="18" fill="none" stroke-linecap="round" opacity="0.35"/>
+  </g>
+  <g transform="translate(600 400) rotate(-20)">
+    <path d="M-20 -14 L170 -70 L182 -52 L4 6 Z" fill="#ffd27a"/>
+    <path d="M-20 14 L170 70 L182 52 L4 -6 Z" fill="#e07b2a"/>
+    <circle cx="0" cy="0" r="16" fill="#fbf4e8"/>
+    <circle cx="-74" cy="-52" r="46" fill="none" stroke="#ffd27a" stroke-width="16"/>
+    <circle cx="-74" cy="52" r="46" fill="none" stroke="#e07b2a" stroke-width="16"/>
+  </g>
+  <g fill="#fbf4e8">
+    <circle cx="560" cy="250" r="4"/>
+    <circle cx="690" cy="560" r="5"/>
+    <circle cx="480" cy="560" r="3"/>
+    <circle cx="740" cy="230" r="3"/>
+  </g>
+</svg>

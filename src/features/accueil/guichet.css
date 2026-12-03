@@ -1,0 +1,88 @@
+/*
+ * Guichet de la khaïma (Sprint 11) : CSS GLOBAL de la feature, classes préfixées « guichet- »
+ * (pas de CSS module, voir CLAUDE.md). Chargé à la demande avec le guichet (jamais au premier
+ * chargement de l'Accueil). Toile, comptoir et lanterne en CSS 3D ; seuls transform et opacity
+ * sont animés ; rien ne bouge en mouvement réduit.
+ */
+
+.guichet-scene {
+  perspective: 900px;
+}
+
+/* Toile rayée de la khaïma, inclinée vers le visiteur, festonnée en bas */
+.guichet-toile {
+  height: 4.5rem;
+  transform: rotateX(38deg);
+  transform-origin: top center;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-porte) 0 2.25rem,
+    var(--color-sable-clair) 2.25rem 4.5rem
+  );
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 0.9rem, black 0.95rem);
+  mask-image: radial-gradient(circle at 50% 100%, transparent 0.9rem, black 0.95rem);
+  -webkit-mask-size: 2.25rem 100%;
+  mask-size: 2.25rem 100%;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  box-shadow: inset 0 -0.5rem 1rem color-mix(in srgb, var(--color-encre) 20%, transparent);
+}
+
+/* Lanterne suspendue : halo qui respire doucement */
+.guichet-halo {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-lumiere) 70%, transparent),
+    transparent
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guichet-halo {
+    animation: guichet-respire 2.6s ease-in-out infinite alternate;
+  }
+}
+@keyframes guichet-respire {
+  from {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Comptoir : dessus vu en perspective + façade en bois, avec la fente de l'imprimante à billets */
+.guichet-comptoir {
+  transform-style: preserve-3d;
+}
+.guichet-dessus {
+  height: 1.6rem;
+  transform: rotateX(62deg);
+  transform-origin: bottom center;
+  background: linear-gradient(var(--color-or), var(--color-terre));
+  border-radius: 4px 4px 0 0;
+}
+.guichet-facade {
+  height: 2.6rem;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 3.5rem,
+      color-mix(in srgb, var(--color-cuir-sombre) 45%, transparent) 3.5rem calc(3.5rem + 2px)
+    ),
+    var(--color-cuir);
+}
+.guichet-fente {
+  height: 0.45rem;
+  margin-inline: 18%;
+  border-radius: 999px;
+  background: var(--color-encre);
+  box-shadow: inset 0 2px 3px color-mix(in srgb, var(--color-nuit) 80%, transparent);
+}
+
+/* Zone sous la fente : le billet en sort (le haut est caché « dans » le comptoir) */
+.guichet-sortie {
+  overflow: hidden;
+  padding: 0 1.5rem 2rem;
+}

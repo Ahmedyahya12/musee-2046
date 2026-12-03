@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t">
+  <title id="t">Dans une oasis du Sahel, une classe ombragée sous un toit de panneaux solaires, avec une antenne ; des enfants assis écoutent une enseignante devant un tableau, des palmiers et une tente nomade autour</title>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4b9a0"/>
+      <stop offset="1" stop-color="#f8e3c8"/>
+    </linearGradient>
+    <g id="palmier">
+      <path d="M0 0 C6 -60 4 -120 10 -170" stroke="#6b3d22" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M10 -170 C-30 -190 -70 -180 -90 -150 C-50 -170 -20 -168 10 -170 Z M10 -170 C50 -195 90 -185 110 -150 C70 -170 40 -168 10 -170 Z M10 -170 C0 -215 -30 -235 -60 -232 C-30 -210 -10 -195 10 -170 Z M10 -170 C30 -215 60 -230 90 -222 C60 -205 35 -192 10 -170 Z" fill="#6baf72"/>
+    </g>
+  </defs>
+  <rect width="1200" height="800" fill="url(#ciel)"/>
+  <circle cx="940" cy="170" r="70" fill="#fbf4e8"/>
+  <circle cx="940" cy="170" r="110" fill="#ffd27a" opacity="0.35"/>
+  <path d="M0 520 C260 480 520 530 800 500 C980 482 1100 500 1200 492 V800 H0 Z" fill="#e7c89a"/>
+  <path d="M0 640 C300 600 640 660 960 620 C1080 606 1160 618 1200 612 V800 H0 Z" fill="#d7a15a" opacity="0.45"/>
+  <ellipse cx="200" cy="600" rx="130" ry="22" fill="#5b8fc9" opacity="0.7"/>
+  <use href="#palmier" transform="translate(120 590)"/>
+  <use href="#palmier" transform="translate(1080 560) scale(0.85)"/>
+  <g transform="translate(1000 540)">
+    <path d="M-90 40 L-60 -40 L60 -40 L90 40 Z" fill="#6b3d22"/>
+    <path d="M-60 -40 L0 -70 L60 -40 Z" fill="#a76b3a"/>
+    <path d="M-20 40 V0 H20 V40" fill="#4a2915"/>
+  </g>
+  <g transform="translate(600 560)">
+    <path d="M-260 -230 L260 -230 L230 -200 L-230 -200 Z" fill="#1f2a52" stroke="#9aa3ad" stroke-width="5"/>
+    <path d="M-170 -230 L-160 -200 M-80 -230 L-76 -200 M0 -230 V-200 M80 -230 L76 -200 M170 -230 L160 -200" stroke="#5b8fc9" stroke-width="4"/>
+    <path d="M-220 -200 V40 M220 -200 V40" stroke="#a76b3a" stroke-width="14"/>
+    <path d="M200 -230 V-300 M180 -300 H220 M188 -320 H212" stroke="#9aa3ad" stroke-width="6" stroke-linecap="round"/>
+    <rect x="-150" y="-170" width="220" height="120" rx="6" fill="#3f2416"/>
+    <g fill="none" stroke-linecap="round" stroke-width="7">
+      <path d="M-120 -120 h50 M-120 -95 h80" stroke="#ffd27a"/>
+      <circle cx="20" cy="-110" r="26" stroke="#6baf72"/>
+    </g>
+    <g>
+      <path d="M110 40 C110 -60 120 -100 160 -100 C200 -100 210 -60 210 40 Z" fill="#d98aa3"/>
+      <circle cx="160" cy="-130" r="30" fill="#8a5536"/>
+      <path d="M128 -138 C130 -176 190 -176 192 -138 C200 -110 190 -96 160 -96 C130 -96 120 -110 128 -138 Z" fill="#e07b2a"/>
+      <circle cx="160" cy="-128" r="24" fill="#8a5536"/>
+      <path d="M128 -60 L70 -110" stroke="#8a5536" stroke-width="14" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M-200 40 C-200 -10 -190 -30 -165 -30 C-140 -30 -130 -10 -130 40 Z" fill="#5b8fc9"/>
+      <circle cx="-165" cy="-55" r="24" fill="#8a5536"/>
+      <path d="M-110 40 C-110 -10 -100 -30 -75 -30 C-50 -30 -40 -10 -40 40 Z" fill="#e07b2a"/>
+      <circle cx="-75" cy="-55" r="24" fill="#8a5536"/>
+      <path d="M-20 40 C-20 -10 -10 -30 15 -30 C40 -30 50 -10 50 40 Z" fill="#6baf72"/>
+      <circle cx="15" cy="-55" r="24" fill="#8a5536"/>
+      <path d="M-189 -70 C-186 -92 -144 -92 -141 -70 Z M-99 -70 C-96 -92 -54 -92 -51 -70 Z M-9 -70 C-6 -92 36 -92 39 -70 Z" fill="#3f2416"/>
+    </g>
+    <rect x="-260" y="40" width="520" height="16" rx="4" fill="#a76b3a"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="t">
+  <title id="t">Le soir, dans une pièce chaude, un enfant apprend devant un écran où une leçon de géométrie se dessine pas à pas</title>
+  <defs>
+    <linearGradient id="mur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5c18f"/>
+      <stop offset="1" stop-color="#f6e7cf"/>
+    </linearGradient>
+    <radialGradient id="lueur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#mur)"/>
+  <rect x="80" y="90" width="230" height="260" rx="10" fill="#1f2a52"/>
+  <circle cx="240" cy="160" r="34" fill="#fbf4e8"/>
+  <circle cx="226" cy="150" r="30" fill="#1f2a52"/>
+  <g fill="#e8dccb"><circle cx="130" cy="140" r="3"/><circle cx="170" cy="250" r="2.5"/><circle cx="270" cy="290" r="3"/></g>
+  <path d="M80 220 H310 M195 90 V350" stroke="#a76b3a" stroke-width="10"/>
+  <rect x="0" y="560" width="1200" height="240" fill="#a76b3a"/>
+  <rect x="0" y="560" width="1200" height="14" fill="#6b3d22"/>
+  <ellipse cx="640" cy="400" rx="420" ry="300" fill="url(#lueur)"/>
+  <ellipse cx="660" cy="590" rx="250" ry="24" fill="#4a2915" opacity="0.4"/>
+  <rect x="470" y="240" width="380" height="250" rx="16" fill="#3f2416"/>
+  <rect x="488" y="258" width="344" height="214" rx="6" fill="#fbf7f0"/>
+  <rect x="630" y="490" width="60" height="56" fill="#3f2416"/>
+  <rect x="580" y="540" width="160" height="22" rx="8" fill="#3f2416"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M540 430 L620 300 L700 430 Z" stroke="#5b8fc9" stroke-width="8"/>
+    <path d="M620 300 V430" stroke="#e07b2a" stroke-width="6" stroke-dasharray="10 12"/>
+    <circle cx="760" cy="370" r="44" stroke="#6baf72" stroke-width="8"/>
+    <path d="M760 370 L800 352" stroke="#6baf72" stroke-width="6"/>
+    <path d="M520 290 h40 M520 310 h26" stroke="#d98aa3" stroke-width="8"/>
+  </g>
+  <path d="M700 430 L760 404" stroke="#d7a15a" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(330 560)">
+    <path d="M-110 0 C-110 -150 -80 -200 -10 -200 C60 -200 90 -150 90 0 Z" fill="#d98aa3"/>
+    <circle cx="-10" cy="-250" r="56" fill="#8a5536"/>
+    <path d="M-66 -258 C-64 -318 44 -318 46 -258 C30 -284 -50 -284 -66 -258 Z" fill="#3f2416"/>
+    <path d="M60 -120 L180 -60" stroke="#8a5536" stroke-width="26" stroke-linecap="round"/>
+    <rect x="170" y="-80" width="70" height="40" rx="6" fill="#fbf4e8"/>
+  </g>
+  <g transform="translate(980 520)">
+    <rect x="-70" y="-10" width="140" height="40" rx="6" fill="#d7a15a"/>
+    <rect x="-60" y="-40" width="120" height="30" rx="6" fill="#5b8fc9"/>
+    <rect x="-50" y="-66" width="100" height="26" rx="6" fill="#6baf72"/>
+  </g>
+</svg>

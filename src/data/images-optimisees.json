@@ -1,0 +1,54 @@
+{
+  "/guides/cheikh.png": {
+    "128": 128,
+    "256": 256
+  },
+  "/guides/mariem.png": {
+    "128": 128,
+    "256": 256
+  },
+  "/guides/nour.png": {
+    "128": 128,
+    "256": 256
+  },
+  "/oeuvres/crispr.jpg": {
+    "480": 395,
+    "960": 500
+  },
+  "/oeuvres/eau-du-soleil.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/james-webb.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/medecin-de-poche.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/muraille-achevee.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/muraille-verte.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/ondes-gravitationnelles.jpg": {
+    "480": 330,
+    "960": 330
+  },
+  "/oeuvres/smartphone.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/traducteur.jpg": {
+    "480": 480,
+    "960": 800
+  },
+  "/oeuvres/vaccins-arnm.jpg": {
+    "480": 480,
+    "960": 960
+  }
+}

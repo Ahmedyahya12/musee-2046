@@ -1,0 +1,273 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+html {
+  background: var(--color-sable);
+  color: var(--color-encre);
+  font-family: var(--font-texte);
+}
+
+/* Taille de texte réglable (mode simple, US-1.6) */
+html[data-taille="grand"] {
+  font-size: 112.5%;
+}
+html[data-taille="tres-grand"] {
+  font-size: 125%;
+}
+
+/* ───────── Barre de défilement aux couleurs du site (Sprint 9) ─────────
+   Chrome, Edge, Safari : ::-webkit-scrollbar (coins arrondis, poignée plus foncée au survol).
+   Firefox (pas de ::-webkit-scrollbar) : scrollbar-color. On ne pose pas scrollbar-color ailleurs,
+   sinon Chrome ignorerait les règles ::-webkit-scrollbar. */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-sable-clair);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-sable-clair);
+  border-radius: 999px;
+  background: var(--color-or);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cuir);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-or) var(--color-sable-clair);
+  }
+}
+
+/* ───────── Vitres (glassmorphism lisible) ───────── */
+@utility vitre {
+  background: rgb(255 248 236 / 0.66);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  /* B3 (Sprint 6) : échelle d'ombres chaudes des tokens */
+  box-shadow: var(--shadow-vitre-md);
+  border-radius: var(--radius-vitre);
+}
+@utility vitre-nuit {
+  background: rgb(15 26 46 / 0.58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow: var(--shadow-vitre-lg);
+  border-radius: var(--radius-vitre);
+}
+/* US-4.3 : flou plus léger sur mobile (< 640 px), moins coûteux pour le GPU.
+   Règle hors calque : elle l'emporte sur @utility, uniquement sous 640 px. */
+@media (max-width: 639px) {
+  .vitre {
+    backdrop-filter: blur(8px) saturate(130%);
+    -webkit-backdrop-filter: blur(8px) saturate(130%);
+  }
+  .vitre-nuit {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+}
+
+/* Sans backdrop-filter : fond plein, contraste garanti */
+@supports not (backdrop-filter: blur(1px)) {
+  .vitre {
+    background: rgb(255 248 236 / 0.94);
+  }
+  .vitre-nuit {
+    background: rgb(15 26 46 / 0.94);
+  }
+}
+
+/* ───────── Didacticiel de /musee (U4, Sprint 5) : mains animées ─────────
+   Utilisées avec motion-safe: (aucun mouvement si le visiteur en demande moins). */
+@keyframes main-defiler {
+  0%,
+  100% {
+    transform: translateY(8px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes main-cliquer {
+  0%,
+  60%,
+  100% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(0.85);
+  }
+}
+@keyframes main-eclairer {
+  0%,
+  100% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+@keyframes onde-clic {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ───────── Finalisation : accueil vivant (W1) et Mariem (W8) ─────────
+   Toujours utilisées avec motion-safe: (rien ne bouge si le visiteur demande moins d'animations). */
+/* Sprint 8 : soleil qui se lève (DesertVivant soleilLevant, /reves uniquement) */
+@keyframes soleil-lever {
+  from {
+    transform: translateY(160px);
+    opacity: 0.6;
+  }
+}
+@keyframes rayons {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: rotate(3deg);
+    opacity: 1;
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(60px, -80px);
+    opacity: 0;
+  }
+}
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes mariem-respirer {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.6px) scale(1.015);
+  }
+}
+@keyframes mariem-cligner {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ───────── Sprint 6 : interface vivante (toujours avec motion-safe:) ───────── */
+@keyframes onde-son {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scaleX(1.35);
+    opacity: 0.6;
+  }
+}
+@keyframes pulse-compteur {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes nuage {
+  from {
+    transform: translateX(-30vw);
+  }
+  to {
+    transform: translateX(130vw);
+  }
+}
+@keyframes souffle {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(260px);
+    opacity: 0;
+  }
+}
+@keyframes ken-burns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12) translate(-2%, -1%);
+  }
+}
+
+/* ───────── Accessibilité ───────── */
+:focus-visible {
+  outline: 3px solid var(--color-porte);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: var(--color-encre);
+  color: var(--color-sable-clair);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-bouton);
+}
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

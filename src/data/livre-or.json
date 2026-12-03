@@ -1,0 +1,72 @@
+{
+  "titrePage": "Le livre d'or de 2046",
+  "titreLivre": "Livre d'or",
+  "sousTitreLivre": "Khaïma 2046",
+  "titreLecture": "Les mots des voyageurs",
+  "titreEcrire": "Laissez un conseil ou une idée pour 2046",
+  "consigne": "120 caractères au plus. Entrée pour signer.",
+  "placeholder": "Écrivez ici, sur les lignes…",
+  "signe": "Signé :",
+  "placeholderPrenom": "votre prénom (facultatif)",
+  "boutonSigner": "Signer le livre",
+  "boutonLire": "Lire le livre",
+  "boutonRetour": "Revenir à ma page",
+  "pagePrecedente": "Page précédente",
+  "pageSuivante": "Page suivante",
+  "livreVide": "Le livre attend son premier mot.",
+  "mentionExemple": "exemple",
+  "erreurVide": "Écrivez un conseil ou une idée avant de signer.",
+  "tampon": "Khaïma 2046",
+  "statut": "Votre mot est gardé dans le livre de 2046.",
+  "merci": "Merci, votre étoile brille maintenant dans le ciel de 2046.",
+  "visiteur": {
+    "sansPrenom": "Un voyageur du temps",
+    "lieu": "de passage en 2046"
+  },
+  "signaturesExemples": [
+    {
+      "prenom": "Brahim",
+      "ville": "Tidjikja"
+    },
+    {
+      "prenom": "Mariama",
+      "ville": "Kaédi"
+    },
+    {
+      "prenom": "Oumar",
+      "ville": "Néma"
+    },
+    {
+      "prenom": "Aïcha",
+      "ville": "Nouakchott"
+    },
+    {
+      "prenom": "Sidi",
+      "ville": "Atar"
+    },
+    {
+      "prenom": "مريم",
+      "ville": "شنقيط"
+    },
+    {
+      "prenom": "Yacoub",
+      "ville": "Nouadhibou"
+    },
+    {
+      "prenom": "Fatimetou",
+      "ville": "Kiffa"
+    },
+    {
+      "prenom": "أحمد",
+      "ville": "روصو"
+    },
+    {
+      "prenom": "خديجة",
+      "ville": "نواذيبو"
+    }
+  ],
+  "erreurCourt": "Votre mot doit faire au moins 5 caractères.",
+  "boutonSigne": "Livre signé ✓",
+  "ecrireAutre": "Écrire un autre mot",
+  "page": "Page"
+}

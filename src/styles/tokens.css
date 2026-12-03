@@ -1,0 +1,97 @@
+/*
+ * ─────────────────────────────────────────────────────────────
+ *  Design tokens « verre & sable » — Khaïma 2046
+ *  SOURCE UNIQUE des couleurs, polices, rayons et espacements.
+ *  Synchronisé avec docs/design/tokens.json (pour Figma).
+ *
+ *  Utilisation Tailwind : bg-sable, text-encre, border-or,
+ *  font-titre, font-chiffre, rounded-vitre, rounded-bouton…
+ *  Ne JAMAIS écrire une couleur en dur (#xxxxxx) dans un composant :
+ *  ajoutez-la ici si elle manque.
+ * ─────────────────────────────────────────────────────────────
+ */
+@theme {
+  /* Fonds */
+  --color-sable: #f6e7cf; /* fond principal */
+  --color-sable-clair: #fbf4e8; /* texte sur encre, socles */
+  --color-papier: #fbf7f0; /* fond du mode simple */
+  --color-dune: #e7c89a; /* sol, dunes */
+  --color-ligne: #d8c6ae; /* séparateurs */
+
+  /* Accents */
+  --color-or: #d7a15a; /* chemin de lumière, progression */
+  --color-lumiere: #ffd27a; /* chemin éclairé, bouton de nuit */
+  --color-porte: #e07b2a; /* Porte 2026, focus clavier, Mariem */
+  --color-terre: #a76b3a; /* année secondaire */
+
+  /* Texte */
+  --color-encre: #3f2416; /* texte principal, bouton principal (contraste 12:1 sur sable) */
+  --color-encre-moyenne: #4a2d22; /* paragraphes */
+  --color-encre-douce: #6b4a30; /* légendes (contraste ≥ 6:1 sur sable) */
+
+  /* Futur et nuit */
+  --color-brume: #9aa3ad; /* souvenirs effacés */
+  --color-nuit: #0f1a2e; /* mur des rêves */
+  --color-nuit-texte: #e8dccb; /* texte secondaire sur nuit */
+
+  /* Ciel de la scène 3D (US-3.7) : aube 2006 → midi 2026 → couchant 2046 */
+  --color-ciel-aube-haut: #f4b9a0;
+  --color-ciel-aube-bas: #f8e3c8;
+  --color-ciel-midi-haut: #e5c18f;
+  --color-ciel-midi-bas: #f6e7cf;
+  --color-ciel-couchant-haut: #d9895b;
+  --color-ciel-couchant-bas: #f1c79b;
+
+  /* Illustration de Mariem (W8, finalisation) : visage et mains ; melhfa en porte et or */
+  --color-peau: #8a5536;
+
+  /* Livre d'or de 2046 (/reves, Sprint 8) : couverture, papier, encre, tampon */
+  --color-cuir: #6b3d22; /* couverture (titre en lumière : contraste 6,4:1) */
+  --color-cuir-sombre: #4a2915; /* tranche et revers de la couverture */
+  --color-papier-creme: #fbf3df; /* pages du livre */
+  --color-papier-tranche: #e6d6b8; /* épaisseur des pages, verso */
+  --color-encre-plume: #1f2a52; /* écriture manuscrite (contraste 12,9:1 sur papier crème) */
+  --color-tampon: #a8322a; /* tampon « Khaïma 2046 », marge du cahier (6,1:1 sur papier crème) */
+  --color-ligne-cahier: #9fb8d0; /* lignes du cahier (décor, pas du texte) */
+
+  /* Salles (socles 3D et pastilles) */
+  /* Sprint 10 (lot 2) : couleurs intuitives, encre dessus ≥ 4,5:1 ; jamais seules (icône + nom partout) */
+  --color-salle-sante: #ef6650; /* rouge (encre dessus : 4,5:1) */
+  --color-salle-environnement: #6baf72; /* vert (5,4:1) */
+  --color-salle-espace: #9d8ae0; /* violet (4,8:1) */
+  --color-salle-numerique: #d7a15a; /* or (6,2:1) */
+  --color-salle-education: #d98aa3; /* Sprint 10 : Éducation & Société (encre dessus : 5,5:1) */
+
+  /* Polices (auto-hébergées via Fontsource, voir app/layout.tsx) */
+  /* Perf : polices chargées par next/font (src/styles/polices.ts), variables posées sur <html> */
+  --font-titre: var(--police-fraunces), Georgia, serif;
+  --font-texte: var(--police-dm-sans), system-ui, sans-serif;
+  --font-chiffre: var(--police-space-mono), ui-monospace, monospace;
+
+  /* Ombres chaudes (B3, Sprint 6), teinte encre : vitres, cartes, boutons, Dialog.
+     Utilisation Tailwind : shadow-vitre-sm, shadow-vitre-md, shadow-vitre-lg */
+  --shadow-vitre-sm: 0 1px 2px rgb(63 36 22 / 0.08), 0 2px 8px rgb(63 36 22 / 0.08);
+  --shadow-vitre-md: 0 4px 12px rgb(63 36 22 / 0.12), 0 8px 24px rgb(63 36 22 / 0.1);
+  --shadow-vitre-lg: 0 12px 32px rgb(63 36 22 / 0.16), 0 24px 64px rgb(63 36 22 / 0.14);
+
+  /* Rayons : angles presque vifs, comme une vitrine de musée */
+  --radius-bouton: 2px;
+  --radius-vitre: 4px;
+  --radius-feuille: 12px; /* panneau bas sur mobile */
+
+  /* Espacements : utilisez l'échelle Tailwind (base 4px) en multiples de 8 :
+     2 (8px) · 4 (16px) · 6 (24px) · 8 (32px) · 12 (48px) · 16 (64px) */
+}
+
+/*
+ * Livre d'or (Sprint 8) : écriture manuscrite. Les variables --font-manuscrite (Caveat) et
+ * --font-manuscrite-ar (Aref Ruqaa, glyphes arabes) sont posées par next/font sur /reves uniquement.
+ * « inline » : la classe font-plume utilise directement cette pile (les variables n'existent pas sur :root).
+ * Repli : Segoe Print (Windows), Bradley Hand (Apple), puis cursive (jamais Comic Sans en premier).
+ * Dans un fichier CSS, NE PAS écrire var(--font-plume) : résolue sur :root, elle perd Caveat.
+ */
+@theme inline {
+  --font-plume:
+    var(--font-manuscrite, "Segoe Print"), var(--font-manuscrite-ar, "Segoe Print"), "Segoe Print",
+    "Bradley Hand", cursive;
+}

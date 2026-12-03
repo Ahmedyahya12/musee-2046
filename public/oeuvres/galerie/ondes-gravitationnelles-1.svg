@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Deux astres qui tournent l'un autour de l'autre dans un ciel étoilé, entourés d'ondes concentriques qui s'éloignent</title>
+  <defs>
+    <radialGradient id="coeur" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8f7ad6" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#8f7ad6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="#0f1a2e"/>
+  <g fill="#e8dccb">
+    <circle cx="90" cy="80" r="3"/><circle cx="210" cy="190" r="2"/><circle cx="330" cy="60" r="2.5"/>
+    <circle cx="1040" cy="110" r="3"/><circle cx="1130" cy="260" r="2"/><circle cx="930" cy="40" r="2"/>
+    <circle cx="120" cy="620" r="2.5"/><circle cx="250" cy="730" r="2"/><circle cx="1090" cy="650" r="3"/>
+    <circle cx="980" cy="740" r="2"/><circle cx="60" cy="380" r="2"/><circle cx="1160" cy="430" r="2.5"/>
+    <circle cx="420" cy="740" r="2"/><circle cx="780" cy="60" r="2"/>
+  </g>
+  <circle cx="600" cy="400" r="320" fill="url(#coeur)"/>
+  <g fill="none" stroke-width="5">
+    <ellipse cx="600" cy="400" rx="560" ry="360" stroke="#9aa3ad" opacity="0.2"/>
+    <ellipse cx="600" cy="400" rx="460" ry="290" stroke="#9aa3ad" opacity="0.3"/>
+    <ellipse cx="600" cy="400" rx="360" ry="225" stroke="#8f7ad6" opacity="0.5"/>
+    <ellipse cx="600" cy="400" rx="270" ry="165" stroke="#8f7ad6" opacity="0.7"/>
+    <ellipse cx="600" cy="400" rx="190" ry="115" stroke="#d7a15a" opacity="0.8"/>
+  </g>
+  <ellipse cx="600" cy="400" rx="110" ry="60" fill="none" stroke="#fbf4e8" stroke-width="3" stroke-dasharray="10 12" opacity="0.6"/>
+  <circle cx="500" cy="400" r="46" fill="#ffd27a"/>
+  <circle cx="500" cy="400" r="70" fill="#ffd27a" opacity="0.2"/>
+  <circle cx="708" cy="400" r="34" fill="#e07b2a"/>
+  <circle cx="708" cy="400" r="54" fill="#e07b2a" opacity="0.2"/>
+  <path d="M470 380 A40 40 0 0 1 520 362" stroke="#fbf4e8" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>

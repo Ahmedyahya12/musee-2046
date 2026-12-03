@@ -1,0 +1,72 @@
+import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre, Vitre } from "@/components/ui";
+import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
+import type { Oeuvre } from "@/lib/types";
+import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
+
+type Props = {
+  oeuvre: Oeuvre;
+  /** Masqué (mais monté) pendant le Dialog : le focus pourra revenir sur « Lire l'histoire ». */
+  masque: boolean;
+  onLire: () => void;
+  onFermer: () => void;
+};
+
+/** US-2.5 : petit cartel de l'œuvre ouverte. À gauche sur desktop, au-dessus de la barre sur mobile. */
+export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
+  return (
+    <Vitre
+      as="section"
+      aria-labelledby="titre-cartel"
+      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:w-86 sm:p-6 ${masque ? "invisible" : ""}`}
+    >
+      <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:text-[13px]">
+        <span>{numero(oeuvre.numero)}</span>
+        <span className="inline-flex items-center gap-1">
+          <IconeSalle salle={oeuvre.salle} taille={14} />
+          Salle {SALLES[oeuvre.salle].nom}
+        </span>
+      </p>
+      <div className="bg-encre/25 h-px" aria-hidden="true" />
+      <div className="flex items-start gap-3">
+        {/* I3 (Sprint 5) : vignette carrée ; le texte alternatif est lu, le titre reste à côté */}
+        <ImageOeuvre
+          key={oeuvre.id}
+          src={oeuvre.image}
+          alt={oeuvre.imageAlt}
+          taille={80}
+          className="size-16 sm:size-20"
+        />
+        <div className="flex min-w-0 flex-col gap-1">
+          <p className="font-chiffre text-encre-douce text-sm font-bold">
+            {oeuvre.annee}
+            {oeuvre.futur ? <span className="font-texte font-medium"> · Souvenir du futur</span> : null}
+          </p>
+          <h2 id="titre-cartel" className="font-titre text-[24px] leading-tight font-semibold sm:text-[28px]">
+            {oeuvre.titre}
+          </h2>
+        </div>
+      </div>
+      <p className="text-encre-moyenne text-[15px] leading-relaxed">{oeuvre.court}</p>
+      <div className="flex flex-wrap gap-2">
+        <Bouton id={ID_BOUTON_HISTOIRE} className="flex-1" onClick={onLire}>
+          Lire l&apos;histoire
+        </Bouton>
+        {/* US-3.6 : la key coupe la lecture quand l'œuvre change (démontage du bouton). U6 : icône + texte. */}
+        <BoutonEcouter
+          key={oeuvre.id}
+          cle={`cartel-${oeuvre.id}`}
+          texte={texteAudio(oeuvre)}
+          nom="le cartel"
+        />
+        <Bouton
+          variante="secondaire"
+          className="w-12 flex-none px-0"
+          aria-label="Fermer le cartel"
+          onClick={onFermer}
+        >
+          <IconeFermer />
+        </Bouton>
+      </div>
+    </Vitre>
+  );
+}

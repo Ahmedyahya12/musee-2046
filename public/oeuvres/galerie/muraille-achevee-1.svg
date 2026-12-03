@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Vue aérienne d'une large bande d'arbres verts qui traverse le désert de sable jusqu'à l'horizon, sous un ciel de couchant</title>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d9895b"/>
+      <stop offset="1" stop-color="#f1c79b"/>
+    </linearGradient>
+    <g id="arbre">
+      <circle r="16" fill="#6baf72"/>
+      <circle cx="-5" cy="-5" r="7" fill="#9fb8d0" opacity="0.35"/>
+    </g>
+  </defs>
+  <rect width="1200" height="800" fill="url(#ciel)"/>
+  <circle cx="600" cy="160" r="60" fill="#ffd27a"/>
+  <circle cx="600" cy="160" r="100" fill="#ffd27a" opacity="0.3"/>
+  <path d="M0 200 H1200 V800 H0 Z" fill="#e7c89a"/>
+  <path d="M0 260 C200 240 400 270 600 250 C800 232 1000 262 1200 246 V300 C1000 320 800 290 600 310 C400 330 200 300 0 320 Z" fill="#d7a15a" opacity="0.4"/>
+  <path d="M0 520 C220 480 420 560 640 520 C860 480 1040 540 1200 510 V600 C1040 630 860 570 640 610 C420 650 220 570 0 610 Z" fill="#d7a15a" opacity="0.35"/>
+  <path d="M570 200 L630 200 L960 800 L240 800 Z" fill="#6baf72"/>
+  <path d="M570 200 L630 200 L960 800 L240 800 Z" fill="#3f2416" opacity="0.18"/>
+  <g>
+    <use href="#arbre" transform="translate(600 230) scale(0.35)"/>
+    <use href="#arbre" transform="translate(585 260) scale(0.45)"/>
+    <use href="#arbre" transform="translate(618 262) scale(0.45)"/>
+    <use href="#arbre" transform="translate(570 300) scale(0.6)"/>
+    <use href="#arbre" transform="translate(605 305) scale(0.6)"/>
+    <use href="#arbre" transform="translate(638 300) scale(0.6)"/>
+    <use href="#arbre" transform="translate(550 360) scale(0.8)"/>
+    <use href="#arbre" transform="translate(595 365) scale(0.8)"/>
+    <use href="#arbre" transform="translate(640 358) scale(0.8)"/>
+    <use href="#arbre" transform="translate(680 366) scale(0.8)"/>
+    <use href="#arbre" transform="translate(500 450) scale(1.1)"/>
+    <use href="#arbre" transform="translate(560 456) scale(1.1)"/>
+    <use href="#arbre" transform="translate(620 448) scale(1.1)"/>
+    <use href="#arbre" transform="translate(680 458) scale(1.1)"/>
+    <use href="#arbre" transform="translate(740 450) scale(1.1)"/>
+    <use href="#arbre" transform="translate(420 580) scale(1.5)"/>
+    <use href="#arbre" transform="translate(500 590) scale(1.5)"/>
+    <use href="#arbre" transform="translate(580 578) scale(1.5)"/>
+    <use href="#arbre" transform="translate(660 592) scale(1.5)"/>
+    <use href="#arbre" transform="translate(740 580) scale(1.5)"/>
+    <use href="#arbre" transform="translate(820 590) scale(1.5)"/>
+    <use href="#arbre" transform="translate(330 730) scale(2)"/>
+    <use href="#arbre" transform="translate(430 745) scale(2)"/>
+    <use href="#arbre" transform="translate(530 728) scale(2)"/>
+    <use href="#arbre" transform="translate(630 742) scale(2)"/>
+    <use href="#arbre" transform="translate(730 730) scale(2)"/>
+    <use href="#arbre" transform="translate(830 744) scale(2)"/>
+    <use href="#arbre" transform="translate(910 728) scale(2)"/>
+  </g>
+  <path d="M300 800 L600 200 M900 800 L600 200" stroke="#a76b3a" stroke-width="3" opacity="0.25"/>
+</svg>

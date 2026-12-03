@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Le grand miroir doré en nid d'abeille d'un télescope spatial, devant une nébuleuse aux couleurs chaudes et violettes</title>
+  <defs>
+    <radialGradient id="neb1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9895b" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#d9895b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8f7ad6" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#8f7ad6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="neb3" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#d7a15a"/>
+    </linearGradient>
+    <polygon id="hex" points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="url(#or)" stroke="#a76b3a" stroke-width="4"/>
+  </defs>
+  <rect width="1200" height="800" fill="#0f1a2e"/>
+  <ellipse cx="260" cy="220" rx="380" ry="260" fill="url(#neb1)"/>
+  <ellipse cx="980" cy="560" rx="400" ry="300" fill="url(#neb2)"/>
+  <ellipse cx="900" cy="160" rx="260" ry="180" fill="url(#neb3)"/>
+  <ellipse cx="200" cy="640" rx="260" ry="160" fill="url(#neb2)"/>
+  <g fill="#fbf4e8">
+    <circle cx="120" cy="90" r="3"/><circle cx="1080" cy="90" r="3"/><circle cx="1140" cy="330" r="2"/>
+    <circle cx="70" cy="420" r="2.5"/><circle cx="1010" cy="740" r="2"/><circle cx="160" cy="760" r="2"/>
+    <circle cx="430" cy="60" r="2"/><circle cx="760" cy="740" r="2.5"/>
+  </g>
+  <path d="M600 400 L360 720 M600 400 L840 720 M600 400 V740" stroke="#9aa3ad" stroke-width="10" opacity="0.7"/>
+  <path d="M600 400 L600 120" stroke="#9aa3ad" stroke-width="8"/>
+  <circle cx="600" cy="118" r="18" fill="#9aa3ad"/>
+  <g transform="translate(600 400)">
+    <use href="#hex" transform="translate(0 0)"/>
+    <use href="#hex" transform="translate(0 -100)"/>
+    <use href="#hex" transform="translate(0 100)"/>
+    <use href="#hex" transform="translate(-87 -50)"/>
+    <use href="#hex" transform="translate(87 -50)"/>
+    <use href="#hex" transform="translate(-87 50)"/>
+    <use href="#hex" transform="translate(87 50)"/>
+    <use href="#hex" transform="translate(-174 0)"/>
+    <use href="#hex" transform="translate(174 0)"/>
+    <use href="#hex" transform="translate(-174 -100)"/>
+    <use href="#hex" transform="translate(174 -100)"/>
+    <use href="#hex" transform="translate(-174 100)"/>
+    <use href="#hex" transform="translate(174 100)"/>
+    <use href="#hex" transform="translate(-87 -150)"/>
+    <use href="#hex" transform="translate(87 -150)"/>
+    <use href="#hex" transform="translate(-87 150)"/>
+    <use href="#hex" transform="translate(87 150)"/>
+    <circle cx="0" cy="0" r="16" fill="#0f1a2e"/>
+    <polygon points="-130,-170 -40,-170 -200,60 -230,10" fill="#fbf4e8" opacity="0.18"/>
+  </g>
+</svg>

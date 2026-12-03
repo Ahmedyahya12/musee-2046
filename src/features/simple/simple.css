@@ -1,0 +1,96 @@
+/*
+ * Mode simple (Sprint 9) : CSS GLOBAL de la feature, classes préfixées « simple- » (pas de CSS module,
+ * voir CLAUDE.md). AUCUNE bibliothèque d'animation sur /simple : tout est en CSS.
+ * Sans JavaScript, tout est visible (les états de départ des animations ne s'appliquent que lorsque
+ * JavaScript a posé data-anime="oui"). Mouvement réduit : aucun effet.
+ */
+
+/* ─── Cartes : entrée en cascade à l'apparition ─────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .simple-liste[data-anime="oui"] > .simple-apparait {
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 0.5s ease,
+      translate 0.5s ease;
+    transition-delay: calc(var(--rang, 0) * 70ms);
+  }
+  .simple-liste[data-anime="oui"] > .simple-apparait[data-visible="oui"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ─── Cartes : survol ET focus clavier = même effet ─────────────────────── */
+.simple-carte {
+  transition:
+    translate 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.simple-carte:is(:hover, :focus-within) {
+  box-shadow: var(--shadow-vitre-md);
+}
+.simple-carte img {
+  transition: scale 0.4s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .simple-carte:is(:hover, :focus-within) {
+    translate: 0 -4px;
+  }
+  .simple-carte:is(:hover, :focus-within) img {
+    scale: 1.04;
+  }
+}
+
+/* ─── Filtres : indicateur actif qui glisse ─────────────────────────────── */
+.simple-indicateur {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--l, 0);
+  height: var(--h, 0);
+  translate: var(--x, 0) var(--y, 0);
+  border-radius: var(--radius-bouton);
+  background: var(--color-encre);
+  box-shadow: var(--shadow-vitre-sm);
+  opacity: 0;
+  pointer-events: none;
+}
+.simple-filtres[data-pret="oui"] .simple-indicateur {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .simple-filtres[data-pret="oui"] .simple-indicateur {
+    transition:
+      translate 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+      width 0.3s cubic-bezier(0.3, 0.7, 0.2, 1),
+      height 0.3s ease;
+  }
+}
+/* Sans JavaScript (indicateur pas encore placé) : le bouton actif garde son propre fond */
+.simple-filtres:not([data-pret="oui"]) .simple-filtre[aria-pressed="true"] {
+  background: var(--color-encre);
+}
+
+/* ─── Boutons de réglage et de filtre : ombre douce, soulèvement, pression ─ */
+.simple-bouton {
+  box-shadow: var(--shadow-vitre-sm);
+  transition:
+    translate 0.15s ease,
+    scale 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.simple-bouton:hover:not(:disabled) {
+  box-shadow: var(--shadow-vitre-md);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .simple-bouton:hover:not(:disabled) {
+    translate: 0 -2px;
+  }
+  .simple-bouton:active:not(:disabled) {
+    translate: 0 0;
+    scale: 0.97;
+  }
+}

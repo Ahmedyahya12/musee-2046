@@ -1,0 +1,162 @@
+/*
+ * Billet d'entrée (Sprint 11) : CSS GLOBAL du composant, classes préfixées « billet- »
+ * (pas de CSS module, voir CLAUDE.md). Objet en CSS 3D : 2 faces (preserve-3d), bords dentelés,
+ * souche perforée, ombre douce. Seuls transform et opacity sont animés (GPU).
+ */
+
+.billet-scene {
+  position: relative;
+  width: min(92vw, 34rem);
+  perspective: 1200px;
+}
+
+.billet {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+}
+
+/* Ombre portée douce, posée sous le billet (statique) */
+.billet-ombre {
+  position: absolute;
+  inset: auto 8% -1.1rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-encre) 30%, transparent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.billet-face {
+  position: relative;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background:
+    radial-gradient(
+      ellipse at 85% 120%,
+      color-mix(in srgb, var(--color-or) 18%, transparent),
+      transparent 60%
+    ),
+    var(--color-papier-creme);
+  color: var(--color-encre);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  /* Bords gauche et droit dentelés (demi-cercles découpés) */
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 0.32rem, black 0.36rem) left / 50.5% 0.9rem repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 0.32rem, black 0.36rem) right / 50.5% 0.9rem repeat-y;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 0.32rem, black 0.36rem) left / 50.5% 0.9rem repeat-y,
+    radial-gradient(circle at 100% 50%, transparent 0.32rem, black 0.36rem) right / 50.5% 0.9rem repeat-y;
+}
+
+/* Épaisseur : les deux faces sont écartées de 3 px dans l'espace */
+.billet-recto {
+  display: grid;
+  grid-template-columns: 1fr minmax(4.5rem, 27%);
+  transform: translateZ(1.5px);
+}
+.billet-verso {
+  transform: rotateY(180deg) translateZ(1.5px);
+}
+/* Tranche visible (feuillets) sous chaque face */
+.billet-face::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--color-papier-tranche);
+}
+
+/* Bandeau du haut */
+.billet-bandeau {
+  background: var(--color-cuir);
+  color: var(--color-lumiere);
+}
+
+/* Souche perforée (séparée par des pointillés) */
+.billet-souche {
+  position: relative;
+  border-left: 2px dashed color-mix(in srgb, var(--color-encre) 45%, transparent);
+  background: color-mix(in srgb, var(--color-or) 14%, var(--color-papier-creme));
+  transform-origin: 0 0;
+}
+.billet-souche-texte {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+/* Tampon « Khaïma 2046 » */
+.billet-tampon {
+  position: absolute;
+  right: 30%;
+  bottom: 12%;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  aspect-ratio: 1;
+  border: 3px double var(--color-tampon);
+  border-radius: 50%;
+  color: var(--color-tampon);
+  font-family: var(--font-chiffre);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* Reflet doré holographique qui glisse sur le billet */
+.billet-reflet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+.billet-reflet-bande {
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    color-mix(in srgb, var(--color-lumiere) 80%, transparent) 46%,
+    color-mix(in srgb, var(--color-salle-espace) 45%, transparent) 50%,
+    color-mix(in srgb, var(--color-or) 70%, transparent) 54%,
+    transparent 62%
+  );
+}
+@media (prefers-reduced-motion: no-preference) {
+  .billet-reflet-bande {
+    animation: billet-reflet 5s ease-in-out infinite alternate;
+  }
+}
+@keyframes billet-reflet {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(25%);
+  }
+}
+
+/* Mouvement réduit (ou billet « plat ») : aucune 3D, on montre une face ou l'autre en fondu */
+.billet--plat .billet-recto,
+.billet--plat .billet-verso {
+  transform: none;
+  transition: opacity 0.3s ease;
+}
+.billet--plat .billet-verso {
+  opacity: 0;
+}
+.billet--plat[data-retourne="oui"] .billet-recto {
+  opacity: 0;
+}
+.billet--plat[data-retourne="oui"] .billet-verso {
+  opacity: 1;
+}

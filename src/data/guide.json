@@ -1,0 +1,34 @@
+[
+  {
+    "id": "bienvenue",
+    "oeuvreId": null,
+    "annee": 2006,
+    "texte": "Bienvenue ! Je suis Mariem. J'ai vu 2046 et je veux vous montrer comment on y arrive. Avancez avec moi sur le chemin de lumière."
+  },
+  {
+    "id": "smartphone",
+    "oeuvreId": "smartphone",
+    "texte": "Voici 2007. Un petit écran dans la poche va changer la façon dont l'humanité parle, apprend et se soigne."
+  },
+  {
+    "id": "muraille",
+    "oeuvreId": "muraille-verte",
+    "texte": "La même année, chez nous au Sahel, onze pays décident de soigner la terre au lieu de fuir le désert."
+  },
+  {
+    "id": "arnm",
+    "oeuvreId": "vaccins-arnm",
+    "texte": "2020. Une idée à laquelle presque personne ne croyait protège des millions de vies. La persévérance est aussi une invention."
+  },
+  {
+    "id": "porte",
+    "oeuvreId": null,
+    "annee": 2026,
+    "texte": "Voici la Porte : nous sommes en 2026. Derrière, mes souvenirs du futur s'effacent dans le sable. Prenez la lanterne !"
+  },
+  {
+    "id": "eau",
+    "oeuvreId": "eau-du-soleil",
+    "texte": "Éclairez ce souvenir : en 2031, le soleil donne de l'eau à chaque village. Sauvez les autres, puis venez allumer votre étoile."
+  }
+]

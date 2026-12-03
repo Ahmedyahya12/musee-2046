@@ -1,0 +1,1 @@
+export { FicheOeuvre } from "./FicheOeuvre";

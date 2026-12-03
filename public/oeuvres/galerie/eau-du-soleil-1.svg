@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="t">
+  <title id="t">Une maison de village dont le panneau solaire sur le toit remplit une jarre d'eau, devant laquelle un enfant sourit</title>
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5c18f"/>
+      <stop offset="1" stop-color="#f6e7cf"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#ciel)"/>
+  <circle cx="980" cy="150" r="70" fill="#fbf4e8"/>
+  <circle cx="980" cy="150" r="110" fill="#ffd27a" opacity="0.35"/>
+  <path d="M0 560 C300 520 600 560 900 530 C1040 516 1140 530 1200 524 V800 H0 Z" fill="#e7c89a"/>
+  <rect x="0" y="620" width="1200" height="180" fill="#d7a15a" opacity="0.45"/>
+  <g>
+    <rect x="260" y="330" width="420" height="290" fill="#a76b3a"/>
+    <rect x="260" y="310" width="420" height="30" fill="#6b3d22"/>
+    <rect x="420" y="450" width="100" height="170" rx="50" fill="#4a2915"/>
+    <rect x="310" y="410" width="70" height="70" fill="#4a2915"/>
+    <rect x="570" y="410" width="70" height="70" fill="#4a2915"/>
+    <path d="M310 410 H380 M570 410 H640" stroke="#d7a15a" stroke-width="6"/>
+  </g>
+  <g transform="translate(330 250) skewX(-14)">
+    <rect x="0" y="0" width="300" height="70" fill="#1f2a52" stroke="#9aa3ad" stroke-width="6"/>
+    <path d="M75 0 V70 M150 0 V70 M225 0 V70 M0 35 H300" stroke="#5b8fc9" stroke-width="4"/>
+    <polygon points="10,6 120,6 60,64 4,64" fill="#fbf4e8" opacity="0.15"/>
+  </g>
+  <path d="M340 320 V300 M610 320 V300" stroke="#9aa3ad" stroke-width="8"/>
+  <path d="M680 340 H760 V470" stroke="#9aa3ad" stroke-width="12" fill="none" stroke-linejoin="round"/>
+  <path d="M760 480 C750 500 770 500 760 480 Z" fill="#5b8fc9"/>
+  <ellipse cx="760" cy="496" rx="8" ry="12" fill="#5b8fc9"/>
+  <g transform="translate(770 600)">
+    <ellipse cx="0" cy="40" rx="90" ry="14" fill="#4a2915" opacity="0.35"/>
+    <path d="M-50 -90 H50 L44 -70 C90 -40 92 20 50 40 H-50 C-92 20 -90 -40 -44 -70 Z" fill="#6b3d22"/>
+    <ellipse cx="0" cy="-88" rx="50" ry="12" fill="#5b8fc9"/>
+    <path d="M-60 -20 C-30 -10 30 -10 60 -20" stroke="#d7a15a" stroke-width="6" fill="none"/>
+  </g>
+  <g transform="translate(940 560)">
+    <ellipse cx="0" cy="92" rx="60" ry="12" fill="#4a2915" opacity="0.3"/>
+    <path d="M-46 90 C-46 20 -36 -10 0 -10 C36 -10 46 20 46 90 Z" fill="#e07b2a"/>
+    <circle cx="0" cy="-48" r="40" fill="#8a5536"/>
+    <path d="M-40 -60 C-36 -96 36 -96 40 -60 C26 -76 -26 -76 -40 -60 Z" fill="#3f2416"/>
+    <circle cx="-14" cy="-50" r="4" fill="#3f2416"/>
+    <circle cx="14" cy="-50" r="4" fill="#3f2416"/>
+    <path d="M-16 -32 C-8 -20 8 -20 16 -32" stroke="#3f2416" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M-44 20 L-110 -10" stroke="#8a5536" stroke-width="16" stroke-linecap="round"/>
+  </g>
+</svg>
