@@ -233,3 +233,18 @@ export function suivant() {
   if (etat.statut === "lecture") dire();
   else changer({ morceau: phrases[position]?.morceau ?? etat.morceau });
 }
+
+/**
+ * V2 (phase 3) : revient au DÉBUT du morceau précédent (l'œuvre précédente) ; sur le premier morceau,
+ * le relit depuis son début. En pause, la lecture reste en pause à la nouvelle place.
+ */
+export function precedent() {
+  if (!voixDisponible() || etat.statut === "arret") return;
+  annuler();
+  const courant = phrases[position]?.morceau ?? etat.morceau;
+  const cible = Math.max(courant - 1, phrases[0]?.morceau ?? 0);
+  const i = phrases.findIndex((p) => p.morceau === cible);
+  position = i < 0 ? 0 : i;
+  if (etat.statut === "lecture") dire();
+  else changer({ morceau: phrases[position]?.morceau ?? etat.morceau });
+}
