@@ -128,11 +128,27 @@ function verifier() {
   if (id !== lue) lireOeuvre(id);
 }
 
+/** Nombre de boutons montés (la galerie en place un pour mobile et un pour ordinateur) */
+let montages = 0;
+let arreterSuivi: (() => void) | null = null;
+
 /**
  * Suit le musée (monté avec le bouton) : œuvre active, visite de Mariem, onglet caché.
- * Renvoie la fonction de nettoyage, qui coupe l'audioguide (changement de page).
+ * Un seul suivi, quel que soit le nombre de boutons. Renvoie la fonction de nettoyage : quand le
+ * dernier bouton est démonté (changement de page), l'audioguide est coupé.
  */
 export function suivreLeMusee(): () => void {
+  montages++;
+  if (montages === 1) arreterSuivi = demarrerSuivi();
+  return () => {
+    montages--;
+    if (montages > 0) return;
+    arreterSuivi?.();
+    arreterSuivi = null;
+  };
+}
+
+function demarrerSuivi(): () => void {
   const situation = (s: EtatMusee) => (enVisite(s) ? "visite" : `oeuvre:${oeuvreActive(s)}`);
   let suivie = situation(useMusee.getState());
   let minuteur: ReturnType<typeof setTimeout> | undefined;

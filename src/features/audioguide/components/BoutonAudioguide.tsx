@@ -60,7 +60,8 @@ export function BoutonAudioguide() {
   if (!disponible) return null;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    // Tablette : les deux boutons empilés à droite (côte à côte, ils toucheraient le panneau Mission)
+    <div className="flex flex-wrap items-center gap-2 sm:flex-col sm:items-end lg:flex-row lg:justify-end">
       <button
         type="button"
         aria-pressed={actif}

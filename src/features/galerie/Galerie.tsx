@@ -45,7 +45,7 @@ type Props = {
   /** Visite de Mariem (features/guide), assemblée par la page */
   guide?: ReactNode;
   jeu?: MorceauxJeu;
-  /** V2 (phase 3) : bouton de l'audioguide (features/audioguide), en haut à gauche sous le logo */
+  /** V2 (phase 3) : bouton de l'audioguide (features/audioguide) : sous « Mode simple » sur mobile, à droite ailleurs */
   audioguide?: ReactNode;
 };
 
@@ -172,11 +172,15 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
                 Mode simple
               </Link>
             ) : null}
-            {audioguide}
+            {/* V2 (phase 3) : audioguide sous « Mode simple » sur mobile… */}
+            {audioguide ? <div className="sm:hidden">{audioguide}</div> : null}
           </div>
           <div className="flex flex-col items-end gap-2">
             <Annee />
             {jeu?.pastille}
+            {/* …et à droite sous la ligne points · temps à partir de 640 px (le panneau Mission et le
+                cartel occupent alors le haut gauche). Un seul des deux est affiché (display: none). */}
+            {audioguide ? <div className="max-sm:hidden">{audioguide}</div> : null}
           </div>
         </header>
 
