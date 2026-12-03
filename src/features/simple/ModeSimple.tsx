@@ -6,13 +6,15 @@ import { EnteteAube } from "@/components/decor/EnteteAube";
 import { BarreLecture, IconeSalle } from "@/components/ui";
 import { useLecture } from "@/lib/audio/useLecture";
 import { ROUTES } from "@/lib/constantes";
-import { FUTUR, OEUVRES, PASSE, SALLES, texteAudio } from "@/lib/oeuvres";
+import { OEUVRES, SALLES } from "@/lib/oeuvres";
 import type { Salle } from "@/lib/types";
 import { useMusee } from "@/store";
 import { BarreReglages } from "./components/BarreReglages";
 import { Frise } from "./components/Frise";
+import { LecteurVisite } from "./components/LecteurVisite";
 import { idCarte, LigneOeuvre } from "./components/LigneOeuvre";
 import { useApparition, useIndicateur } from "./lib/effets";
+import { useLecteurVisite } from "./lib/lecteur";
 // CSS global de la feature (classes simple-*) : PAS de CSS module ni de motion sur /simple (CLAUDE.md)
 import "./simple.css";
 
@@ -51,23 +53,17 @@ export function ModeSimple() {
     };
   }, [taille]);
 
-  // V2 (phase 3) : une liste de textes, lus phrase par phrase (Chrome coupait le texte d'un seul bloc)
-  const toutLire = () =>
-    lire("tout", [
-      "Khaïma 2046, le musée du futur. Les réussites de l'humanité entre 2006 et 2046.",
-      "Le passé, réel.",
-      ...PASSE.map(texteAudio),
-      "Le futur, imaginé.",
-      ...FUTUR.map(texteAudio),
-    ]);
-
   const liste = filtre === "toutes" ? OEUVRES : OEUVRES.filter((o) => o.salle === filtre);
   const courant = Math.min(index, liste.length - 1);
+  // V2 (phase 3B) : lecteur « Écouter toute la visite » (les œuvres affichées, filtre compris)
+  const lecteur = useLecteurVisite(liste);
 
   useApparition(listeRef, `${filtre}:${toutVoir}:${courant}`);
   useIndicateur(filtresRef, filtre);
 
   const choisirFiltre = (f: Filtre) => {
+    // La liste change : la visite en cours s'arrête (elle se relance sur les œuvres affichées)
+    if (f !== filtre) lecteur.arreterVisite();
     setFiltre(f);
     setIndex(0);
   };
@@ -82,7 +78,7 @@ export function ModeSimple() {
   };
 
   return (
-    <div className="bg-papier text-encre min-h-svh">
+    <div className="bg-papier text-encre min-h-svh pb-(--hauteur-lecteur)">
       <BarreLecture />
       <EnteteAube>
         <header className="mx-auto flex max-w-[1040px] flex-col gap-2 px-4 pt-8 pb-16 sm:px-8 sm:pt-12 sm:pb-24">
@@ -107,7 +103,10 @@ export function ModeSimple() {
       </EnteteAube>
 
       <div className="mx-auto flex max-w-[1040px] flex-col gap-7 px-4 pb-8 sm:px-8 sm:pb-12">
-        <BarreReglages lectureDisponible={disponible} enLecture={enCours === "tout"} toutLire={toutLire} />
+        <div className="flex flex-wrap gap-2.5">
+          <BarreReglages />
+          {disponible && <LecteurVisite lecteur={lecteur} />}
+        </div>
 
         <main id="contenu" className="flex flex-col gap-7">
           <h1 className="font-titre text-3xl font-semibold sm:text-4xl">Khaïma 2046, le musée du futur</h1>
