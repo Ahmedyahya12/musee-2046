@@ -1,8 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { OEUVRES, trouverOeuvre } from "@/lib/oeuvres";
-import { arreter, etatVoix, lire, pause, reprendre } from "@/lib/voix";
+import { trouverOeuvre } from "@/lib/oeuvres";
+import { abonnerVoix, ajouter, arreter, etatVoix, lire, pause, reprendre } from "@/lib/voix";
 import { useMusee, type EtatMusee } from "@/store";
 import { texteAudioguide } from "./texte";
 import { TEXTES } from "./textes";
@@ -51,37 +51,64 @@ export function useAudioguide(): EtatAudioguide {
 /**
  * L'œuvre « devant » le visiteur :
  * 1. le cartel ouvert ;
- * 2. sinon le stand visé (clic, ← →, ◀ ▶, pastille), une fois la caméra arrivée à son année ;
- * 3. sinon, quand le visiteur ne marche pas, une œuvre de l'année où il s'est arrêté
- *    (plusieurs stands la même année : le premier ; un clic choisit le bon).
+ * 2. sinon le stand visé (clic, ← →, ◀ ▶, pastille), une fois la caméra arrivée à son année
+ *    (en route : aucune) ;
+ * 3. sinon le stand en face de l'avatar, calculé par la scène (`standEnFace`) : pour une année à
+ *    plusieurs stands, celui qui est vraiment en face ; entre deux stands, aucun.
  */
 export function oeuvreActive(s: EtatMusee): string | null {
   if (s.oeuvreOuverte) return s.oeuvreOuverte;
-  if (s.cible) {
-    const visee = trouverOeuvre(s.cible.id ?? null);
+  if (s.cible?.id !== undefined) {
+    const visee = trouverOeuvre(s.cible.id);
     return visee && visee.annee === s.annee ? visee.id : null;
   }
-  if (s.marche !== 0) return null;
-  return OEUVRES.find((o) => o.annee === s.annee)?.id ?? null;
+  return s.standEnFace;
 }
 
 const enVisite = (s: EtatMusee) => s.etapeGuide !== null;
 
+/** Œuvre dont le texte est en train d'être lu (null : rien, ou une phrase courte de l'audioguide) */
+let enCours: string | null = null;
+
+const voixDeLAudioguide = () => {
+  const v = etatVoix();
+  return v.cle === CLE_AUDIOGUIDE ? v.statut : "arret";
+};
+
+/**
+ * « M-Pesa, l'argent par SMS » → « M-Pesa » (titre jusqu'à la première virgule). En milieu de phrase,
+ * l'article initial passe en minuscule : « Vous quittez le smartphone tactile ».
+ */
+const titreCourt = (titre: string) =>
+  titre
+    .split(",")[0]
+    .trim()
+    .replace(/^(L['’]|Les? |La )/u, (article) => article.toLocaleLowerCase("fr"));
+
+/**
+ * Lit une œuvre. Si l'audioguide dit une phrase courte (activation, « Vous quittez … »), l'œuvre est
+ * lue juste après, sans la couper ; sinon elle remplace la lecture en cours.
+ */
 function lireOeuvre(id: string) {
   const oeuvre = trouverOeuvre(id);
   if (!oeuvre) return;
   lue = id;
-  lire(CLE_AUDIOGUIDE, texteAudioguide(oeuvre));
+  const phraseCourte = enCours === null && voixDeLAudioguide() === "lecture";
+  if (phraseCourte) ajouter(CLE_AUDIOGUIDE, texteAudioguide(oeuvre));
+  else lire(CLE_AUDIOGUIDE, texteAudioguide(oeuvre));
+  enCours = id;
 }
 
 /** À appeler DANS le gestionnaire du clic : la première phrase est dite tout de suite. */
 export function activerAudioguide() {
   changer({ actif: true, enPause: false });
+  enCours = null;
+  lire(CLE_AUDIOGUIDE, TEXTES.activation);
+  // Déjà devant une œuvre : elle suit la phrase d'activation
   const s = useMusee.getState();
-  const oeuvre = enVisite(s) ? null : trouverOeuvre(oeuvreActive(s));
-  // Déjà devant une œuvre : elle suit la phrase d'activation, dans la même lecture
-  lue = oeuvre?.id ?? null;
-  lire(CLE_AUDIOGUIDE, oeuvre ? [TEXTES.activation, texteAudioguide(oeuvre)] : TEXTES.activation);
+  const id = enVisite(s) ? null : oeuvreActive(s);
+  lue = null;
+  if (id) lireOeuvre(id);
 }
 
 /** Bouton « Couper », changement de page, écran de victoire */
@@ -89,6 +116,7 @@ export function couperAudioguide() {
   if (!etat.actif) return;
   changer(COUPE);
   lue = null;
+  enCours = null;
   arreter(CLE_AUDIOGUIDE);
 }
 
@@ -99,19 +127,26 @@ export function mettreEnPause() {
   if (etatVoix().cle === CLE_AUDIOGUIDE) pause();
 }
 
-/** Reprendre : l'œuvre devant laquelle on est si elle a changé, sinon la phrase interrompue */
+/**
+ * Reprendre : l'œuvre devant laquelle on est si elle n'a pas été lue ; la phrase interrompue si l'on
+ * est toujours devant la même œuvre ; sinon (parti entre-temps) l'ancienne lecture est abandonnée.
+ */
 export function reprendreAudioguide() {
   if (!etat.actif || !etat.enPause) return;
   changer({ actif: true, enPause: false });
   const s = useMusee.getState();
   if (enVisite(s)) return;
   const id = oeuvreActive(s);
+  const enPauseIci = voixDeLAudioguide() === "pause";
   if (id && id !== lue) {
+    if (enPauseIci) arreter(CLE_AUDIOGUIDE);
+    enCours = null;
     lireOeuvre(id);
-    return;
+  } else if (enPauseIci && (id === enCours || enCours === null)) reprendre();
+  else if (enPauseIci) {
+    arreter(CLE_AUDIOGUIDE);
+    enCours = null;
   }
-  const voix = etatVoix();
-  if (voix.cle === CLE_AUDIOGUIDE && voix.statut === "pause") reprendre();
 }
 
 /** Après STABILITE ms sans changement : lit l'œuvre active si elle n'a pas déjà été lue */
@@ -126,6 +161,20 @@ function verifier() {
     return;
   }
   if (id !== lue) lireOeuvre(id);
+}
+
+/**
+ * Le visiteur quitte l'œuvre dont la lecture est EN COURS : arrêt immédiat et « Vous quittez … ».
+ * Lecture déjà finie (ou en pause) : rien n'est dit.
+ */
+function quitter(nouvelle: string | null) {
+  if (!etat.actif || etat.enPause || enCours === null || nouvelle === enCours) return;
+  if (voixDeLAudioguide() !== "lecture") return;
+  const oeuvre = trouverOeuvre(enCours);
+  enCours = null;
+  // Revenir ensuite devant cette œuvre la fera relire depuis le début
+  lue = null;
+  lire(CLE_AUDIOGUIDE, TEXTES.quitter.replace("{titre}", titreCourt(oeuvre?.titre ?? "")));
 }
 
 /** Nombre de boutons montés (la galerie en place un pour mobile et un pour ordinateur) */
@@ -156,11 +205,19 @@ function demarrerSuivi(): () => void {
   const desabonner = useMusee.subscribe((s) => {
     const actuelle = situation(s);
     if (actuelle === suivie) return;
-    // La visite de Mariem suspend l'audioguide (sa vitre a son propre « Écouter ») ; il reprend après
-    if (actuelle === "visite") arreter(CLE_AUDIOGUIDE);
     suivie = actuelle;
     clearTimeout(minuteur);
+    // La visite de Mariem suspend l'audioguide (sa vitre a son propre « Écouter ») ; il reprend après
+    if (actuelle === "visite") {
+      enCours = null;
+      arreter(CLE_AUDIOGUIDE);
+    } else quitter(oeuvreActive(s));
+    // Arrivée devant une œuvre (ou entre deux stands : silence) : décision après la stabilité
     minuteur = setTimeout(verifier, STABILITE);
+  });
+  // Une lecture remplacée (bouton « Écouter ») ou terminée : plus rien « en cours » pour l'audioguide
+  const desabonnerVoix = abonnerVoix(() => {
+    if (voixDeLAudioguide() === "arret") enCours = null;
   });
 
   const surVisibilite = () => {
@@ -170,6 +227,7 @@ function demarrerSuivi(): () => void {
 
   return () => {
     desabonner();
+    desabonnerVoix();
     clearTimeout(minuteur);
     document.removeEventListener("visibilitychange", surVisibilite);
     couperAudioguide();

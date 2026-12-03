@@ -163,11 +163,42 @@ export function lire(cle: string, textes: string | string[], voix?: ReglagesVoix
   preparerVoix();
   annuler();
   const liste = Array.isArray(textes) ? textes : [textes];
-  phrases = liste.flatMap((t, morceau) => decouperPhrases(t).map((texte) => ({ texte, morceau })));
+  phrases = enPhrases(liste, 0);
   position = 0;
   reglages = voix ?? REGLAGES_DEFAUT;
   changer({ cle, statut: "lecture", morceau: -1, morceaux: liste.length });
   dire();
+}
+
+const enPhrases = (textes: string | string[], premierMorceau: number): Phrase[] =>
+  (Array.isArray(textes) ? textes : [textes]).flatMap((t, i) =>
+    decouperPhrases(t).map((texte) => ({ texte, morceau: premierMorceau + i })),
+  );
+
+/**
+ * V2 (phase 3) : ajoute des textes à la FIN de la lecture en cours, sans l'interrompre (ex. une œuvre
+ * après « Vous quittez … ») ; sans lecture en cours, lit tout de suite.
+ */
+export function ajouter(cle: string, textes: string | string[], voix?: ReglagesVoix) {
+  if (!voixDisponible()) return;
+  if (etat.statut !== "lecture") {
+    lire(cle, textes, voix);
+    return;
+  }
+  const ajout = enPhrases(textes, etat.morceaux);
+  phrases.push(...ajout);
+  changer({ cle, morceaux: etat.morceaux + (Array.isArray(textes) ? textes.length : 1) });
+}
+
+/**
+ * V2 (phase 3) : insère un texte juste APRÈS la phrase en cours (ex. « Bravo ! »), sans la couper ;
+ * la lecture reprend ensuite où elle en était. Renvoie false s'il n'y a pas de lecture en cours.
+ */
+export function insererApres(texte: string): boolean {
+  if (!voixDisponible() || etat.statut !== "lecture") return false;
+  const morceau = phrases[position]?.morceau ?? etat.morceau;
+  phrases.splice(position + 1, 0, ...enPhrases(texte, morceau).map((p) => ({ ...p, morceau })));
+  return true;
 }
 
 /** Arrête la lecture ; avec une clé, seulement si c'est elle qui est en cours. */

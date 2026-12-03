@@ -30,6 +30,12 @@ export type SliceTemps = {
    */
   anneeRetour: number | null;
   garderAnneeRetour: (annee: number | null) => void;
+  /**
+   * V2 (phase 3) : stand en face de l'avatar (calculé par la scène, lu par l'audioguide), null entre
+   * deux stands. Non sauvegardé (absent de partialize) : aucune migration.
+   */
+  standEnFace: string | null;
+  setStandEnFace: (id: string | null) => void;
 };
 
 export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set, get) => ({
@@ -58,4 +64,6 @@ export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set
   viserAnnee: (annee) => set({ cible: { annee } }),
   anneeRetour: null,
   garderAnneeRetour: (anneeRetour) => set({ anneeRetour }),
+  standEnFace: null,
+  setStandEnFace: (standEnFace) => set({ standEnFace }),
 });

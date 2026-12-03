@@ -8,5 +8,6 @@
   "activation": "Audioguide activé. Approchez-vous d'une œuvre pour l'écouter.",
   "salle": "Salle",
   "imaginee": "Œuvre imaginée : un souvenir du futur.",
-  "surImage": "Sur l'image :"
+  "surImage": "Sur l'image :",
+  "quitter": "Vous quittez {titre}."
 }

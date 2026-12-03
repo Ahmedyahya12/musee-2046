@@ -20,8 +20,12 @@ lib/textes.ts                   textes de src/data/audioguide.json
 - Rien n'est lu sans un clic : la phrase d'activation est dite DANS le gestionnaire du clic.
 - L'état n'est pas sauvegardé : après un rechargement, il faut recliquer (exigence des navigateurs).
 - Sans `speechSynthesis`, le bouton n'apparaît pas.
-- Œuvre active : cartel ouvert, sinon stand visé une fois la caméra arrivée, sinon (sans marcher)
-  l'œuvre de l'année où l'on s'est arrêté. Une œuvre n'est pas relue tant qu'on ne l'a pas quittée.
+- Œuvre active : cartel ouvert, sinon stand visé une fois la caméra arrivée, sinon le stand en face
+  de l'avatar (`standEnFace`, calculé par la scène ; entre deux stands : aucun). Une œuvre n'est pas
+  relue tant qu'on ne l'a pas quittée.
+- La voix suit le visiteur : quitter un stand PENDANT sa lecture l'arrête et dit « Vous quittez
+  [titre court] » (titre jusqu'à la première virgule) ; lecture déjà finie : rien. Entre deux stands :
+  silence. Arrivée devant un stand : lecture après 600 ms de stabilité.
 - Un bouton « Écouter » remplace la lecture en cours (l'audioguide reste actif).
 - Coupé : bouton « Couper », changement de page, écran de victoire (`couperAudioguide`, appelé par
   `features/jeu/VictoireMission`). En pause : onglet caché ; « Reprendre » relance la lecture.
