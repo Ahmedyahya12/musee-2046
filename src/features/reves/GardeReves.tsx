@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DesertVivant } from "@/components/decor/DesertVivant";
 import { LienBouton, Vitre } from "@/components/ui";
 import { ANNEE_DEBUT, ANNEE_FIN, ROUTES } from "@/lib/constantes";
@@ -17,7 +17,7 @@ const CLE_QUAND_MEME = "khaima-livre-quand-meme";
  * « Vous n'avez pas encore traversé le temps » (jamais de blocage : « Voir le livre quand même »).
  * Pendant l'hydratation : écran neutre au fond sable.
  */
-export function GardeReves() {
+export function GardeReves({ registre }: { registre?: ReactNode }) {
   const anneeMax = useValeurSauvegardee((s) => s.anneeMax);
   const sauves = useValeurSauvegardee((s) => FUTUR.filter((o) => s.souvenirsSauves.includes(o.id)).length);
   const [quandMeme, setQuandMeme] = useState(false);
@@ -27,7 +27,11 @@ export function GardeReves() {
   }
 
   const traverse = anneeMax >= ANNEE_FIN || (FUTUR.length > 0 && sauves === FUTUR.length);
-  if (traverse || quandMeme || lireDrapeauSession(CLE_QUAND_MEME)) return <MurDesReves />;
+  // Data Detective : le lien direct du jury (/reves/#registre) ouvre le livre sans passer par la garde
+  const lienRegistre = window.location.hash === "#registre";
+  if (traverse || quandMeme || lienRegistre || lireDrapeauSession(CLE_QUAND_MEME)) {
+    return <MurDesReves registre={registre} />;
+  }
 
   const voirQuandMeme = () => {
     poserDrapeauSession(CLE_QUAND_MEME);

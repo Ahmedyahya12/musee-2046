@@ -1,0 +1,21 @@
+/* CSS GLOBAL de la feature gardien (classes gardien-*) : PAS de CSS module, voir CLAUDE.md */
+
+/* Correction acceptée dans la démonstration : l'étoile s'efface (immédiatement en mouvement réduit) */
+.gardien-etoile-sortante {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gardien-etoile-sortante {
+    animation: gardien-sortir 0.9s ease-in forwards;
+  }
+}
+@keyframes gardien-sortir {
+  from {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}

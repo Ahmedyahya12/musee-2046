@@ -108,6 +108,26 @@ ligne modifiée (`.select("id")`) et annule sa mise à jour optimiste si rien ne
   sinon, deux mots sont le même s'ils ont le même billet, le même texte et une date à 1 min près.
 - /admin sans variables : « Bureau indisponible hors ligne ».
 
+## Protections contre les abus (à installer : `supabase/securite.sql`)
+
+Le filtre du navigateur (`src/lib/bienveillance.ts`) donne un retour immédiat, mais il se contourne en
+appelant l'API directement avec la clé `anon`. **La vraie barrière est dans la base** :
+exécuter `supabase/gardien.sql` puis `supabase/securite.sql` dans le SQL Editor (ré-exécutables).
+
+- Refus (messages en français, affichés tels quels) : mots grossiers et injures (français, anglais,
+  arabe, même déguisés : `m3rd3`, `merdeee`, `c.o.n`, préfixe `ال`), liens, e-mails, téléphones,
+  caractère répété 6 fois, texte sans mots. Même règle pour le prénom et le motif du registre.
+- Liste modifiable : table `public.mots_interdits` (le conservateur seulement).
+- Limites : 1 mot toutes les 30 s, 5 mots par 10 min par appareil, pas deux fois le même mot en 10 min,
+  60 mots par minute pour tout le site. L'appareil est reconnu par son adresse IP **hachée** (SHA-256 +
+  sel secret) : aucune adresse IP n'est stockée ; le journal est vidé après un jour et illisible depuis
+  le navigateur.
+- Champs imposés par la base : `created_at = now()`, `visible = true`, caractères invisibles retirés,
+  `guide`, `billet`, `score` et `rang` bornés.
+- Le navigateur ajoute : au plus 3 mots en 10 min par appareil, 30 s entre deux mots.
+- Testé sur PostgreSQL 15 (version de Supabase) en imitant le rôle `anon` : chaque attaque ci-dessus
+  est refusée, les idées normales (français, arabe) passent.
+
 ## Sécurité d'affichage
 
 - Aucun `dangerouslySetInnerHTML` : tous les textes sont affichés tels quels (React les échappe).

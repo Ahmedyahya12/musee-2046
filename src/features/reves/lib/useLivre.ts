@@ -11,6 +11,7 @@ import {
   type StockageLivre,
 } from "@/lib/livreStockage";
 import { useMusee } from "@/store";
+import { versCopie } from "@/lib/useRegistre";
 import { useReves } from "./useHydrate";
 
 /** Au plus une annonce « nouveau mot » toutes les 10 s (aria-live) */
@@ -52,9 +53,12 @@ export function useLivre() {
         const [mots, nombre] = await Promise.all([s.lire(), s.compter()]);
         if (!actif) return;
         stockage.current = s;
+        // Data Detective : chaque copie reçue va au journal du gardien (même si l'id est connu)
+        useMusee.getState().noterCopies(mots.map((m) => versCopie(m, "chargement")));
         setEnLigne(mots);
         setTotal(nombre);
         desabonner = s.ecouter((mot) => {
+          useMusee.getState().noterCopies([versCopie(mot, "temps-reel")]);
           setEnLigne((avant) =>
             avant.some((m) => memeMot(m, mot)) ? avant : [mot, ...avant].slice(0, LIMITE_MOTS),
           );
@@ -83,6 +87,7 @@ export function useLivre() {
     try {
       const enregistre = await s.ajouter(mot);
       if (dateLocale) useMusee.getState().lierReve(dateLocale, enregistre.id);
+      useMusee.getState().noterCopies([versCopie(enregistre, "envoi")]);
       setEnLigne((avant) => fusionner([enregistre], avant).slice(0, LIMITE_MOTS));
       setTotal((t) => (t ?? 0) + 1);
       return { ok: true };

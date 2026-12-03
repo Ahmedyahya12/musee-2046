@@ -257,6 +257,48 @@ Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
 
 Si Supabase ne répond pas en moins de 4 secondes, le livre bascule automatiquement en **mode local** (le mot reste sur l'appareil) : la page ne casse jamais. La bibliothèque Supabase (environ 50 Ko compressés) n'est chargée que sur `/reves` et `/admin`.
 
+### Data Detective : le registre du gardien
+
+**Le résultat vérifié** : le compteur sous le ciel du livre d'or, « N étoiles · N idées pour 2046 ». N est
+le nombre **réel** d'idées uniques reçues par la page (0 au départ, puis ce que les visiteurs ajoutent) ;
+les mots d'exemple du livre et la démonstration ne sont jamais comptés.
+
+**La règle** : 1 étoile = 1 message unique (même identifiant = même message).
+
+| Anomalie                                                           | Comment elle arrive                                                                                                                                         | Ce que fait le gardien                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Même identifiant reçu deux fois                                    | Le mot arrive au chargement de la page **et** par le temps réel (c'est le cas du mot que l'on vient de signer : réponse de l'envoi puis écho du temps réel) | **Doublon sûr** : compté une seule fois, automatiquement ; la preuve (sources et heures) est affichée                                                                                      |
+| Même auteur + même texte à moins de 2 min, identifiants différents | Double appui sur « Signer » (deux onglets, réseau lent)                                                                                                     | **Doublon probable** : compté deux fois tant qu'un visiteur n'a pas décidé. « Accepter la correction » retire l'étoile ; « Laisser à vérifier » la garde avec un anneau. Motif obligatoire |
+
+Deux personnes différentes qui ont la même idée ne sont **pas** des doublons (auteur différent).
+
+#### Data Detective : comment tester (90 secondes)
+
+1. Ouvrir **`/reves/#registre`** (lien direct : le registre s'ouvre), ou aller au livre d'or puis cliquer
+   « **Pourquoi N étoiles ?** » sous le compteur. La règle et « Le ciel en direct » apparaissent : copies
+   reçues → messages uniques, et la liste des messages comptés avec identifiant, source et heure.
+2. Cliquer « **Rejouer une anomalie** ». Un **scénario de démonstration** (données inventées, signalées
+   comme telles, sans effet sur le vrai compteur) arrive : 12 idées, l'idée d'Aïcha reçue deux fois
+   (chargement puis temps réel, même identifiant) et Moussa qui appuie deux fois sur « Signer ».
+   Résultat : **14 copies reçues → 13 messages uniques**, Aïcha corrigée automatiquement, Moussa
+   « à décider ».
+3. Cliquer « Accepter la correction » sans motif : refusé (« Écrivez un motif d'au moins 3 caractères… »).
+4. Écrire un motif puis « **Accepter la correction** » : **13 → 12**, l'étoile s'efface du ciel de la
+   démonstration, la décision s'affiche dans « **Décisions du gardien** » (avant → après, choix, motif).
+5. Recharger la page : la décision est toujours dans l'historique. Rejouer à nouveau et choisir
+   « Laisser à vérifier » : 12 → 13, l'étoile est entourée d'un anneau ; les deux décisions restent.
+
+#### Où sont les données
+
+- Messages : table `public.signatures` (existante). Journal des copies reçues : en mémoire dans la page.
+- Décisions : sauvegardées sur l'appareil (store) **et** dans `public.gardien_decisions` (Supabase,
+  `supabase/gardien.sql`, lecture et ajout publics par RLS, jamais de modification). Hors ligne, elles
+  partent au prochain chargement. Les décisions partagées s'appliquent pour tous les visiteurs.
+- Scénario de démonstration : `src/data/gardien-scenario.json` (fixe : le rejeu marche même si Supabase
+  est indisponible).
+- Code : `src/lib/gardien.ts` (règles, fonctions pures), `src/lib/useRegistre.ts`,
+  `src/lib/gardienStockage.ts`, `src/store/sliceGardien.ts`, `src/features/gardien/` (panneau).
+
 ---
 
 ## 7. Qualité : performance, accessibilité, mobile, SEO

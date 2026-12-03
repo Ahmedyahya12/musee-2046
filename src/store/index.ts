@@ -7,6 +7,7 @@
  */
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { creerSliceGardien, type SliceGardien } from "./sliceGardien";
 import { creerSliceGuide, type SliceGuide } from "./sliceGuide";
 import { CHAMPS_JEU_SAUVES, creerSliceJeu, type SliceJeu } from "./sliceJeu";
 import { creerSlicePreferences, type SlicePreferences } from "./slicePreferences";
@@ -40,7 +41,7 @@ function sansChampsJeu(etat: Partial<EtatMusee>): Partial<EtatMusee> {
   return copie as Partial<EtatMusee>;
 }
 
-export type EtatMusee = SliceTemps & SliceSouvenirs & SliceGuide & SlicePreferences & SliceJeu;
+export type EtatMusee = SliceTemps & SliceSouvenirs & SliceGuide & SlicePreferences & SliceJeu & SliceGardien;
 
 export const useMusee = create<EtatMusee>()(
   persist(
@@ -50,6 +51,7 @@ export const useMusee = create<EtatMusee>()(
       ...creerSliceGuide(...a),
       ...creerSlicePreferences(...a),
       ...creerSliceJeu(...a),
+      ...creerSliceGardien(...a),
     }),
     {
       // Nom de sauvegarde inchangé malgré le nouveau nom du site (Khaïma 2046) :
@@ -111,6 +113,9 @@ export const useMusee = create<EtatMusee>()(
         // Sprint 11 : billet d'entrée
         billet: s.billet,
         sansBillet: s.sansBillet,
+        // Data Detective : décisions du gardien (nouveau champ, complété par l'état initial ; le journal
+        // des copies reçues n'est jamais sauvegardé)
+        decisionsGardien: s.decisionsGardien,
       }),
     },
   ),

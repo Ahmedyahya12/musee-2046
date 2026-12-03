@@ -2,19 +2,20 @@
 
 import { m, useReducedMotion } from "motion/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { BoutonSon, LienBouton, PortraitGuide, Vitre } from "@/components/ui";
 import { AvecMouvement } from "@/components/ui/Mouvement";
 import { DesertVivant } from "@/components/decor/DesertVivant";
-import exemples from "@/data/reves-exemples.json";
+import textesGardien from "@/data/gardien.json";
 import textes from "@/data/livre-or.json";
 import { guidePourMessages, useGuideChoisi } from "@/lib/guides";
 import { ANNEE_FIN, ROUTES } from "@/lib/constantes";
 import { FUTUR } from "@/lib/oeuvres";
 import { rangPour } from "@/lib/rang";
+import { texteCompteur, useRegistre } from "@/lib/useRegistre";
 import { useMusee } from "@/store";
 import { LivreOr } from "./components/LivreOr";
-import { LumieresDorees } from "./components/LumieresDorees";
+import { LumieresDorees, type Lumiere } from "./components/LumieresDorees";
 import { classesPolices } from "./lib/polices";
 import type { NouveauMot } from "@/lib/livreStockage";
 import { useSouvenirsSauves } from "./lib/useHydrate";
@@ -63,10 +64,26 @@ function animationEnvol(envol: NonNullable<Envol>, reduit: boolean) {
  * Après la signature : tampon, la page se tourne, le mot s'envole et devient une lumière dorée,
  * puis le score et « Recommencer la visite ». Vitres : logo, année, fin de visite (3 au plus).
  */
-export function MurDesReves() {
+type Props = {
+  /** Data Detective : le registre du gardien (lien « Pourquoi N étoiles ? »), placé sous le compteur */
+  registre?: ReactNode;
+};
+
+export function MurDesReves({ registre }: Props) {
   const sauves = useSouvenirsSauves();
   // Musée vivant : livre partagé (Supabase), repli local automatique
   const livre = useLivre();
+  // Data Detective : le ciel dessine les étoiles comptées par le gardien (1 étoile = 1 message unique)
+  const gardien = useRegistre();
+  const dernierRetrait = useMusee((s) => s.dernierRetrait);
+  const comptees = new Set(gardien.etoiles.map((m) => m.id));
+  const lumieres: Lumiere[] = gardien.messages
+    .filter((m) => comptees.has(m.id) || m.id === dernierRetrait)
+    .map((m) => ({ cle: m.id, aVerifier: gardien.aVerifier.has(m.id), sortante: !comptees.has(m.id) }));
+  const derniereEtoile = gardien.etoiles.at(-1);
+  const derniereAuVisiteur = Boolean(
+    derniereEtoile?.copies.some((c) => c.source === "appareil" || c.source === "envoi"),
+  );
   const total = FUTUR.length;
   const nombre = FUTUR.filter((o) => sauves.includes(o.id)).length;
   const guide = useGuideChoisi();
@@ -78,11 +95,13 @@ export function MurDesReves() {
   const [etoileEnAttente, setEtoileEnAttente] = useState(false);
   const [envol, setEnvol] = useState<Envol>(null);
   const [fini, setFini] = useState(false);
+  const [aSigne, setASigne] = useState(false);
 
   const score = `${nombre}/${total} souvenirs sauvés${nombre > 0 ? " · merci !" : ""}`;
 
   const surSigne = () => {
     setStatut(textes.statut);
+    setASigne(true);
     setEtoileEnAttente(true);
     setFini(false);
   };
@@ -115,9 +134,9 @@ export function MurDesReves() {
       <main id="contenu" className={`${classesPolices} ${CLASSES_PAGE}`}>
         <DesertVivant soleilLevant />
         <LumieresDorees
-          nombre={exemples.length + livre.mots.length}
+          lumieres={lumieres}
           cacherDerniere={etoileEnAttente}
-          derniereEstAuVisiteur={livre.mots.length > 0}
+          derniereEstAuVisiteur={derniereAuVisiteur}
         />
 
         <header className={CLASSES_ENTETE}>
@@ -139,6 +158,12 @@ export function MurDesReves() {
         {/* Titre et mot du guide : masqués visuellement sur un téléphone en paysage (place au livre) */}
         <div className={CLASSES_TITRE}>
           <h1 className={CLASSES_H1}>{textes.titrePage}</h1>
+          {/* Data Detective : le résultat vérifié, et le lien vers sa preuve */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2">
+            <p className="font-chiffre text-encre text-sm font-bold">{texteCompteur(gardien.corriges)}</p>
+            {registre}
+          </div>
+          {aSigne ? <p className="text-encre text-sm">{textesGardien.guide}</p> : null}
           {/* C4 (Sprint 6) : accueil dans le ton du guide choisi (neutre en visite libre) */}
           <div className={CLASSES_GUIDE}>
             {guide && guide !== "libre" ? (

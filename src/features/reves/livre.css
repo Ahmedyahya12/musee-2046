@@ -629,6 +629,30 @@
   }
 }
 
+/* Data Detective : étoile « à vérifier » (anneau) et correction acceptée (fondu, puis invisible) */
+.livre-lumiere-a-verifier {
+  outline: 2px solid var(--color-porte);
+  outline-offset: 5px;
+}
+.livre-lumiere-sortante {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .livre-lumiere-sortante {
+    animation: livre-sortir 0.9s ease-in forwards;
+  }
+}
+@keyframes livre-sortir {
+  from {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
 /* ─── Mot du visiteur mis en avant (après signature) ─────────────────── */
 
 .livre-message-avant {
