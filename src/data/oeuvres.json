@@ -284,5 +284,50 @@
         "credit": "Illustration originale · Khaïma 2046"
       }
     ]
+  },
+  {
+    "id": "m-pesa",
+    "numero": 13,
+    "annee": 2007,
+    "titre": "M-Pesa, l'argent par SMS",
+    "salle": "aventures",
+    "futur": false,
+    "court": "Envoyer de l'argent avec un simple téléphone, sans compte en banque.",
+    "histoire": "En 2007, au Kenya, l'opérateur Safaricom lance M-Pesa (« pesa » veut dire « argent » en swahili). Un simple SMS, protégé par un code secret, suffit pour envoyer de l'argent à un proche. Pour déposer ou retirer des billets, on passe chez un petit commerçant, agent M-Pesa. En 2012, environ 17 millions de comptes étaient ouverts au Kenya.",
+    "qui": "Safaricom et Vodafone, au Kenya",
+    "idee": "Le téléphone devient un porte-monnaie",
+    "changement": "Payer, épargner et aider sa famille à distance, même sans banque",
+    "forme": "tablette",
+    "source": "https://fr.wikipedia.org/wiki/M-Pesa"
+  },
+  {
+    "id": "solar-impulse-2",
+    "numero": 14,
+    "annee": 2016,
+    "titre": "Solar Impulse 2, le tour du monde au soleil",
+    "salle": "aventures",
+    "futur": false,
+    "court": "Un avion sans une goutte de carburant fait le tour de la Terre.",
+    "histoire": "Parti d'Abou Dabi le 9 mars 2015, Solar Impulse 2 y atterrit le 26 juillet 2016, après 17 étapes et 43 041 km. Ses ailes portent 17 248 cellules solaires : c'est le premier avion à faire le tour du monde sans carburant. Les deux pilotes se relaient, seuls à bord. André Borschberg vole ainsi près de 118 heures d'affilée entre le Japon et Hawaï.",
+    "qui": "Bertrand Piccard et André Borschberg, pilotes suisses, avec leur équipe",
+    "idee": "Voler jour et nuit avec la seule énergie du soleil",
+    "changement": "La preuve que les énergies propres peuvent réaliser l'impossible",
+    "forme": "helice",
+    "source": "https://fr.wikipedia.org/wiki/Solar_Impulse"
+  },
+  {
+    "id": "trou-noir",
+    "numero": 15,
+    "annee": 2019,
+    "titre": "La première image d'un trou noir",
+    "salle": "aventures",
+    "futur": false,
+    "court": "Huit télescopes unis pour photographier l'invisible.",
+    "histoire": "Le 10 avril 2019, la collaboration Event Horizon Telescope dévoile la première image d'un trou noir : M87*, à 55 millions d'années-lumière, 6,5 milliards de fois plus massif que le Soleil. Pour la prendre, huit radiotélescopes répartis sur la planète ont observé ensemble en 2017, comme un seul télescope de la taille de la Terre. Plus de 200 chercheuses et chercheurs, d'Afrique, d'Asie, d'Europe et des Amériques, y ont participé.",
+    "qui": "La collaboration Event Horizon Telescope (plus de 200 scientifiques)",
+    "idee": "Relier des télescopes du monde entier pour n'en faire qu'un",
+    "changement": "Voir pour la première fois l'ombre d'un trou noir",
+    "forme": "anneaux",
+    "source": "https://www.eso.org/public/news/eso1907/"
   }
 ]

@@ -13,8 +13,14 @@ export const trouverOeuvre = (id: string | null) => OEUVRES.find((o) => o.id ===
 // Les salles vivent dans lib/salles.ts (petit module, sans les données des œuvres)
 export { SALLES } from "./salles";
 
-/** Œuvres dans l'ordre de leur numéro (précédente / suivante sur la page d'une œuvre) */
-export const OEUVRES_PAR_NUMERO: Oeuvre[] = [...OEUVRES].sort((a, b) => a.numero - b.numero);
+/**
+ * Précédente / suivante sur la page d'une œuvre : ordre chronologique (année, puis numéro).
+ * V2 (phase 2) : les numéros sont des numéros d'inventaire (13, 14, 15 pour les œuvres ajoutées),
+ * ils ne suivent plus forcément l'année.
+ */
+export const OEUVRES_PAR_NUMERO: Oeuvre[] = [...OEUVRES].sort(
+  (a, b) => a.annee - b.annee || a.numero - b.numero,
+);
 
 const A_COMPLETER = "[À COMPLÉTER]";
 
