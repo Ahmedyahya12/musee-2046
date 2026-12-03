@@ -50,9 +50,16 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
             : selectionnee
               ? `border-[3px] border-encre ${SALLES[salle].classeFond} text-encre`
               : "border-2 border-ligne bg-sable-clair text-encre";
+          const cliquable = cliquables && !complete;
+          // Survol discret, seulement sur une pastille cliquable (le bouton porte la classe `group`)
+          const survol = !cliquable
+            ? ""
+            : selectionnee
+              ? "group-hover:shadow-vitre-sm"
+              : "group-hover:border-encre-douce group-hover:bg-white group-hover:shadow-vitre-sm";
           const contenu = (
             <span
-              className={`font-texte inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold ${style}`}
+              className={`font-texte inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold transition-shadow motion-reduce:transition-none ${style} ${survol}`}
             >
               <span
                 aria-hidden="true"
@@ -67,18 +74,18 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
           );
           return (
             <li key={salle}>
-              {cliquables && !complete ? (
+              {cliquable ? (
                 <button
                   type="button"
                   aria-pressed={selectionnee}
                   onClick={() => aller(salle)}
                   aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. Aller à la prochaine œuvre de cette salle`}
-                  className="inline-flex min-h-11 items-center"
+                  className="group inline-flex min-h-11 cursor-pointer items-center rounded-full"
                 >
                   {contenu}
                 </button>
               ) : (
-                <span className="inline-flex min-h-11 items-center">
+                <span className="inline-flex min-h-11 cursor-default items-center">
                   {contenu}
                   <span className="sr-only">
                     {complete ? " : salle complète" : ""}
