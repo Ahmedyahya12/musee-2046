@@ -59,6 +59,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
   const auDebut = useMusee((s) => s.annee === ANNEE_DEBUT);
   const oeuvreOuverte = useMusee((s) => s.oeuvreOuverte);
   const enVisite = useMusee((s) => s.etapeGuide !== null);
+  const missionDepliee = useMusee((s) => s.missionDepliee);
   const ouvrir = useMusee((s) => s.ouvrir);
   const viser = useMusee((s) => s.viser);
   const setAnnee = useMusee((s) => s.setAnnee);
@@ -121,6 +122,10 @@ export function Galerie({ scene, guide, jeu }: Props) {
   useClavier(!histoireOuverte && !menuOuvert, ouvrirMenu);
 
   const oeuvre = trouverOeuvre(oeuvreOuverte);
+  // V2 (phase 1, mode jeu) : sur mobile, la Mission dépliée ou le cartel s'ouvre en feuille
+  // à la place de la frise (masquée tant que la feuille est ouverte ; ← → restent actifs).
+  const feuilleMobile =
+    Boolean(jeu?.actif) && !enVisite && !didacticiel && (oeuvre !== null || missionDepliee);
   const fermerCartel = () => {
     setHistoireOuverte(false);
     fermerCartelEtRendreFocus();
@@ -177,6 +182,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
                 useMusee.getState().lireHistoire(oeuvre.id);
               }}
               onFermer={fermerCartel}
+              feuille={jeu?.actif}
             />
           ) : jeu?.hud && !enVisite ? (
             jeu.hud
@@ -186,7 +192,9 @@ export function Galerie({ scene, guide, jeu }: Props) {
           {/* R2 (Sprint 7) : la barre reste visible pendant la visite, aussi sur mobile
               (logo, année, bulle du guide, barre = 4 vitres) */}
           {jeu?.piste}
-          <BarreTemps onMenu={ouvrirMenu} simple={jeu?.actif} />
+          <div className={feuilleMobile ? "max-sm:hidden" : undefined}>
+            <BarreTemps onMenu={ouvrirMenu} simple={jeu?.actif} />
+          </div>
         </div>
       </div>
 

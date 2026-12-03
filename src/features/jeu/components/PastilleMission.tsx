@@ -4,6 +4,13 @@ import { AnimatePresence, m } from "motion/react";
 import { useEffect, useState } from "react";
 import { useMusee } from "@/store";
 import { useObjectifs } from "../lib/objectifs";
+import {
+  deplierMissionAvecFocus,
+  ID_LISTE_MISSION,
+  ID_PASTILLE_MISSION,
+  replierMission,
+} from "../lib/panneau";
+import { Chevron } from "./Chevron";
 
 /** mm:ss (temps écoulé, jamais de compte à rebours) */
 export const formatTemps = (ms: number) => {
@@ -65,46 +72,70 @@ export function PastilleMission() {
   const gain = useMusee((s) => s.dernierGain);
   const objectifs = useObjectifs();
   const temps = useTempsEcoule();
+  const depliee = useMusee((s) => s.missionDepliee);
   if (!commencee) return null;
   const faits = objectifs.filter((o) => o.fait).length;
 
   return (
-    <div className="pointer-events-auto relative flex items-center gap-2">
-      <AnimatePresence>
-        {gain ? (
-          <m.span
-            key={gain.n}
-            aria-hidden="true"
-            initial={{ opacity: 0, x: 8 }}
-            animate={{ opacity: [0, 1, 1, 0], x: -6 }}
-            transition={{ duration: 1.4, ease: "easeOut" }}
-            className="bg-lumiere text-encre font-chiffre absolute right-full mr-2 rounded-full px-2 py-0.5 text-sm font-bold whitespace-nowrap"
-          >
-            +{gain.points}
-          </m.span>
-        ) : null}
-      </AnimatePresence>
-      <p className="bg-sable-clair text-encre border-ligne shadow-vitre-sm font-chiffre flex flex-wrap items-center gap-x-2 rounded-full border px-3 py-1 text-sm font-bold">
-        <Etoile />
-        <span>{score} pts</span>
-        {tempsMasque || temps === null ? null : (
-          <>
-            <span aria-hidden="true">·</span>
-            <Horloge />
-            <span>
-              <span className="sr-only">Temps écoulé : </span>
-              {formatTemps(temps)}
-            </span>
-          </>
-        )}
-        <span aria-hidden="true">·</span>
+    <div className="flex flex-col items-end gap-2">
+      <div className="pointer-events-auto relative flex items-center gap-2">
+        <AnimatePresence>
+          {gain ? (
+            <m.span
+              key={gain.n}
+              aria-hidden="true"
+              initial={{ opacity: 0, x: 8 }}
+              animate={{ opacity: [0, 1, 1, 0], x: -6 }}
+              transition={{ duration: 1.4, ease: "easeOut" }}
+              className="bg-lumiere text-encre font-chiffre absolute right-full mr-2 rounded-full px-2 py-0.5 text-sm font-bold whitespace-nowrap"
+            >
+              +{gain.points}
+            </m.span>
+          ) : null}
+        </AnimatePresence>
+        <p className="bg-sable-clair text-encre border-ligne shadow-vitre-sm font-chiffre flex flex-wrap items-center gap-x-2 rounded-full border px-3 py-1 text-sm font-bold">
+          <Etoile />
+          <span>{score} pts</span>
+          {tempsMasque || temps === null ? null : (
+            <>
+              <span aria-hidden="true">·</span>
+              <Horloge />
+              <span>
+                <span className="sr-only">Temps écoulé : </span>
+                {formatTemps(temps)}
+              </span>
+            </>
+          )}
+          {/* Mobile : le nombre d'objectifs est dans la pastille « Mission » juste en dessous */}
+          <span aria-hidden="true" className="max-sm:hidden">
+            ·
+          </span>
+          <span className="max-sm:hidden">
+            {faits}/{objectifs.length} objectifs
+          </span>
+        </p>
+        <p aria-live="polite" className="sr-only">
+          {gain ? `${gain.libelle} : plus ${gain.points} points.` : ""}
+        </p>
+      </div>
+      {/* V2 (phase 1) : sur mobile, la Mission est une pastille repliée ici ; dépliée, une feuille en bas */}
+      <button
+        id={ID_PASTILLE_MISSION}
+        type="button"
+        aria-expanded={depliee}
+        aria-controls={ID_LISTE_MISSION}
+        onClick={() => (depliee ? replierMission() : deplierMissionAvecFocus())}
+        className="bg-sable-clair text-encre border-ligne shadow-vitre-sm pointer-events-auto flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm font-semibold sm:hidden"
+      >
         <span>
-          {faits}/{objectifs.length} objectifs
+          Mission{" "}
+          <span className="font-chiffre font-bold">
+            {faits}/{objectifs.length}
+          </span>
+          <span className="sr-only"> objectifs faits</span>
         </span>
-      </p>
-      <p aria-live="polite" className="sr-only">
-        {gain ? `${gain.libelle} : plus ${gain.points} points.` : ""}
-      </p>
+        <Chevron ouvert={depliee} />
+      </button>
     </div>
   );
 }
