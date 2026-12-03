@@ -7,6 +7,18 @@ import { useMusee, type EtatMusee } from "@/store";
 import { ORDRE_SALLES, standsDe, useObjectifs, vuesDans } from "../lib/objectifs";
 import { estMobile, replierMission } from "../lib/panneau";
 
+/**
+ * Noms courts des salles sur les pastilles (écran de départ, Mission, Menu) : deux lignes de
+ * pastilles au plus dans le panneau. Le nom complet reste dans aria-label et title.
+ */
+const NOMS_COURTS: Record<Salle, string> = {
+  numerique: "Numérique",
+  sante: "Santé",
+  environnement: "Environnement",
+  espace: "Espace",
+  education: "Éducation",
+};
+
 /** Œuvres vues par salle (dans l'ordre de ORDRE_SALLES), en une chaîne : pas de re-rendu inutile */
 const vuesTexte = (s: EtatMusee) =>
   ORDRE_SALLES.map((salle) => (s.missionCommencee ? vuesDans(s, salle) : 0)).join(",");
@@ -33,9 +45,9 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
   };
 
   return (
-    <div className="mt-1 flex flex-col gap-1">
+    <div className="flex flex-col">
       <span className="text-encre-douce text-sm">N&apos;importe quelle salle :</span>
-      <ul aria-label="Progression par salle" className="m-0 flex list-none flex-wrap gap-x-1.5 p-0">
+      <ul aria-label="Progression par salle" className="m-0 flex list-none flex-wrap gap-x-1 p-0">
         {ORDRE_SALLES.map((salle, i) => {
           const total = standsDe(salle).length;
           if (total === 0) return null;
@@ -65,7 +77,8 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
                 aria-hidden="true"
                 className={`${selectionnee && !complete ? "bg-encre" : SALLES[salle].classeFond} size-2.5 flex-none rounded-full`}
               />
-              {SALLES[salle].nom}
+              <span aria-hidden="true">{NOMS_COURTS[salle]}</span>
+              <span className="sr-only">Salle {SALLES[salle].nom} :</span>
               <span className="font-chiffre font-bold">
                 {n}/{total}
               </span>
@@ -78,6 +91,7 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
                 <button
                   type="button"
                   aria-pressed={selectionnee}
+                  title={SALLES[salle].nom}
                   onClick={() => aller(salle)}
                   aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. Aller à la prochaine œuvre de cette salle`}
                   className="group inline-flex min-h-11 cursor-pointer items-center rounded-full"
@@ -85,7 +99,7 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
                   {contenu}
                 </button>
               ) : (
-                <span className="inline-flex min-h-11 cursor-default items-center">
+                <span title={SALLES[salle].nom} className="inline-flex min-h-11 cursor-default items-center">
                   {contenu}
                   <span className="sr-only">
                     {complete ? " : salle complète" : ""}
