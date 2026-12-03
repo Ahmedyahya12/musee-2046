@@ -37,7 +37,10 @@ export type Oeuvre = {
   image?: string;
   /** Ce qu'on voit sur l'image, en français (sans « image de ») */
   imageAlt?: string;
-  /** Auteur et licence de l'image, affichés « Image : … » */
+  /**
+   * Crédit de l'image, affiché TEL QUEL : il commence par sa nature (« Photo : », « Illustration : »,
+   * « Image : »), puis l'auteur, la source et la licence.
+   */
   imageCredit?: string;
   /**
    * Sprint 9 : images supplémentaires (page de l'œuvre), facultatif ; absent = rien affiché.

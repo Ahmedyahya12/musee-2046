@@ -20,7 +20,7 @@
       {
         "src": "/oeuvres/galerie/smartphone-1.svg",
         "alt": "Un smartphone tactile posé sur une table en bois, son écran lumineux couvert d'icônes colorées",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -45,7 +45,7 @@
       {
         "src": "/oeuvres/galerie/muraille-verte-1.svg",
         "alt": "De jeunes plants alignés dans le sable du Sahel au lever du soleil, avec des arrosoirs entre les rangs",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -65,7 +65,7 @@
     "source": "https://fr.wikipedia.org/wiki/Khan_Academy",
     "image": "/oeuvres/ecole-en-ligne.svg",
     "imageAlt": "Illustration : le soir, dans une pièce chaude, un enfant apprend devant un écran où une leçon de géométrie se dessine pas à pas, près d'une fenêtre ouverte sur la nuit",
-    "imageCredit": "Illustration originale · Khaïma 2046"
+    "imageCredit": "Illustration : Khaïma 2046 (originale)"
   },
   {
     "id": "crispr",
@@ -88,7 +88,7 @@
       {
         "src": "/oeuvres/galerie/crispr-1.svg",
         "alt": "Une double hélice d'ADN stylisée, et des ciseaux lumineux qui en coupent un petit segment au centre",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -113,7 +113,7 @@
       {
         "src": "/oeuvres/galerie/ondes-gravitationnelles-1.svg",
         "alt": "Deux astres qui tournent l'un autour de l'autre dans un ciel étoilé, entourés d'ondes concentriques",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -138,7 +138,7 @@
       {
         "src": "/oeuvres/galerie/vaccins-arnm-1.svg",
         "alt": "Un flacon de vaccin et une seringue stylisés sur un fond clair, à côté d'une molécule d'ARN en ruban",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -158,12 +158,12 @@
     "source": "https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James-Webb",
     "image": "/oeuvres/james-webb.jpg",
     "imageAlt": "Vue d'artiste du télescope James Webb : un miroir doré en hexagones au-dessus d'un grand pare-soleil argenté, devant une galaxie colorée",
-    "imageCredit": "NASA — domaine public",
+    "imageCredit": "Image : NASA · domaine public",
     "galerie": [
       {
         "src": "/oeuvres/galerie/james-webb-1.svg",
         "alt": "Le grand miroir doré en nid d'abeille d'un télescope spatial, devant une nébuleuse chaude et violette",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -183,12 +183,12 @@
     "source": null,
     "image": "/oeuvres/eau-du-soleil.jpg",
     "imageAlt": "Illustration : sous une tente couverte de panneaux solaires, une station de filtration remplit un bassin d'eau claire ; trois enfants d'un village du désert y remplissent leurs bidons",
-    "imageCredit": "Illustration générée par IA (ChatGPT)",
+    "imageCredit": "Illustration : générée par IA (ChatGPT)",
     "galerie": [
       {
         "src": "/oeuvres/galerie/eau-du-soleil-1.svg",
         "alt": "Une maison de village dont le panneau solaire remplit une jarre d'eau, devant laquelle un enfant sourit",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -208,7 +208,7 @@
     "source": null,
     "image": "/oeuvres/ecole-des-oasis.svg",
     "imageAlt": "Illustration : dans une oasis du Sahel, une classe à l'ombre d'un toit de panneaux solaires surmonté d'une antenne ; trois enfants assis écoutent une enseignante devant un tableau, entre des palmiers et une tente nomade",
-    "imageCredit": "Illustration originale · Khaïma 2046"
+    "imageCredit": "Illustration : Khaïma 2046 (originale)"
   },
   {
     "id": "traducteur",
@@ -226,12 +226,12 @@
     "source": null,
     "image": "/oeuvres/traducteur.jpg",
     "imageAlt": "Illustration : une oreillette blanche et dorée posée sur un socle de pierre devant un globe terrestre, entourée de bulles de dialogue aux drapeaux et écritures de plusieurs langues",
-    "imageCredit": "Illustration générée par IA (ChatGPT)",
+    "imageCredit": "Illustration : générée par IA (ChatGPT)",
     "galerie": [
       {
         "src": "/oeuvres/galerie/traducteur-1.svg",
         "alt": "Deux personnes se parlent au marché ; dans leurs bulles, les formes de l'une se transforment en celles de l'autre",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -251,12 +251,12 @@
     "source": null,
     "image": "/oeuvres/medecin-de-poche.jpg",
     "imageAlt": "Illustration : une main tient un téléphone qui analyse un œil, sous un cœur vert ; derrière, une soignante consulte une patiente sous une tente dans un village",
-    "imageCredit": "Illustration générée par IA (ChatGPT)",
+    "imageCredit": "Illustration : générée par IA (ChatGPT)",
     "galerie": [
       {
         "src": "/oeuvres/galerie/medecin-de-poche-1.svg",
         "alt": "Une infirmière de village montre un téléphone à un patient assis ; un cœur lumineux s'affiche sur l'écran",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -276,12 +276,12 @@
     "source": null,
     "image": "/oeuvres/muraille-achevee.jpg",
     "imageAlt": "Illustration : un Sahel reverdi au coucher du soleil, avec des acacias, des champs, des chèvres qui broutent et un village aux maisons de terre, une tente et des panneaux solaires",
-    "imageCredit": "Illustration générée par IA (ChatGPT)",
+    "imageCredit": "Illustration : générée par IA (ChatGPT)",
     "galerie": [
       {
         "src": "/oeuvres/galerie/muraille-achevee-1.svg",
         "alt": "Vue aérienne d'une large bande d'arbres verts qui traverse le désert jusqu'à l'horizon, au couchant",
-        "credit": "Illustration originale · Khaïma 2046"
+        "credit": "Illustration : Khaïma 2046 (originale)"
       }
     ]
   },
@@ -337,6 +337,6 @@
     "source": "https://www.eso.org/public/news/eso1907/",
     "image": "/oeuvres/trou-noir.jpg",
     "imageAlt": "Un anneau de lumière orange et jaune, plus brillant en bas, entoure une tache sombre sur fond noir : l'ombre du trou noir M87*, première image d'un trou noir, obtenue par l'Event Horizon Telescope",
-    "imageCredit": "EHT Collaboration · ESO · CC BY 4.0 (redimensionnée)"
+    "imageCredit": "Image : EHT Collaboration · ESO · CC BY 4.0 (redimensionnée)"
   }
 ]

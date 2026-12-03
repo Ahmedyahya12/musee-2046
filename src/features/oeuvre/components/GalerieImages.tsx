@@ -47,9 +47,7 @@ export function GalerieImages({ images, titre }: { images: ImageGalerie[]; titre
           </m.div>
         </AnimatePresence>
       </div>
-      {image.credit ? (
-        <figcaption className="text-encre-douce text-[13px]">Image : {image.credit}</figcaption>
-      ) : null}
+      {image.credit ? <figcaption className="text-encre-douce text-[13px]">{image.credit}</figcaption> : null}
 
       {images.length > 1 ? (
         <div
