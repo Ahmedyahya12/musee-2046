@@ -28,6 +28,7 @@ const CLASSES_TOKENS = {
   salleEspace: "text-salle-espace",
   salleNumerique: "text-salle-numerique",
   salleEducation: "text-salle-education",
+  salleAventures: "text-salle-aventures",
   // Sprint 10 (lot 2) : avatar du mini-jeu
   peau: "text-peau",
 } as const;
@@ -58,5 +59,6 @@ export function couleurSalle(c: CouleursScene, salle: Salle): Color {
     espace: c.salleEspace,
     numerique: c.salleNumerique,
     education: c.salleEducation,
+    aventures: c.salleAventures,
   }[salle];
 }

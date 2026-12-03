@@ -61,6 +61,7 @@
   --color-salle-espace: #9d8ae0; /* violet (4,8:1) */
   --color-salle-numerique: #d7a15a; /* or (6,2:1) */
   --color-salle-education: #d98aa3; /* Sprint 10 : Éducation & Société (encre dessus : 5,5:1) */
+  --color-salle-aventures: #4fb3c8; /* V2 : Aventures humaines, bleu lagon (encre dessus : 5,8:1) */
 
   /* Polices (auto-hébergées via Fontsource, voir app/layout.tsx) */
   /* Perf : polices chargées par next/font (src/styles/polices.ts), variables posées sur <html> */

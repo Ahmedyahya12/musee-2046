@@ -6,8 +6,11 @@
  * ─────────────────────────────────────────────
  */
 
-/** Sprint 10 (lot 1) : 5 salles, dont « Éducation & Société ». « numerique » s'affiche « IA & Numérique ». */
-export type Salle = "numerique" | "sante" | "environnement" | "espace" | "education";
+/**
+ * Les salles du musée. Sprint 10 (lot 1) : « Éducation & Société ». « numerique » s'affiche « IA & Numérique ».
+ * V2 (phase 2) : « Aventures humaines » (collectifs passionnés, équipes engagées, hasards heureux).
+ */
+export type Salle = "numerique" | "sante" | "environnement" | "espace" | "education" | "aventures";
 
 /** Formes 3D disponibles (Sprint 2). Ajouter une forme = un fichier dans features/scene/formes/. */
 export type Forme =

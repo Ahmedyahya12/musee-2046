@@ -27,6 +27,7 @@ export const NOMS_COURTS: Record<Salle, string> = {
   environnement: "Environnement",
   espace: "Espace",
   education: "Éducation",
+  aventures: "Aventures",
 };
 
 /** Œuvres d'une salle déjà vues (cartel ouvert) pendant la mission */

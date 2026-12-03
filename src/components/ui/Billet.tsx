@@ -37,7 +37,10 @@ const REMPLISSAGE: Record<Salle, string> = {
   environnement: "fill-salle-environnement",
   espace: "fill-salle-espace",
   education: "fill-salle-education",
+  aventures: "fill-salle-aventures",
 };
+/** Plan du verso : pastilles de salles réparties de x = 40 à x = 260, quel que soit leur nombre */
+const PAS_PLAN = SALLES_PLAN.length > 1 ? 220 / (SALLES_PLAN.length - 1) : 0;
 
 /** Motif khaïma et dunes (décor du recto, SVG léger) */
 function Motif() {
@@ -55,7 +58,7 @@ function Motif() {
   );
 }
 
-/** Verso : plan simple du musée (le chemin du temps, les 5 salles, la Porte de 2026) */
+/** Verso : plan simple du musée (le chemin du temps, les salles, la Porte de 2026) */
 function Plan() {
   return (
     <div className="flex h-full flex-col gap-2 p-4">
@@ -64,7 +67,7 @@ function Plan() {
         <path d="M10 20 H290" className="stroke-or" strokeWidth="4" strokeLinecap="round" />
         <path d="M150 6 V34" className="stroke-porte" strokeWidth="5" strokeLinecap="round" />
         {SALLES_PLAN.map((salle, i) => (
-          <circle key={salle} cx={40 + i * 55} cy="20" r="7" className={REMPLISSAGE[salle]} />
+          <circle key={salle} cx={40 + i * PAS_PLAN} cy="20" r="7" className={REMPLISSAGE[salle]} />
         ))}
       </svg>
       <p className="font-chiffre text-encre-douce flex justify-between text-xs font-bold">
