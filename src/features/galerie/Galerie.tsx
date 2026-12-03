@@ -93,12 +93,15 @@ export function Galerie({ scene, guide, jeu }: Props) {
     if (!o) setMenuQuitter(false);
     setMenuOuvert(o);
   };
-  // V2 (phase 1) : une pastille de salle du Menu vise un stand : le Menu se ferme pour laisser voir
-  // la caméra partir (Radix rend le focus au bouton « Menu »).
+  // V2 (phase 1) : le Menu se ferme quand une pastille de salle vise un stand (la caméra part) et
+  // quand « Revoir la mission » ouvre l'écran de départ (jamais deux fenêtres l'une sur l'autre ;
+  // à la fermeture de cet écran, le focus revient au bouton « Menu », voir features/jeu/EcranMission).
   useEffect(() => {
     if (!menuOuvert) return;
     return useMusee.subscribe((etat, avant) => {
-      if (etat.cible !== avant.cible && etat.cible?.id) {
+      const stand = etat.cible !== avant.cible && Boolean(etat.cible?.id);
+      const ecranMission = etat.ecranMission && !avant.ecranMission;
+      if (stand || ecranMission) {
         setMenuQuitter(false);
         setMenuOuvert(false);
       }

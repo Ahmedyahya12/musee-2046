@@ -7,6 +7,7 @@ import type { Salle } from "@/lib/types";
 import { prenomAffiche } from "@/lib/visiteur";
 import { useMusee, type EtatMusee } from "@/store";
 import { NOMS_COURTS, premierStandNonVisite } from "../lib/objectifs";
+import { ID_BOUTON_MENU } from "../lib/panneau";
 import { EcranPlein, IconeJouer } from "./EcranPlein";
 import { ListeObjectifs } from "./ListeObjectifs";
 
@@ -49,13 +50,22 @@ export function EcranMission() {
   const enCours = useMusee((s) => s.missionCommencee);
   const visible = useMusee((s) => s.guide !== null && (s.ecranMission || !s.missionCommencee));
   const salleActuelle = useMusee(salleEnCours);
+  // Ouvert à la demande (« Revoir la mission » / « Commencer la mission » du Menu, qui s'est refermé) :
+  // à la fermeture, le focus revient au bouton « Menu » (le bouton d'origine a disparu avec le Menu)
+  const demande = useMusee((s) => s.ecranMission);
+  const [ouvertDepuisMenu, setOuvertDepuisMenu] = useState(demande);
+  const focusApresFermeture = () => (ouvertDepuisMenu ? document.getElementById(ID_BOUTON_MENU) : null);
   const [confirmer, setConfirmer] = useState(false);
   const [choix, setChoix] = useState<Salle | null>(salleActuelle);
-  // À chaque ouverture, la sélection repart de la salle de la mission en cours (ajustement pendant le rendu)
+  // À chaque ouverture (ajustement pendant le rendu) : la sélection repart de la salle de la mission
+  // en cours, et on retient si l'écran a été demandé depuis le Menu
   const [visibleAvant, setVisibleAvant] = useState(visible);
   if (visible !== visibleAvant) {
     setVisibleAvant(visible);
-    if (visible) setChoix(salleActuelle);
+    if (visible) {
+      setChoix(salleActuelle);
+      setOuvertDepuisMenu(demande);
+    }
   }
 
   const g = guidePourVisite(guide);
@@ -89,6 +99,7 @@ export function EcranMission() {
         titre="Nouvelle partie ?"
         description="Vos souvenirs sauvés et vos points seront remis à zéro. Vos mots dans le livre d'or sont gardés."
         onEchap={() => setConfirmer(false)}
+        focusApresFermeture={focusApresFermeture}
       >
         <Bouton taille="lg" onClick={commencer}>
           {nomChoix ? `Commencer par la salle ${nomChoix}` : "Commencer"}
@@ -110,6 +121,7 @@ export function EcranMission() {
       }
       description="Sauvez les souvenirs de 2046 avant que le sable ne les efface."
       onEchap={enCours ? fermer : undefined}
+      focusApresFermeture={focusApresFermeture}
     >
       <figure className="m-0 flex items-start gap-3">
         <PortraitGuide guide={g.id} className="size-16 flex-none" />

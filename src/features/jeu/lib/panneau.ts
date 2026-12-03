@@ -4,6 +4,11 @@ import { useMusee } from "@/store";
 export const ID_LISTE_MISSION = "mission-objectifs";
 export const ID_ENTETE_MISSION = "mission-entete";
 export const ID_PASTILLE_MISSION = "mission-pastille";
+/**
+ * Bouton « Menu » de la barre du bas (features/galerie/lib/focus.ts : ID_BOUTON_MENU). Repris ici par
+ * son id (une feature n'importe pas les fichiers internes d'une autre) : les deux doivent rester égaux.
+ */
+export const ID_BOUTON_MENU = "bouton-menu";
 
 /** Sous 640 px (breakpoint `sm`), la Mission dépliée est une feuille en bas, à la place de la frise */
 export const estMobile = () => window.matchMedia("(max-width: 639.98px)").matches;
