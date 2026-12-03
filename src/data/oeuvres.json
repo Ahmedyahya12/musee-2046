@@ -298,7 +298,10 @@
     "idee": "Le téléphone devient un porte-monnaie",
     "changement": "Payer, épargner et aider sa famille à distance, même sans banque",
     "forme": "tablette",
-    "source": "https://fr.wikipedia.org/wiki/M-Pesa"
+    "source": "https://fr.wikipedia.org/wiki/M-Pesa",
+    "image": "/oeuvres/m-pesa.jpg",
+    "imageAlt": "La petite boutique d'un agent M-Pesa à Nairobi, au Kenya, en 2016 : façade verte peinte « M-PESA », enseigne lumineuse M-Pesa à la fenêtre et panneau « Equity Agent » ; une cliente se tient sur le seuil, face à la commerçante derrière les barreaux du comptoir",
+    "imageCredit": "Photo : Fiona Graham · Wikimedia Commons · CC BY-SA 2.0 (redimensionnée)"
   },
   {
     "id": "solar-impulse-2",
@@ -313,7 +316,10 @@
     "idee": "Voler jour et nuit avec la seule énergie du soleil",
     "changement": "La preuve que les énergies propres peuvent réaliser l'impossible",
     "forme": "helice",
-    "source": "https://fr.wikipedia.org/wiki/Solar_Impulse"
+    "source": "https://fr.wikipedia.org/wiki/Solar_Impulse",
+    "image": "/oeuvres/solar-impulse-2.jpg",
+    "imageAlt": "L'avion solaire Solar Impulse 2 dans un hangar d'Hawaï, pendant son escale d'avril 2016 : un long fuselage blanc sous une aile immense, des hélices aux pointes dorées et des tuyaux verts qui refroidissent ses batteries",
+    "imageCredit": "Photo : Anthony Quintano · Wikimedia Commons · CC BY 2.0 (redimensionnée)"
   },
   {
     "id": "trou-noir",
@@ -328,6 +334,9 @@
     "idee": "Relier des télescopes du monde entier pour n'en faire qu'un",
     "changement": "Voir pour la première fois l'ombre d'un trou noir",
     "forme": "anneaux",
-    "source": "https://www.eso.org/public/news/eso1907/"
+    "source": "https://www.eso.org/public/news/eso1907/",
+    "image": "/oeuvres/trou-noir.jpg",
+    "imageAlt": "Un anneau de lumière orange et jaune, plus brillant en bas, entoure une tache sombre sur fond noir : l'ombre du trou noir M87*, première image d'un trou noir, obtenue par l'Event Horizon Telescope",
+    "imageCredit": "Image : EHT Collaboration · ESO · CC BY 4.0 (redimensionnée)"
   }
 ]
