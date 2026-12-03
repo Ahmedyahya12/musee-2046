@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useMusee } from "@/store";
-import { fermerCartelEtRendreFocus } from "./focus";
+import { fermerCartelEtRendreFocus, replierMissionEtRendreFocus } from "./focus";
 import { naviguer, oeuvreProche, ouvrirAvecSauvegarde } from "./navigation";
 
 export const ID_BOUTON_HISTOIRE = "bouton-lire-histoire";
@@ -43,9 +43,12 @@ export function useClavier(actif: boolean, onMenu?: () => void) {
 
       // Échap en cascade : le didacticiel et la visite l'interceptent avant (phase de capture),
       // puis le cartel se ferme ; s'il n'y a rien à fermer, A9 (Sprint 7) : le menu de pause s'ouvre.
+      // V2 (phase 3) : fiche d'abord, puis la Mission dépliée (≥ 640 px ; sur mobile, la feuille
+      // Mission intercepte Échap avant), puis le Menu.
       if (e.key === "Escape") {
         e.preventDefault();
         if (etat.oeuvreOuverte) fermerCartelEtRendreFocus();
+        else if (etat.missionDepliee) replierMissionEtRendreFocus();
         else onMenu?.();
       }
     };

@@ -39,3 +39,15 @@ export function fermerCartelEtRendreFocus() {
     ouvreur = null;
   });
 }
+
+/**
+ * En-tête du panneau Mission (features/jeu/lib/panneau : ID_ENTETE_MISSION), repris par son id (une
+ * feature n'importe pas les fichiers internes d'une autre) : les deux doivent rester égaux.
+ */
+const ID_ENTETE_MISSION = "mission-entete";
+
+/** V2 (phase 3) : Échap replie la Mission (≥ 640 px) ; le focus va à son en-tête, toujours visible */
+export function replierMissionEtRendreFocus() {
+  useMusee.getState().deplierMission(false);
+  requestAnimationFrame(() => document.getElementById(ID_ENTETE_MISSION)?.focus());
+}

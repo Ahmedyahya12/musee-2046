@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { ANNEE_DEBUT, ROUTES } from "@/lib/constantes";
 import { trouverOeuvre } from "@/lib/oeuvres";
@@ -20,6 +28,12 @@ import { fermerCartelEtRendreFocus, ID_BOUTON_MENU, suivreOuvreur } from "./lib/
 import { estEnMission } from "./lib/mission";
 import { useClavier } from "./lib/useClavier";
 import { useDidacticielVu } from "./lib/useSouvenirsSauves";
+
+/** V2 (phase 3) : écart entre la fiche (à droite, ≥ 1024 px) et ce qui l'entoure */
+const MARGE_FICHE = 12;
+const HAUTEUR_MIN_FICHE = 160;
+/** Flèches de déplacement du mode jeu (features/jeu/CommandesMarche), repérées par leur rôle */
+const SELECTEUR_FLECHES = '[role="group"][aria-label="Se déplacer"]';
 
 /**
  * Sprint 10 (lot 2) : morceaux d'interface du mini-jeu (features/jeu), assemblés par la page.
@@ -134,6 +148,38 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
   // C-1 : retient l'élément qui ouvre le cartel, pour lui rendre le focus à la fermeture
   useEffect(() => suivreOuvreur(), []);
 
+  // V2 (phase 3) : à partir de 1024 px, la fiche s'ouvre à droite, entre la colonne de l'année
+  // (année, points · temps, audioguide) et les flèches de déplacement (sinon la frise) : on mesure
+  // cette place libre et on la donne au cartel (--fiche-haut, --fiche-hauteur), qui défile au besoin.
+  const calque = useRef<HTMLDivElement>(null);
+  const colonneDroite = useRef<HTMLDivElement>(null);
+  const zoneBarre = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const c = calque.current;
+    const d = colonneDroite.current;
+    const b = zoneBarre.current;
+    if (!c || !d || !b) return;
+    const mesurer = () => {
+      const haut = d.getBoundingClientRect().bottom + MARGE_FICHE;
+      const fleches = c.querySelector(SELECTEUR_FLECHES)?.getBoundingClientRect().top ?? Infinity;
+      const bas = Math.min(fleches, b.getBoundingClientRect().top) - MARGE_FICHE;
+      c.style.setProperty("--fiche-haut", `${Math.round(haut)}px`);
+      c.style.setProperty("--fiche-hauteur", `${Math.max(HAUTEUR_MIN_FICHE, Math.round(bas - haut))}px`);
+    };
+    mesurer();
+    const observateur = new ResizeObserver(mesurer);
+    observateur.observe(c);
+    observateur.observe(d);
+    // À l'ouverture d'une fiche : les flèches ont pu apparaître (mission commencée) depuis la mesure
+    const desabonner = useMusee.subscribe((etat, avant) => {
+      if (etat.oeuvreOuverte && !avant.oeuvreOuverte) mesurer();
+    });
+    return () => {
+      observateur.disconnect();
+      desabonner();
+    };
+  }, []);
+
   // Clavier de la galerie coupé pendant les fenêtres (histoire, menu). Échap sans rien d'ouvert → menu.
   useClavier(!histoireOuverte && !menuOuvert, ouvrirMenu);
 
@@ -159,7 +205,10 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
       {scene}
       <Annonce />
 
-      <div className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8">
+      <div
+        ref={calque}
+        className="pointer-events-none absolute inset-0 flex flex-col justify-between gap-4 p-3 sm:p-8"
+      >
         <header className="flex items-start justify-between gap-4">
           <div className="flex min-w-0 flex-col items-start gap-1">
             <Logo onClick={surLogo} />
@@ -175,7 +224,7 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
             {/* V2 (phase 3) : audioguide sous « Mode simple » sur mobile… */}
             {audioguide ? <div className="sm:hidden">{audioguide}</div> : null}
           </div>
-          <div className="flex flex-col items-end gap-2">
+          <div ref={colonneDroite} className="flex flex-col items-end gap-2">
             <Annee />
             {jeu?.pastille}
             {/* …et à droite sous la ligne points · temps à partir de 640 px (le panneau Mission et le
@@ -205,15 +254,19 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
               onFermer={fermerCartel}
               feuille={jeu?.actif}
             />
-          ) : jeu?.hud && !enVisite ? (
-            jeu.hud
-          ) : auDebut && !enVisite ? (
+          ) : null}
+          {/* V2 (phase 3) : à partir de 1024 px, la Mission reste visible à gauche quand la fiche est
+              ouverte (à droite) ; en dessous, la fiche la remplace comme avant. Toujours au même endroit
+              de l'arbre (display: contents), pour ne jamais être remontée à l'ouverture d'une fiche. */}
+          {!didacticiel && !enVisite && jeu?.hud ? (
+            <div className={oeuvre ? "max-lg:hidden" : "contents"}>{jeu.hud}</div>
+          ) : !didacticiel && !oeuvre && auDebut && !enVisite ? (
             <Indice />
           ) : null}
           {/* R2 (Sprint 7) : la barre reste visible pendant la visite, aussi sur mobile
               (logo, année, bulle du guide, barre = 4 vitres) */}
           {jeu?.piste}
-          <div className={feuilleMobile ? "max-sm:hidden" : undefined}>
+          <div ref={zoneBarre} className={feuilleMobile ? "max-sm:hidden" : undefined}>
             <BarreTemps onMenu={ouvrirMenu} simple={jeu?.actif} />
           </div>
         </div>

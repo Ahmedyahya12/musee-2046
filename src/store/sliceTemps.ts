@@ -1,5 +1,6 @@
 import type { StateCreator } from "zustand";
 import { ANNEE_DEBUT } from "@/lib/constantes";
+import { ficheEtMissionEnsemble } from "@/lib/ecran";
 import type { EtatMusee } from "./index";
 
 /**
@@ -45,8 +46,11 @@ export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set
     }),
   anneeMax: ANNEE_DEBUT,
   ouvrir: (id) => {
-    // V2 (phase 1) : un cartel ouvert replie le panneau « Mission » (un seul panneau à la fois)
-    set(id ? { oeuvreOuverte: id, missionDepliee: false } : { oeuvreOuverte: id });
+    // V2 (phase 1) : un cartel ouvert replie le panneau « Mission » (un seul panneau à la fois).
+    // V2 (phase 3) : sauf à partir de 1024 px, où la fiche s'ouvre à droite de la Mission.
+    set(
+      id && !ficheEtMissionEnsemble() ? { oeuvreOuverte: id, missionDepliee: false } : { oeuvreOuverte: id },
+    );
     // Sprint 10 (lot 2) : ouvrir le cartel d'un stand = stand visité (+10 la première fois)
     if (id) get().visiterStand(id);
   },
