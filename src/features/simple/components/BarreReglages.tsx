@@ -1,14 +1,12 @@
 "use client";
 
-import { IconeSon } from "@/components/ui";
 import type { Taille } from "@/lib/types";
 import { useMusee } from "@/store";
 
 const TAILLES: Taille[] = ["normal", "grand", "tres-grand"];
 
-type Props = { lectureDisponible: boolean; enLecture: boolean; toutLire: () => void };
-
-export function BarreReglages({ lectureDisponible, enLecture, toutLire }: Props) {
+/** V2 (phase 3B) : « Tout lire à voix haute » est remplacé par le lecteur de la visite (LecteurVisite), placé à côté */
+export function BarreReglages() {
   const taille = useMusee((s) => s.taille);
   const setTaille = useMusee((s) => s.setTaille);
   const i = TAILLES.indexOf(taille);
@@ -35,17 +33,6 @@ export function BarreReglages({ lectureDisponible, enLecture, toutLire }: Props)
       >
         A+
       </button>
-      {lectureDisponible && (
-        <button
-          type="button"
-          onClick={toutLire}
-          aria-pressed={enLecture}
-          className="simple-bouton rounded-bouton bg-encre flex h-12 items-center gap-2 px-4 font-medium text-white"
-        >
-          <IconeSon />
-          {enLecture ? "Arrêter la lecture" : "Tout lire à voix haute"}
-        </button>
-      )}
     </div>
   );
 }

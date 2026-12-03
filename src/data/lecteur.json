@@ -1,0 +1,16 @@
+{
+  "ecouter": "Écouter toute la visite",
+  "nomLecteur": "Lecteur de la visite",
+  "pause": "Pause",
+  "reprendre": "Reprendre",
+  "precedent": "Précédent",
+  "suivant": "Suivant",
+  "arreter": "Arrêter",
+  "nomPrecedent": "Œuvre précédente",
+  "nomSuivant": "Œuvre suivante",
+  "nomArreter": "Arrêter la lecture de la visite",
+  "position": "{n} sur {total}",
+  "enCours": "En cours de lecture",
+  "enPause": "En pause",
+  "annonce": "Lecture : {titre}, {n} sur {total}."
+}
