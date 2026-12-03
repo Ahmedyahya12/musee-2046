@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
 import { Vitre } from "@/components/ui";
 import { useMusee } from "@/store";
 import { useObjectifs } from "../lib/objectifs";
 import { ListeObjectifs } from "./ListeObjectifs";
 
 const ID_LISTE = "mission-objectifs";
+
+/** Dépliée par défaut à partir de 1280 px, une seule fois par chargement : ensuite, plus rien ne la rouvre seule */
+let depliageInitialFait = false;
 
 /**
  * J1 : panneau « Mission » à gauche (place du cartel : 4 vitres maximum), REPLIABLE (▾).
@@ -15,9 +18,18 @@ const ID_LISTE = "mission-objectifs";
 export function HudMission() {
   const commencee = useMusee((s) => s.missionCommencee);
   const objectifs = useObjectifs();
-  // Rendu côté client uniquement (la galerie attend l'hydratation) : matchMedia est disponible.
-  // Replié par défaut sous 1280 px : il ne chevauche jamais le guide en coin ni la piste.
-  const [ouvert, setOuvert] = useState(() => window.matchMedia("(min-width: 1280px)").matches);
+  // V2 (phase 1) : l'état déplié vit dans le store (Mission, cartel et Menu exclusifs).
+  // Il survit donc au démontage pendant le cartel : fermer le cartel ne rouvre pas la Mission.
+  const ouvert = useMusee((s) => s.missionDepliee);
+  const setOuvert = (o: boolean) => useMusee.getState().deplierMission(o);
+  useEffect(() => {
+    if (depliageInitialFait) return;
+    depliageInitialFait = true;
+    // Replié par défaut sous 1280 px : il ne chevauche jamais le guide en coin ni la piste
+    if (window.matchMedia("(min-width: 1280px)").matches && !useMusee.getState().oeuvreOuverte) {
+      useMusee.getState().deplierMission(true);
+    }
+  }, []);
   if (!commencee) return null;
   const faits = objectifs.filter((o) => o.fait).length;
 

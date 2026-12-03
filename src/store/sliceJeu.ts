@@ -46,6 +46,12 @@ export type SliceJeu = {
   ecranMission: boolean;
   ecranMissionFerme: boolean;
   marche: Marche;
+  /**
+   * V2 (phase 1) : panneau « Mission » déplié. Mission, cartel et Menu sont exclusifs :
+   * déplier la Mission ferme le cartel ; ouvrir un cartel ou le Menu la replie.
+   * État d'affichage, NON sauvegardé (pas dans partialize) : aucune migration.
+   */
+  missionDepliee: boolean;
 
   commencerMission: () => void;
   ouvrirEcranMission: (ouvert: boolean) => void;
@@ -59,6 +65,7 @@ export type SliceJeu = {
   arreterChrono: () => void;
   marquerVictoire: () => void;
   marcher: (marche: Marche) => void;
+  deplierMission: (depliee: boolean) => void;
   recommencerJeu: () => void;
 };
 
@@ -104,6 +111,7 @@ export const creerSliceJeu: StateCreator<EtatMusee, [], [], SliceJeu> = (set, ge
   ecranMission: false,
   ecranMissionFerme: false,
   marche: 0,
+  missionDepliee: false,
 
   // Nouvelle mission : tout repart de zéro, y compris les souvenirs (le sable les a recouverts).
   // L'année atteinte de LA MISSION part de l'année actuelle (l'année atteinte globale, qui sert à la
@@ -159,5 +167,10 @@ export const creerSliceJeu: StateCreator<EtatMusee, [], [], SliceJeu> = (set, ge
     set((s) => (s.chronoDepart !== null && s.chronoFin === null ? { chronoFin: Date.now() } : s)),
   marquerVictoire: () => set({ victoireVue: true }),
   marcher: (marche) => set((s) => (s.marche === marche ? s : { marche })),
+  deplierMission: (depliee) => {
+    // Un seul panneau à la fois : la Mission dépliée prend la place du cartel
+    if (depliee && get().oeuvreOuverte) get().ouvrir(null);
+    set((s) => (s.missionDepliee === depliee ? s : { missionDepliee: depliee }));
+  },
   recommencerJeu: () => set({ ...PROGRESSION, ecranMission: false, ecranMissionFerme: false, marche: 0 }),
 });

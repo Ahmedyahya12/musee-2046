@@ -76,7 +76,16 @@ export function Galerie({ scene, guide, jeu }: Props) {
   }, [aide]);
   // A9 (Sprint 7) : menu de pause
   const [menuOuvert, setMenuOuvert] = useState(false);
-  const ouvrirMenu = useCallback(() => setMenuOuvert(true), []);
+  // V2 (phase 1) : un seul panneau à la fois. Le Menu replie la Mission et ferme le cartel.
+  const ouvrirMenu = useCallback(() => {
+    const etat = useMusee.getState();
+    etat.deplierMission(false);
+    if (etat.oeuvreOuverte) {
+      setHistoireOuverte(false);
+      etat.ouvrir(null);
+    }
+    setMenuOuvert(true);
+  }, []);
   // Sprint 10 (L4) : en mission, le logo demande « Quitter la mission ? » au lieu de partir
   const [menuQuitter, setMenuQuitter] = useState(false);
   const changerMenu = (o: boolean) => {
@@ -87,7 +96,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
     if (!estEnMission(useMusee.getState())) return;
     e.preventDefault();
     setMenuQuitter(true);
-    setMenuOuvert(true);
+    ouvrirMenu();
   };
 
   // Chaque visite repart de 2006 sans œuvre ouverte ni visée.
