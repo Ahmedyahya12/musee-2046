@@ -1,64 +1,81 @@
 "use client";
 
 import { FUTUR } from "@/lib/oeuvres";
-import { useMusee } from "@/store";
 import { SALLES } from "@/lib/salles";
 import type { Salle } from "@/lib/types";
-import { meilleureSalle, ORDRE_SALLES, standsDe, useObjectifs, vuesDans } from "../lib/objectifs";
+import { useMusee, type EtatMusee } from "@/store";
+import { ORDRE_SALLES, standsDe, useObjectifs, vuesDans } from "../lib/objectifs";
+import { estMobile, replierMission } from "../lib/panneau";
 
-/** Nombre d'œuvres de la salle la plus courte (la plus rapide à finir) */
-const PLUS_RAPIDE = Math.min(...ORDRE_SALLES.map((s) => standsDe(s).length).filter((n) => n > 0));
+/** Œuvres vues par salle (dans l'ordre de ORDRE_SALLES), en une chaîne : pas de re-rendu inutile */
+const vuesTexte = (s: EtatMusee) =>
+  ORDRE_SALLES.map((salle) => (s.missionCommencee ? vuesDans(s, salle) : 0)).join(",");
 
-/** « Meilleure salle : Éducation & Société · 1/2 » (pastille de couleur) ; clic = carte des salles */
 /**
- * Ligne sous « Visiter toutes les œuvres d'une salle » :
- * - salle choisie dans la carte → « Salle choisie : {nom} · x/y » ;
- * - aucune œuvre vue → « Choisissez une salle (les plus rapides : 2 œuvres) » + « Choisir une salle » ;
- * - sinon → « Meilleure salle : {nom} · x/y » (jamais une salle par défaut à 0).
- * Valeurs simples lues dans le store : mise à jour immédiate, sans re-rendu inutile.
+ * V2 (phase 1) : objectif « Visiter toutes les œuvres d'une salle » = N'IMPORTE QUELLE salle.
+ * Toutes les salles en pastilles avec leur progression (« Santé 1/3 »), même texte partout.
+ * - `cliquables` (panneau Mission, Menu) : une pastille mène au premier stand non visité de la salle
+ *   (la salle est aussi choisie : ses stands s'illuminent, le guide la suit) ;
+ * - sinon (écran de départ) : lecture seule, seul « Commencer la mission » lance la mission.
  */
-function LigneSalle() {
-  const choisie = useMusee((s) => (s.pavillon !== "libre" ? s.pavillon : null));
-  const vuesChoisie = useMusee((s) => (s.pavillon !== "libre" ? vuesDans(s, s.pavillon) : 0));
-  const aucuneVue = useMusee((s) => s.standsVisites.length === 0);
-  const meilleure = useMusee((s) => (s.missionCommencee ? meilleureSalle(s) : ""));
-  const ouvrirCarte = () => useMusee.getState().ouvrirCarte(true);
-  const classeLien =
-    "inline-flex min-h-11 items-center gap-1.5 text-left text-sm underline-offset-4 hover:underline";
-  const pastille = (salle: Salle) => (
-    <span aria-hidden="true" className={`${SALLES[salle].classeFond} size-3 flex-none rounded-full`} />
-  );
+function PastillesSalles({ cliquables }: { cliquables: boolean }) {
+  const vues = useMusee(vuesTexte).split(",").map(Number);
+  const aller = (salle: Salle) => {
+    const etat = useMusee.getState();
+    const prochain = standsDe(salle).find((o) => !etat.standsVisites.includes(o.id));
+    if (!prochain) return;
+    etat.choisirPavillon(salle);
+    etat.viser(prochain.id);
+    // Mobile : la feuille Mission se replie pour laisser voir le chemin jusqu'au stand
+    if (estMobile()) replierMission();
+  };
 
-  if (choisie) {
-    return (
-      <button type="button" onClick={ouvrirCarte} className={classeLien}>
-        {pastille(choisie)}
-        <span>
-          Salle choisie : {SALLES[choisie].nom} · {vuesChoisie}/{standsDe(choisie).length}
-          <span className="sr-only"> (changer de salle)</span>
-        </span>
-      </button>
-    );
-  }
-  if (aucuneVue || !meilleure) {
-    return (
-      <div className="flex flex-col items-start gap-1 text-sm">
-        <span>Choisissez une salle (les plus rapides : {PLUS_RAPIDE} œuvres)</span>
-        <button type="button" onClick={ouvrirCarte} className={`${classeLien} font-medium underline`}>
-          Choisir une salle
-        </button>
-      </div>
-    );
-  }
-  const [salle, vues, total] = meilleure.split(":") as [Salle, string, string];
   return (
-    <button type="button" onClick={ouvrirCarte} className={classeLien}>
-      {pastille(salle)}
-      <span>
-        Meilleure salle : {SALLES[salle].nom} · {vues}/{total}
-        <span className="sr-only"> (ouvrir la carte des salles)</span>
-      </span>
-    </button>
+    <div className="mt-1 flex flex-col gap-1">
+      <span className="text-encre-douce text-sm">N&apos;importe quelle salle :</span>
+      <ul aria-label="Progression par salle" className="m-0 flex list-none flex-wrap gap-x-1.5 p-0">
+        {ORDRE_SALLES.map((salle, i) => {
+          const total = standsDe(salle).length;
+          if (total === 0) return null;
+          const n = vues[i] ?? 0;
+          const complete = n >= total;
+          const contenu = (
+            <span
+              className={`font-texte inline-flex items-center gap-1.5 rounded-full border-2 px-2 py-0.5 text-xs font-semibold ${complete ? "border-encre bg-encre text-sable-clair" : "border-ligne bg-sable-clair text-encre"}`}
+            >
+              <span
+                aria-hidden="true"
+                className={`${SALLES[salle].classeFond} size-2.5 flex-none rounded-full`}
+              />
+              {SALLES[salle].nom}
+              <span className="font-chiffre font-bold">
+                {n}/{total}
+              </span>
+              {complete ? <span aria-hidden="true">✓</span> : null}
+            </span>
+          );
+          return (
+            <li key={salle}>
+              {cliquables && !complete ? (
+                <button
+                  type="button"
+                  onClick={() => aller(salle)}
+                  aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. Aller à la prochaine œuvre de cette salle`}
+                  className="inline-flex min-h-11 items-center"
+                >
+                  {contenu}
+                </button>
+              ) : (
+                <span className="inline-flex min-h-11 items-center">
+                  {contenu}
+                  <span className="sr-only">{complete ? " : salle complète" : ""}</span>
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }
 
@@ -110,9 +127,11 @@ type Props = {
   compacte?: boolean;
   /** Pastilles des souvenirs (années) sous l'objectif « souvenirs » (panneau Mission) */
   pastilles?: boolean;
+  /** Pastilles de salles cliquables (panneau Mission, Menu) ; lecture seule sur l'écran de départ */
+  sallesCliquables?: boolean;
 };
 
-export function ListeObjectifs({ compacte = false, pastilles = false }: Props) {
+export function ListeObjectifs({ compacte = false, pastilles = false, sallesCliquables = false }: Props) {
   const objectifs = useObjectifs();
   return (
     <ul className={`m-0 flex list-none flex-col p-0 ${compacte ? "gap-1 text-sm" : "gap-2 text-base"}`}>
@@ -129,7 +148,7 @@ export function ListeObjectifs({ compacte = false, pastilles = false }: Props) {
             {o.detail ? <span className="font-chiffre text-encre-douce"> · {o.detail}</span> : null}
             <span className="sr-only">{o.fait ? " : fait" : " : à faire"}</span>
             {pastilles && o.id === "souvenirs" ? <PastillesSouvenirs /> : null}
-            {o.id === "pavillon" && !o.fait ? <LigneSalle /> : null}
+            {o.id === "pavillon" ? <PastillesSalles cliquables={sallesCliquables} /> : null}
           </div>
         </li>
       ))}

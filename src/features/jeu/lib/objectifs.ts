@@ -17,22 +17,6 @@ export const salleComplete = (etat: EtatMusee, salle: Salle) =>
 export const vuesDans = (etat: EtatMusee, salle: Salle) =>
   standsDe(salle).filter((o) => etat.standsVisites.includes(o.id)).length;
 
-/**
- * Salle la plus avancée (part d'œuvres vues ; à égalité, la plus courte à finir), sous forme
- * « salle:vues:total » (valeur simple pour le store). Sans œuvre vue : la salle la plus courte.
- */
-export const meilleureSalle = (etat: EtatMusee): string => {
-  const lignes = ORDRE_SALLES.map((salle) => ({
-    salle,
-    vues: vuesDans(etat, salle),
-    total: standsDe(salle).length,
-  }));
-  const classees = lignes.filter((x) => x.total > 0);
-  classees.sort((a, b) => b.vues / b.total - a.vues / a.total || a.total - b.total);
-  const m = classees[0];
-  return m ? `${m.salle}:${m.vues}:${m.total}` : "";
-};
-
 const nombreSauves = (etat: EtatMusee) => FUTUR.filter((o) => etat.souvenirsSauves.includes(o.id)).length;
 
 export type Objectif = { id: string; libelle: string; fait: boolean; detail?: string };

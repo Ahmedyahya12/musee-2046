@@ -93,6 +93,17 @@ export function Galerie({ scene, guide, jeu }: Props) {
     if (!o) setMenuQuitter(false);
     setMenuOuvert(o);
   };
+  // V2 (phase 1) : une pastille de salle du Menu vise un stand : le Menu se ferme pour laisser voir
+  // la caméra partir (Radix rend le focus au bouton « Menu »).
+  useEffect(() => {
+    if (!menuOuvert) return;
+    return useMusee.subscribe((etat, avant) => {
+      if (etat.cible !== avant.cible && etat.cible?.id) {
+        setMenuQuitter(false);
+        setMenuOuvert(false);
+      }
+    });
+  }, [menuOuvert]);
   const surLogo = (e: MouseEvent<HTMLAnchorElement>) => {
     if (!estEnMission(useMusee.getState())) return;
     e.preventDefault();
