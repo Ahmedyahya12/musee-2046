@@ -29,8 +29,12 @@ const AVANCE_OEUVRE = 2;
  */
 export const ECHELLE_STAND = 1.35;
 const ECART_LATERAL = LARGEUR_CHEMIN / 2 + 2.2;
-/** Décalage en profondeur quand plusieurs œuvres partagent la même année et le même côté. */
-const ECART_MEME_ANNEE = 5;
+/**
+ * Décalage en profondeur quand plusieurs œuvres partagent la même année et le même côté.
+ * V2 (phase 2) : 5 → 9 (la moitié de l'écart entre deux années repères, 18). Avec 5, le 3e stand de
+ * 2007 (M-Pesa) avait sa vitrine et son enseigne à moitié cachées par le stand de devant.
+ */
+const ECART_MEME_ANNEE = 9;
 
 /**
  * ═══ W3 (finalisation) : COURBE DU CHEMIN ═══
@@ -118,7 +122,8 @@ export type Placement = {
 /**
  * Alterne gauche / droite dans l'ordre chronologique. Les œuvres doivent être triées par année.
  * A7 (Sprint 7) : les œuvres d'une même année (2007 : smartphone et Muraille verte) partagent le
- * même z, l'une à gauche et l'autre à droite du chemin. Une 3e œuvre la même année serait reculée.
+ * même z, l'une à gauche et l'autre à droite du chemin. Une 3e œuvre la même année (2007 : M-Pesa)
+ * est reculée de ECART_MEME_ANNEE, du côté de la première.
  */
 export function placerOeuvres(oeuvres: Oeuvre[]): Placement[] {
   const cotesParAnnee = new Map<number, (-1 | 1)[]>();
