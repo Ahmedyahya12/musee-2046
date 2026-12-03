@@ -45,7 +45,8 @@ export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set
     }),
   anneeMax: ANNEE_DEBUT,
   ouvrir: (id) => {
-    set({ oeuvreOuverte: id });
+    // V2 (phase 1) : un cartel ouvert replie le panneau « Mission » (un seul panneau à la fois)
+    set(id ? { oeuvreOuverte: id, missionDepliee: false } : { oeuvreOuverte: id });
     // Sprint 10 (lot 2) : ouvrir le cartel d'un stand = stand visité (+10 la première fois)
     if (id) get().visiterStand(id);
   },

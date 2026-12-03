@@ -13,29 +13,30 @@ export const standsDe = (salle: Salle) => OEUVRES.filter((o) => o.salle === sall
 export const salleComplete = (etat: EtatMusee, salle: Salle) =>
   standsDe(salle).every((o) => etat.standsVisites.includes(o.id));
 
+/** Premier stand non visité d'une salle (ordre du chemin), ou undefined si la salle est complète */
+export const premierStandNonVisite = (etat: EtatMusee, salle: Salle) =>
+  standsDe(salle).find((o) => !etat.standsVisites.includes(o.id));
+
+/**
+ * Noms courts des salles sur les pastilles et le bouton de départ (écran de départ, Mission, Menu).
+ * Le nom complet (SALLES[salle].nom) reste dans aria-label et title.
+ */
+export const NOMS_COURTS: Record<Salle, string> = {
+  numerique: "Numérique",
+  sante: "Santé",
+  environnement: "Environnement",
+  espace: "Espace",
+  education: "Éducation",
+};
+
 /** Œuvres d'une salle déjà vues (cartel ouvert) pendant la mission */
 export const vuesDans = (etat: EtatMusee, salle: Salle) =>
   standsDe(salle).filter((o) => etat.standsVisites.includes(o.id)).length;
 
-/**
- * Salle la plus avancée (part d'œuvres vues ; à égalité, la plus courte à finir), sous forme
- * « salle:vues:total » (valeur simple pour le store). Sans œuvre vue : la salle la plus courte.
- */
-export const meilleureSalle = (etat: EtatMusee): string => {
-  const lignes = ORDRE_SALLES.map((salle) => ({
-    salle,
-    vues: vuesDans(etat, salle),
-    total: standsDe(salle).length,
-  }));
-  const classees = lignes.filter((x) => x.total > 0);
-  classees.sort((a, b) => b.vues / b.total - a.vues / a.total || a.total - b.total);
-  const m = classees[0];
-  return m ? `${m.salle}:${m.vues}:${m.total}` : "";
-};
-
 const nombreSauves = (etat: EtatMusee) => FUTUR.filter((o) => etat.souvenirsSauves.includes(o.id)).length;
 
-export type Objectif = { id: string; libelle: string; fait: boolean; detail?: string };
+/** `bravo` : objectif atteint, en quelques mots (message « Bravo ! … », V2 phase 1) */
+export type Objectif = { id: string; libelle: string; bravo: string; fait: boolean; detail?: string };
 
 /**
  * J1 : les objectifs de la mission, DÉDUITS de l'état (jamais stockés en double).
@@ -49,14 +50,25 @@ export function useObjectifs(): Objectif[] {
   const sauves = useMusee((s) => (s.missionCommencee ? nombreSauves(s) : 0));
   const livre = useMusee((s) => s.livreSigne);
   return [
-    { id: "pavillon", libelle: "Visiter toutes les œuvres d'une salle", fait: commencee && pavillonComplet },
-    { id: "porte", libelle: `Franchir la Porte de ${ANNEE_PORTE}`, fait: commencee && porte },
+    {
+      id: "pavillon",
+      libelle: "Visiter toutes les œuvres d'une salle",
+      bravo: "Salle entièrement visitée",
+      fait: commencee && pavillonComplet,
+    },
+    {
+      id: "porte",
+      libelle: `Franchir la Porte de ${ANNEE_PORTE}`,
+      bravo: `Porte de ${ANNEE_PORTE} franchie`,
+      fait: commencee && porte,
+    },
     {
       id: "souvenirs",
       libelle: `Sauver les souvenirs du futur (après ${ANNEE_PORTE})`,
+      bravo: "Souvenirs du futur sauvés",
       fait: commencee && sauves === FUTUR.length,
       detail: `${sauves}/${FUTUR.length}`,
     },
-    { id: "livre", libelle: "Signer le livre d'or", fait: commencee && livre },
+    { id: "livre", libelle: "Signer le livre d'or", bravo: "Livre d'or signé", fait: commencee && livre },
   ];
 }

@@ -24,6 +24,11 @@ type Props = {
   description: string;
   /** Échap : ignoré si absent (écran de départ, victoire : on ne laisse pas une scène vide) */
   onEchap?: () => void;
+  /**
+   * Élément qui reçoit le focus à la fermeture (sinon : comportement Radix, l'élément actif à
+   * l'ouverture). Utile quand cet élément a disparu entre-temps (ex. bouton d'un Menu refermé).
+   */
+  focusApresFermeture?: () => HTMLElement | null;
   children: ReactNode;
 };
 
@@ -32,7 +37,7 @@ type Props = {
  * Radix Dialog : piège du focus, aria-modal, titre et description lus. Pas de bouton « Fermer » :
  * on en sort par ses propres boutons ; un clic à côté ne ferme rien.
  */
-export function EcranPlein({ ouvert, titre, description, onEchap, children }: Props) {
+export function EcranPlein({ ouvert, titre, description, onEchap, focusApresFermeture, children }: Props) {
   const contenu = useRef<HTMLDivElement>(null);
   const echap = useRef(onEchap);
   useEffect(() => {
@@ -72,6 +77,12 @@ export function EcranPlein({ ouvert, titre, description, onEchap, children }: Pr
           onEscapeKeyDown={(e) => {
             e.preventDefault();
             onEchap?.();
+          }}
+          onCloseAutoFocus={(e) => {
+            const cible = focusApresFermeture?.();
+            if (!cible) return;
+            e.preventDefault();
+            cible.focus();
           }}
           onPointerDownOutside={(e) => e.preventDefault()}
           onInteractOutside={(e) => e.preventDefault()}

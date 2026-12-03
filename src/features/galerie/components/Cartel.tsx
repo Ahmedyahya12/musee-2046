@@ -9,17 +9,26 @@ type Props = {
   masque: boolean;
   onLire: () => void;
   onFermer: () => void;
+  /**
+   * V2 (phase 1, mode jeu) : sur mobile, le cartel est une feuille en bas, à la place de la frise
+   * (le chemin et l'avatar restent visibles au-dessus).
+   */
+  feuille?: boolean;
 };
 
-/** US-2.5 : petit cartel de l'œuvre ouverte. À gauche sur desktop, au-dessus de la barre sur mobile. */
-export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
+/**
+ * US-2.5 : petit cartel de l'œuvre ouverte. V2 (phase 1) : à partir de 640 px, EXACTEMENT à la place du
+ * panneau Mission (même ancrage top-36 left-8, même largeur : w-80, 28rem dès 1024 px, même hauteur max) ;
+ * il le remplace. La croix est en haut à droite à partir de 640 px.
+ */
+export function Cartel({ oeuvre, masque, onLire, onFermer, feuille = false }: Props) {
   return (
     <Vitre
       as="section"
       aria-labelledby="titre-cartel"
-      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:w-86 sm:p-6 ${masque ? "invisible" : ""}`}
+      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-27rem))] sm:w-80 sm:overflow-y-auto sm:p-5 lg:w-[28rem] ${feuille ? "max-sm:order-last max-sm:max-h-[50svh] max-sm:overflow-y-auto" : ""} ${masque ? "invisible" : ""}`}
     >
-      <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:text-[13px]">
+      <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:pr-12 sm:text-[13px]">
         <span>{numero(oeuvre.numero)}</span>
         <span className="inline-flex items-center gap-1">
           <IconeSalle salle={oeuvre.salle} taille={14} />
@@ -60,7 +69,9 @@ export function Cartel({ oeuvre, masque, onLire, onFermer }: Props) {
         />
         <Bouton
           variante="secondaire"
-          className="w-12 flex-none px-0"
+          // À partir de 640 px : en haut à droite, pour que « Lire l'histoire » et « Écouter » tiennent
+          // toujours sur une ligne dans la largeur du panneau Mission (dernier dans l'ordre du clavier)
+          className="w-12 flex-none px-0 sm:absolute sm:top-2 sm:right-2"
           aria-label="Fermer le cartel"
           onClick={onFermer}
         >
