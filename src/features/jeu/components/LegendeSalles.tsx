@@ -7,13 +7,16 @@ import type { Salle } from "@/lib/types";
 const ORDRE = Object.keys(SALLES) as Salle[];
 
 /**
- * Sprint 10 (lot 2) : légende compacte des 5 salles (pastille de couleur + icône + nom :
+ * Sprint 10 (lot 2) : légende compacte des salles (pastille de couleur + icône + nom :
  * la couleur n'est jamais seule). Avec `onChoisir`, chaque salle est un bouton qui ouvre la
  * Carte des pavillons ; sans, une simple liste.
  */
 export function LegendeSalles({ onChoisir }: { onChoisir?: (salle: Salle) => void }) {
   return (
-    <ul aria-label="Les 5 salles du musée" className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0">
+    <ul
+      aria-label={`Les ${ORDRE.length} salles du musée`}
+      className="m-0 flex list-none flex-wrap gap-x-3 gap-y-1 p-0"
+    >
       {ORDRE.map((salle) => {
         const contenu = (
           <>

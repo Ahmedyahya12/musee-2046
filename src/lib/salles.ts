@@ -1,7 +1,7 @@
 import type { Salle } from "./types";
 
 /**
- * Les 5 salles : nom, classe Tailwind de la couleur (tokens) et icône.
+ * Les salles (6 depuis la V2) : nom, classe Tailwind de la couleur (tokens) et icône.
  * `icone` : tracé SVG (viewBox 24 × 24, trait de 2, bouts arrondis), dessiné en 2D par IconeSalle
  * et en 3D sur les enseignes des stands (Path2D) : une seule source pour les deux.
  */
@@ -30,5 +30,11 @@ export const SALLES: Record<Salle, { nom: string; classeFond: string; icone: str
     nom: "Éducation & Société",
     classeFond: "bg-salle-education",
     icone: "M3 5.5c3-1 6-1 9 1v13c-3-2-6-2-9-1z M21 5.5c-3-1-6-1-9 1v13c3-2 6-2 9-1z",
+  },
+  // V2 (phase 2) : boussole (cercle + aiguille en losange), même trait que les autres icônes
+  aventures: {
+    nom: "Aventures humaines",
+    classeFond: "bg-salle-aventures",
+    icone: "M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z M15.5 8.5l-2 5-5 2 2-5z",
   },
 };

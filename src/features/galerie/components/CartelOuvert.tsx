@@ -60,7 +60,7 @@ export function CartelOuvert({ oeuvre, ouvert, onChange }: Props) {
                 className="w-full max-w-60"
               />
               {oeuvre.imageCredit ? (
-                <figcaption className="text-encre-douce text-xs">Image : {oeuvre.imageCredit}</figcaption>
+                <figcaption className="text-encre-douce text-xs">{oeuvre.imageCredit}</figcaption>
               ) : null}
             </figure>
           ) : null}

@@ -34,9 +34,7 @@ export function LigneOeuvre({ oeuvre: o, lectureDisponible, enLecture, lire, mas
         {o.image ? (
           <figure className="m-0 flex flex-col gap-1">
             <ImageOeuvre src={o.image} alt={o.imageAlt} taille={320} className="w-full" />
-            {credit ? (
-              <figcaption className="text-encre-douce text-[13px]">Image : {credit}</figcaption>
-            ) : null}
+            {credit ? <figcaption className="text-encre-douce text-[13px]">{credit}</figcaption> : null}
           </figure>
         ) : null}
         <p className="flex flex-wrap items-center gap-x-3 gap-y-2">

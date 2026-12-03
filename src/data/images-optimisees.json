@@ -23,6 +23,10 @@
     "480": 480,
     "960": 800
   },
+  "/oeuvres/m-pesa.jpg": {
+    "480": 480,
+    "960": 960
+  },
   "/oeuvres/medecin-de-poche.jpg": {
     "480": 480,
     "960": 800
@@ -43,9 +47,17 @@
     "480": 480,
     "960": 800
   },
+  "/oeuvres/solar-impulse-2.jpg": {
+    "480": 480,
+    "960": 960
+  },
   "/oeuvres/traducteur.jpg": {
     "480": 480,
     "960": 800
+  },
+  "/oeuvres/trou-noir.jpg": {
+    "480": 480,
+    "960": 960
   },
   "/oeuvres/vaccins-arnm.jpg": {
     "480": 480,
