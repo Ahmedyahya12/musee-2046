@@ -16,13 +16,16 @@ type Props = {
   feuille?: boolean;
 };
 
-/** US-2.5 : petit cartel de l'œuvre ouverte. À gauche sur desktop, au-dessus de la barre sur mobile. */
+/**
+ * US-2.5 : petit cartel de l'œuvre ouverte. V2 (phase 1) : à partir de 640 px, EXACTEMENT à la place du
+ * panneau Mission (même ancrage top-36 left-8, même largeur w-80, même hauteur max) ; il le remplace.
+ */
 export function Cartel({ oeuvre, masque, onLire, onFermer, feuille = false }: Props) {
   return (
     <Vitre
       as="section"
       aria-labelledby="titre-cartel"
-      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:w-86 sm:p-6 ${feuille ? "max-sm:order-last max-sm:max-h-[50svh] max-sm:overflow-y-auto" : ""} ${masque ? "invisible" : ""}`}
+      className={`pointer-events-auto flex flex-col gap-3 p-4 sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-25rem))] sm:w-80 sm:overflow-y-auto sm:p-6 ${feuille ? "max-sm:order-last max-sm:max-h-[50svh] max-sm:overflow-y-auto" : ""} ${masque ? "invisible" : ""}`}
     >
       <p className="font-chiffre text-encre-douce flex justify-between text-xs sm:text-[13px]">
         <span>{numero(oeuvre.numero)}</span>
