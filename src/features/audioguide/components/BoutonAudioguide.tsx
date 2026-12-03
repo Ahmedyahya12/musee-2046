@@ -7,6 +7,7 @@ import {
   couperAudioguide,
   mettreEnPause,
   reprendreAudioguide,
+  suivreLeMusee,
   useAudioguide,
 } from "../lib/audioguide";
 import { TEXTES } from "../lib/textes";
@@ -43,15 +44,17 @@ function IconeCasque() {
  * V2 (phase 3) : « Activer l'audioguide » / « Couper l'audioguide » (aria-pressed), puis
  * « Pause » / « Reprendre » à côté quand il est actif. N'apparaît pas sans synthèse vocale.
  * Aucune zone aria-live : rien n'interrompt un lecteur d'écran tant que le visiteur n'a pas cliqué.
- * Quitter la page (démontage) coupe l'audioguide.
+ * Une fois actif, l'œuvre active (stand où l'on s'arrête, cartel ouvert) est lue après 600 ms de
+ * stabilité. Quitter la page (démontage) coupe l'audioguide ; l'onglet caché le met en pause.
  */
 export function BoutonAudioguide() {
   const disponible = useSyncExternalStore(rien, voixDisponible, () => false);
   const { actif, enPause } = useAudioguide();
 
+  // Suit l'œuvre active, la visite de Mariem et l'onglet caché ; quitter la page coupe l'audioguide
   useEffect(() => {
     preparerVoix();
-    return () => couperAudioguide();
+    return suivreLeMusee();
   }, []);
 
   if (!disponible) return null;

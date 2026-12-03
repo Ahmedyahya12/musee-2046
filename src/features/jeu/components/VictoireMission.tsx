@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Bouton, LienBouton, PortraitGuide } from "@/components/ui";
+import { couperAudioguide } from "@/features/audioguide";
 import { ROUTES } from "@/lib/constantes";
 import { declencherEclat } from "@/lib/eclats";
 import { guidePourVisite } from "@/lib/guides";
@@ -37,7 +38,10 @@ export function VictoireMission({ surLivre = false }: { surLivre?: boolean }) {
   }, [gagne]);
 
   useEffect(() => {
-    if (visible) void declencherEclat("grand");
+    if (!visible) return;
+    void declencherEclat("grand");
+    // V2 (phase 3) : l'écran de victoire coupe l'audioguide
+    couperAudioguide();
   }, [visible]);
 
   const g = guidePourVisite(guide);
