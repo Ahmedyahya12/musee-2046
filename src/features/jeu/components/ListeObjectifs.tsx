@@ -20,6 +20,8 @@ const vuesTexte = (s: EtatMusee) =>
  */
 function PastillesSalles({ cliquables }: { cliquables: boolean }) {
   const vues = useMusee(vuesTexte).split(",").map(Number);
+  // Salle choisie (celle que suit le guide et dont l'arche s'illumine en 3D)
+  const choisie = useMusee((s) => (s.missionCommencee && s.pavillon !== "libre" ? s.pavillon : null));
   const aller = (salle: Salle) => {
     const etat = useMusee.getState();
     const prochain = standsDe(salle).find((o) => !etat.standsVisites.includes(o.id));
@@ -39,13 +41,22 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
           if (total === 0) return null;
           const n = vues[i] ?? 0;
           const complete = n >= total;
+          const selectionnee = choisie === salle;
+          // Complète : style « terminé » (encre). Sélectionnée : fond plein de la couleur de la salle
+          // (encre dessus ≥ 4,5:1, voir tokens.css), bordure encre épaisse et point encre plein :
+          // la sélection ne repose jamais sur la couleur seule.
+          const style = complete
+            ? "border-2 border-encre bg-encre text-sable-clair"
+            : selectionnee
+              ? `border-[3px] border-encre ${SALLES[salle].classeFond} text-encre`
+              : "border-2 border-ligne bg-sable-clair text-encre";
           const contenu = (
             <span
-              className={`font-texte inline-flex items-center gap-1.5 rounded-full border-2 px-2 py-0.5 text-xs font-semibold ${complete ? "border-encre bg-encre text-sable-clair" : "border-ligne bg-sable-clair text-encre"}`}
+              className={`font-texte inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold ${style}`}
             >
               <span
                 aria-hidden="true"
-                className={`${SALLES[salle].classeFond} size-2.5 flex-none rounded-full`}
+                className={`${selectionnee && !complete ? "bg-encre" : SALLES[salle].classeFond} size-2.5 flex-none rounded-full`}
               />
               {SALLES[salle].nom}
               <span className="font-chiffre font-bold">
@@ -59,6 +70,7 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
               {cliquables && !complete ? (
                 <button
                   type="button"
+                  aria-pressed={selectionnee}
                   onClick={() => aller(salle)}
                   aria-label={`Salle ${SALLES[salle].nom} : ${n} œuvre${n > 1 ? "s" : ""} vue${n > 1 ? "s" : ""} sur ${total}. Aller à la prochaine œuvre de cette salle`}
                   className="inline-flex min-h-11 items-center"
@@ -68,7 +80,10 @@ function PastillesSalles({ cliquables }: { cliquables: boolean }) {
               ) : (
                 <span className="inline-flex min-h-11 items-center">
                   {contenu}
-                  <span className="sr-only">{complete ? " : salle complète" : ""}</span>
+                  <span className="sr-only">
+                    {complete ? " : salle complète" : ""}
+                    {selectionnee ? " (salle choisie)" : ""}
+                  </span>
                 </span>
               )}
             </li>
