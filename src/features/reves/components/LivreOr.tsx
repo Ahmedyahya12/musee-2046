@@ -9,7 +9,7 @@ import { useMusee } from "@/store";
 import { MIN_MOT, paginer } from "../lib/ecriture";
 import { useSignature } from "../lib/useHydrate";
 import type { MotLivre, NouveauMot } from "@/lib/livreStockage";
-import { contientGrossierete, MESSAGE_BIENVEILLANCE } from "@/lib/bienveillance";
+import { limiteEcriture, nettoyerTexte, verifierTexte } from "@/lib/bienveillance";
 import { autresObjectifsFaits } from "@/lib/mission";
 import { rangPour } from "@/lib/rang";
 import { POINTS } from "@/store/sliceJeu";
@@ -200,7 +200,8 @@ export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
   /** Renvoie false si le mot est refusé (le champ reprend alors le focus) */
   const signerLeLivre = (): boolean => {
     if (signe || envoiEnCours.current) return true;
-    const mot = texte.trim().replace(/\s+/g, " ");
+    // Caractères invisibles et de sens d'écriture retirés : le mot affiché est celui qui est vérifié
+    const mot = nettoyerTexte(texte);
     if (!mot) {
       setErreur(textes.erreurVide);
       return false;
@@ -209,8 +210,16 @@ export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
       setErreur(textes.erreurCourt);
       return false;
     }
-    if (contientGrossierete(mot) || contientGrossierete(prenom)) {
-      setErreur(MESSAGE_BIENVEILLANCE);
+    // Bienveillance, liens / e-mails / téléphones, répétitions (la base refait les mêmes contrôles)
+    const refus = verifierTexte(mot) ?? verifierTexte(prenom ?? "");
+    if (refus) {
+      setErreur(refus);
+      return false;
+    }
+    // Au plus 3 mots en 10 minutes, 30 s entre deux mots, sur cet appareil
+    const limite = limiteEcriture(useMusee.getState().reves.map((r) => r.date));
+    if (limite) {
+      setErreur(limite);
       return false;
     }
     const position = 0; // le mot sera le premier du livre (les plus récents d'abord)
