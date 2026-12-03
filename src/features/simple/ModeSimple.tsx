@@ -51,17 +51,15 @@ export function ModeSimple() {
     };
   }, [taille]);
 
+  // V2 (phase 3) : une liste de textes, lus phrase par phrase (Chrome coupait le texte d'un seul bloc)
   const toutLire = () =>
-    lire(
-      "tout",
-      [
-        "Khaïma 2046, le musée du futur. Les réussites de l'humanité entre 2006 et 2046.",
-        "Le passé, réel.",
-        ...PASSE.map(texteAudio),
-        "Le futur, imaginé.",
-        ...FUTUR.map(texteAudio),
-      ].join(" "),
-    );
+    lire("tout", [
+      "Khaïma 2046, le musée du futur. Les réussites de l'humanité entre 2006 et 2046.",
+      "Le passé, réel.",
+      ...PASSE.map(texteAudio),
+      "Le futur, imaginé.",
+      ...FUTUR.map(texteAudio),
+    ]);
 
   const liste = filtre === "toutes" ? OEUVRES : OEUVRES.filter((o) => o.salle === filtre);
   const courant = Math.min(index, liste.length - 1);
