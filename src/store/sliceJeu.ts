@@ -52,6 +52,12 @@ export type SliceJeu = {
    * État d'affichage, NON sauvegardé (pas dans partialize) : aucune migration.
    */
   missionDepliee: boolean;
+  /**
+   * V2 (phase 1) : message « Bravo ! … Prochain objectif : … » en cours (4 s), affiché à la place du
+   * message de la Porte (jamais deux messages en même temps). `n` change à chaque annonce.
+   * État d'affichage, NON sauvegardé.
+   */
+  bravo: { texte: string; n: number } | null;
 
   commencerMission: () => void;
   ouvrirEcranMission: (ouvert: boolean) => void;
@@ -66,6 +72,7 @@ export type SliceJeu = {
   marquerVictoire: () => void;
   marcher: (marche: Marche) => void;
   deplierMission: (depliee: boolean) => void;
+  annoncerBravo: (texte: string | null) => void;
   recommencerJeu: () => void;
 };
 
@@ -112,6 +119,7 @@ export const creerSliceJeu: StateCreator<EtatMusee, [], [], SliceJeu> = (set, ge
   ecranMissionFerme: false,
   marche: 0,
   missionDepliee: false,
+  bravo: null,
 
   // Nouvelle mission : tout repart de zéro, y compris les souvenirs (le sable les a recouverts).
   // L'année atteinte de LA MISSION part de l'année actuelle (l'année atteinte globale, qui sert à la
@@ -172,5 +180,8 @@ export const creerSliceJeu: StateCreator<EtatMusee, [], [], SliceJeu> = (set, ge
     if (depliee && get().oeuvreOuverte) get().ouvrir(null);
     set((s) => (s.missionDepliee === depliee ? s : { missionDepliee: depliee }));
   },
-  recommencerJeu: () => set({ ...PROGRESSION, ecranMission: false, ecranMissionFerme: false, marche: 0 }),
+  annoncerBravo: (texte) =>
+    set((s) => ({ bravo: texte === null ? null : { texte, n: (s.bravo?.n ?? 0) + 1 } })),
+  recommencerJeu: () =>
+    set({ ...PROGRESSION, ecranMission: false, ecranMissionFerme: false, marche: 0, bravo: null }),
 });

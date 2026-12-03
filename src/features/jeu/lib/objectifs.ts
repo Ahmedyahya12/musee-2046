@@ -19,7 +19,8 @@ export const vuesDans = (etat: EtatMusee, salle: Salle) =>
 
 const nombreSauves = (etat: EtatMusee) => FUTUR.filter((o) => etat.souvenirsSauves.includes(o.id)).length;
 
-export type Objectif = { id: string; libelle: string; fait: boolean; detail?: string };
+/** `bravo` : objectif atteint, en quelques mots (message « Bravo ! … », V2 phase 1) */
+export type Objectif = { id: string; libelle: string; bravo: string; fait: boolean; detail?: string };
 
 /**
  * J1 : les objectifs de la mission, DÉDUITS de l'état (jamais stockés en double).
@@ -33,14 +34,25 @@ export function useObjectifs(): Objectif[] {
   const sauves = useMusee((s) => (s.missionCommencee ? nombreSauves(s) : 0));
   const livre = useMusee((s) => s.livreSigne);
   return [
-    { id: "pavillon", libelle: "Visiter toutes les œuvres d'une salle", fait: commencee && pavillonComplet },
-    { id: "porte", libelle: `Franchir la Porte de ${ANNEE_PORTE}`, fait: commencee && porte },
+    {
+      id: "pavillon",
+      libelle: "Visiter toutes les œuvres d'une salle",
+      bravo: "Salle entièrement visitée",
+      fait: commencee && pavillonComplet,
+    },
+    {
+      id: "porte",
+      libelle: `Franchir la Porte de ${ANNEE_PORTE}`,
+      bravo: `Porte de ${ANNEE_PORTE} franchie`,
+      fait: commencee && porte,
+    },
     {
       id: "souvenirs",
       libelle: `Sauver les souvenirs du futur (après ${ANNEE_PORTE})`,
+      bravo: "Souvenirs du futur sauvés",
       fait: commencee && sauves === FUTUR.length,
       detail: `${sauves}/${FUTUR.length}`,
     },
-    { id: "livre", libelle: "Signer le livre d'or", fait: commencee && livre },
+    { id: "livre", libelle: "Signer le livre d'or", bravo: "Livre d'or signé", fait: commencee && livre },
   ];
 }
