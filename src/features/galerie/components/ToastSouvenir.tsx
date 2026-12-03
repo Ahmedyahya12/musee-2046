@@ -25,6 +25,14 @@ export function ToastSouvenir() {
     const desabonner = useMusee.subscribe((etat, avant) => {
       if (etat.souvenirsSauves.length <= avant.souvenirsSauves.length) return;
       const tous = FUTUR.every((o) => etat.souvenirsSauves.includes(o.id));
+      // V2 (phase 1) : le DERNIER souvenir sauvé pendant la mission valide l'objectif « souvenirs » :
+      // seul le message « Bravo ! … » s'affiche alors (l'éclat est gardé). Hors mission : inchangé.
+      if (tous && etat.missionCommencee) {
+        clearTimeout(minuteur);
+        setMessage(null);
+        void declencherEclat("petit");
+        return;
+      }
       const guide = guidePourMessages(etat.guide);
       setMessage(tous ? guide.messages.tousSauves : guide.messages.souvenir);
       setNumero((n) => n + 1);
