@@ -1,5 +1,6 @@
 import type { StateCreator } from "zustand";
 import { ANNEE_DEBUT } from "@/lib/constantes";
+import { ficheEtMissionEnsemble } from "@/lib/ecran";
 import type { EtatMusee } from "./index";
 
 /**
@@ -29,6 +30,12 @@ export type SliceTemps = {
    */
   anneeRetour: number | null;
   garderAnneeRetour: (annee: number | null) => void;
+  /**
+   * V2 (phase 3) : stand en face de l'avatar (calculé par la scène, lu par l'audioguide), null entre
+   * deux stands. Non sauvegardé (absent de partialize) : aucune migration.
+   */
+  standEnFace: string | null;
+  setStandEnFace: (id: string | null) => void;
 };
 
 export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set, get) => ({
@@ -45,8 +52,11 @@ export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set
     }),
   anneeMax: ANNEE_DEBUT,
   ouvrir: (id) => {
-    // V2 (phase 1) : un cartel ouvert replie le panneau « Mission » (un seul panneau à la fois)
-    set(id ? { oeuvreOuverte: id, missionDepliee: false } : { oeuvreOuverte: id });
+    // V2 (phase 1) : un cartel ouvert replie le panneau « Mission » (un seul panneau à la fois).
+    // V2 (phase 3) : sauf à partir de 1024 px, où la fiche s'ouvre à droite de la Mission.
+    set(
+      id && !ficheEtMissionEnsemble() ? { oeuvreOuverte: id, missionDepliee: false } : { oeuvreOuverte: id },
+    );
     // Sprint 10 (lot 2) : ouvrir le cartel d'un stand = stand visité (+10 la première fois)
     if (id) get().visiterStand(id);
   },
@@ -54,4 +64,6 @@ export const creerSliceTemps: StateCreator<EtatMusee, [], [], SliceTemps> = (set
   viserAnnee: (annee) => set({ cible: { annee } }),
   anneeRetour: null,
   garderAnneeRetour: (anneeRetour) => set({ anneeRetour }),
+  standEnFace: null,
+  setStandEnFace: (standEnFace) => set({ standEnFace }),
 });

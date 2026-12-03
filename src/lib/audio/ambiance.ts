@@ -11,9 +11,14 @@ type Vent = { source: AudioBufferSourceNode; lfo: OscillatorNode; volume: GainNo
 /** Sprint 6 : volume bas, atteint en ~2 s de fondu d'entrée (voir demarrerVent) */
 const VOLUME_VENT = 0.05;
 const VOLUME_CARILLON = 0.07;
+/** V2 (phase 3) : volume du vent pendant une lecture à voix haute (audioguide, « Écouter ») */
+const VOLUME_VENT_ATTENUE = 0.012;
 
 let ctx: AudioContext | null = null;
 let vent: Vent | null = null;
+let attenue = false;
+
+const volumeVent = () => (attenue ? VOLUME_VENT_ATTENUE : VOLUME_VENT);
 
 function contexte(): AudioContext | null {
   if (ctx) return ctx;
@@ -63,7 +68,7 @@ export function demarrerVent() {
 
   const volume = c.createGain();
   volume.gain.setValueAtTime(0, c.currentTime);
-  volume.gain.linearRampToValueAtTime(VOLUME_VENT, c.currentTime + 2);
+  volume.gain.linearRampToValueAtTime(volumeVent(), c.currentTime + 2);
 
   source.connect(filtre).connect(volume).connect(c.destination);
   source.start();
@@ -81,6 +86,20 @@ export function arreterVent() {
   source.stop(fin);
   lfo.stop(fin);
   vent = null;
+}
+
+/**
+ * V2 (phase 3) : baisse le vent pendant une lecture à voix haute, puis le remonte (fondu de 0,4 s).
+ * Sans effet si le vent ne joue pas ; retenu pour un vent démarré pendant la lecture.
+ */
+export function attenuerVent(oui: boolean) {
+  attenue = oui;
+  if (!ctx || !vent) return;
+  const gain = vent.volume.gain;
+  const t = ctx.currentTime;
+  gain.cancelScheduledValues(t);
+  gain.setValueAtTime(gain.value, t);
+  gain.linearRampToValueAtTime(volumeVent(), t + 0.4);
 }
 
 /** Deux notes douces (mi puis si), environ 1 s. */

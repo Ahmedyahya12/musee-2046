@@ -22,6 +22,14 @@ type Cible = NonNullable<EtatMusee["cible"]>;
 const ANGLE_STAND = MathUtils.degToRad(8);
 const DISTANCE_STAND = 10;
 const PORTEE_STAND = 7;
+/**
+ * V2 (phase 3) : stand « en face » de l'avatar (lu par l'audioguide). À l'arrêt sur une année, le 1er
+ * stand de l'année est à DISTANCE_STAND devant la caméra ; les suivants de la même année 9 unités plus
+ * loin. On y entre à moins de ENTREE_EN_FACE de cette distance, on n'en sort qu'au-delà de SORTIE_EN_FACE
+ * (hystérésis : pas de clignotement à la limite). Entre deux stands : aucun.
+ */
+const ENTREE_EN_FACE = 4;
+const SORTIE_EN_FACE = 6;
 /** W3 : regard libre en glissant (au plus 25° de chaque côté), au-delà de 6 px de geste */
 const ANGLE_LIBRE = MathUtils.degToRad(25);
 const SEUIL_GLISSER = 6;
@@ -224,6 +232,23 @@ export function CameraTemps() {
     const annee = Math.round(anneeDecimale);
     const etat = useMusee.getState();
     if (etat.annee !== annee) etat.setAnnee(annee);
+
+    // V2 (phase 3) : stand en face de l'avatar ; le store n'est écrit que s'il change
+    const ecartEnFace = (p: (typeof PLACEMENTS)[number]) => Math.abs(z - p.position[2] - DISTANCE_STAND);
+    const actuel = PLACEMENTS.find((p) => p.oeuvre.id === etat.standEnFace);
+    let enFace: string | null = null;
+    if (actuel && ecartEnFace(actuel) < SORTIE_EN_FACE) enFace = actuel.oeuvre.id;
+    else {
+      let ecartMin = ENTREE_EN_FACE;
+      for (const p of PLACEMENTS) {
+        const e = ecartEnFace(p);
+        if (e < ecartMin) {
+          ecartMin = e;
+          enFace = p.oeuvre.id;
+        }
+      }
+    }
+    if (enFace !== etat.standEnFace) etat.setStandEnFace(enFace);
   });
 
   return null;

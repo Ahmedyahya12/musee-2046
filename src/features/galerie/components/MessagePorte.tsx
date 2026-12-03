@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IconeFermer } from "@/components/ui";
 import { ANNEE_PORTE } from "@/lib/constantes";
 import { useMusee } from "@/store";
 
@@ -69,15 +70,37 @@ export function MessagePorte() {
 
   const bravo = useMusee((s) => s.bravo?.texte ?? null);
   const texte = bravo ?? (sens ? TEXTES[sens] : null);
+  // V2 (phase 3) : le message peut être fermé (✕) avant la fin de ses 5 s
+  const fermer = () => {
+    if (bravo) useMusee.getState().annoncerBravo(null);
+    setSens(null);
+  };
 
   return (
-    <div role="status" aria-live="polite" aria-atomic="true" className="flex justify-center">
-      {texte ? (
-        // Fond lumière bordé de porte : encre sur lumière très contrasté
-        <p className="bg-lumiere text-encre border-porte rounded-vitre max-w-md border-2 px-4 py-2 text-center font-semibold">
-          {texte}
-        </p>
-      ) : null}
+    <div className="flex justify-center">
+      {/* Fond lumière bordé de porte : encre sur lumière très contrasté. La région annoncée (polite)
+          ne contient que le texte : le bouton ✕ est à côté, il n'est pas relu. */}
+      <div
+        className={
+          texte
+            ? "bg-lumiere text-encre border-porte rounded-vitre pointer-events-auto flex max-w-md items-center border-2 pl-4"
+            : undefined
+        }
+      >
+        <div role="status" aria-live="polite" aria-atomic="true">
+          {texte ? <p className="m-0 py-2 text-center font-semibold">{texte}</p> : null}
+        </div>
+        {texte ? (
+          <button
+            type="button"
+            aria-label="Fermer le message"
+            onClick={fermer}
+            className="grid size-11 flex-none place-items-center"
+          >
+            <IconeFermer taille={18} />
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }

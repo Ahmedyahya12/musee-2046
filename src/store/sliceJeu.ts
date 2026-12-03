@@ -2,6 +2,7 @@ import type { StateCreator } from "zustand";
 import { ANNEE_DEBUT } from "@/lib/constantes";
 import type { Salle } from "@/lib/types";
 import type { EtatMusee } from "./index";
+import { ficheEtMissionEnsemble } from "@/lib/ecran";
 
 /** Pavillon choisi sur la carte (facultative) : une salle, ou la visite libre (par défaut) */
 export type Pavillon = Salle | "libre";
@@ -177,7 +178,8 @@ export const creerSliceJeu: StateCreator<EtatMusee, [], [], SliceJeu> = (set, ge
   marcher: (marche) => set((s) => (s.marche === marche ? s : { marche })),
   deplierMission: (depliee) => {
     // Un seul panneau à la fois : la Mission dépliée prend la place du cartel
-    if (depliee && get().oeuvreOuverte) get().ouvrir(null);
+    // (V2 phase 3 : sauf à partir de 1024 px, où la fiche est à droite)
+    if (depliee && get().oeuvreOuverte && !ficheEtMissionEnsemble()) get().ouvrir(null);
     set((s) => (s.missionDepliee === depliee ? s : { missionDepliee: depliee }));
   },
   annoncerBravo: (texte) =>
