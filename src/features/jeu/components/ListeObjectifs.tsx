@@ -95,7 +95,7 @@ function PastillesSalles({ choisie, onChoisir, consigne, action, objectifFait = 
           <ul
             id={idListe}
             aria-label="Progression par salle"
-            className="m-0 flex list-none flex-wrap gap-x-1 p-0"
+            className="m-0 flex list-none flex-wrap gap-x-0.5 p-0"
           >
             {ORDRE_SALLES.map((salle) => {
               const { n, total } = progression(salle);
@@ -116,7 +116,7 @@ function PastillesSalles({ choisie, onChoisir, consigne, action, objectifFait = 
                   : "group-hover:border-encre-douce group-hover:bg-white group-hover:shadow-vitre-sm";
               const contenu = (
                 <span
-                  className={`font-texte inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs transition-shadow motion-reduce:transition-none ${style} ${survol}`}
+                  className={`font-texte inline-flex items-center gap-1 rounded-full px-1 py-0.5 text-xs transition-shadow motion-reduce:transition-none ${style} ${survol}`}
                 >
                   <span
                     aria-hidden="true"

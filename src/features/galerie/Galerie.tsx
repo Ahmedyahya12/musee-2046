@@ -238,7 +238,9 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
           <ToastSouvenir />
         </div>
 
-        <div className="flex flex-col gap-2 sm:gap-4">
+        {/* V2 (phase 3) : min-h-0 : sur un petit écran (360 × 640), la feuille Mission ou la fiche
+            rétrécit et défile à l'intérieur au lieu de sortir de l'écran */}
+        <div className="flex min-h-0 flex-col gap-2 sm:gap-4">
           {guide}
           {didacticiel ? (
             <Didacticiel onFermer={fermerDidacticiel} depuisAide={aide} />
