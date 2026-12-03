@@ -66,7 +66,7 @@ function PastillesSalles({ choisie, onChoisir, intro, action }: PropsPastilles) 
               : "group-hover:border-encre-douce group-hover:bg-white group-hover:shadow-vitre-sm";
           const contenu = (
             <span
-              className={`font-texte inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold transition-shadow motion-reduce:transition-none ${style} ${survol}`}
+              className={`font-texte inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-semibold transition-shadow motion-reduce:transition-none ${style} ${survol}`}
             >
               <span
                 aria-hidden="true"

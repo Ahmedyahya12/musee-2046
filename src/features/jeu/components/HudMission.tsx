@@ -53,7 +53,7 @@ export function HudMission() {
     <Vitre
       as="section"
       aria-label="Mission"
-      className={`pointer-events-auto flex flex-col gap-2 px-4 py-2 max-sm:order-last max-sm:max-h-[45svh] max-sm:overflow-y-auto sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-25rem))] sm:w-80 sm:overflow-y-auto sm:p-4 ${ouvert ? "" : "max-sm:hidden"}`}
+      className={`pointer-events-auto flex flex-col gap-2 px-4 py-2 max-sm:order-last max-sm:max-h-[45svh] max-sm:overflow-y-auto sm:absolute sm:top-36 sm:left-8 sm:max-h-[max(12rem,calc(100svh-27rem))] sm:w-80 sm:overflow-y-auto sm:p-4 lg:w-[28rem] ${ouvert ? "" : "max-sm:hidden"}`}
     >
       <button
         id={ID_ENTETE_MISSION}
