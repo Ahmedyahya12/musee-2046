@@ -30,4 +30,6 @@ lib/textes.ts                   textes de src/data/audioguide.json
 - Coupé : bouton « Couper », changement de page, écran de victoire (`couperAudioguide`, appelé par
   `features/jeu/VictoireMission`). En pause : onglet caché ; « Reprendre » relance la lecture.
 - La visite de Mariem suspend l'audioguide (sa vitre a son propre « Écouter ») ; il reprend après.
+- Messages de la mission (« Bravo ! … », « Souvenir sauvé (2/5) … ») : dits après la phrase en
+  cours, sans la couper (`insererApres`).
 - Le vent baisse pendant la lecture (`lib/voix.ts` → `attenuerVent`).

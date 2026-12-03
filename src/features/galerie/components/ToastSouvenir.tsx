@@ -27,7 +27,9 @@ export function ToastSouvenir() {
       const tous = FUTUR.every((o) => etat.souvenirsSauves.includes(o.id));
       // V2 (phase 1) : le DERNIER souvenir sauvé pendant la mission valide l'objectif « souvenirs » :
       // seul le message « Bravo ! … » s'affiche alors (l'éclat est gardé). Hors mission : inchangé.
-      if (tous && etat.missionCommencee) {
+      // V2 (phase 3) : en mission, CHAQUE souvenir est annoncé au même endroit que le Bravo
+      // (« Souvenir sauvé (2/5). Il en reste 3. », features/jeu) : ici, seulement l'éclat.
+      if (etat.missionCommencee) {
         clearTimeout(minuteur);
         setMessage(null);
         void declencherEclat("petit");

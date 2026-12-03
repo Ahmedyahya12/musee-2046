@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { trouverOeuvre } from "@/lib/oeuvres";
-import { abonnerVoix, ajouter, arreter, etatVoix, lire, pause, reprendre } from "@/lib/voix";
+import { abonnerVoix, ajouter, arreter, etatVoix, insererApres, lire, pause, reprendre } from "@/lib/voix";
 import { useMusee, type EtatMusee } from "@/store";
 import { texteAudioguide } from "./texte";
 import { TEXTES } from "./textes";
@@ -177,6 +177,18 @@ function quitter(nouvelle: string | null) {
   lire(CLE_AUDIOGUIDE, TEXTES.quitter.replace("{titre}", titreCourt(oeuvre?.titre ?? "")));
 }
 
+/**
+ * V2 (phase 3) : message de la mission (« Bravo ! … », « Souvenir sauvé (2/5) … ») dit à voix haute
+ * juste APRÈS la phrase en cours, sans la couper ; rien en cours : dit tout de suite.
+ */
+function direBravo(texte: string) {
+  if (!etat.actif || etat.enPause || enVisite(useMusee.getState())) return;
+  if (!insererApres(texte)) {
+    enCours = null;
+    lire(CLE_AUDIOGUIDE, texte);
+  }
+}
+
 /** Nombre de boutons montés (la galerie en place un pour mobile et un pour ordinateur) */
 let montages = 0;
 let arreterSuivi: (() => void) | null = null;
@@ -202,7 +214,8 @@ function demarrerSuivi(): () => void {
   let suivie = situation(useMusee.getState());
   let minuteur: ReturnType<typeof setTimeout> | undefined;
 
-  const desabonner = useMusee.subscribe((s) => {
+  const desabonner = useMusee.subscribe((s, avant) => {
+    if (s.bravo && s.bravo.n !== avant.bravo?.n) direBravo(s.bravo.texte);
     const actuelle = situation(s);
     if (actuelle === suivie) return;
     suivie = actuelle;
