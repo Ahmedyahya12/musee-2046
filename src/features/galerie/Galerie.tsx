@@ -45,6 +45,8 @@ type Props = {
   /** Visite de Mariem (features/guide), assemblée par la page */
   guide?: ReactNode;
   jeu?: MorceauxJeu;
+  /** V2 (phase 3) : bouton de l'audioguide (features/audioguide), en haut à gauche sous le logo */
+  audioguide?: ReactNode;
 };
 
 /**
@@ -54,7 +56,7 @@ type Props = {
  *
  * Vitres visibles au maximum : logo, année, cartel OU Mariem, barre du temps (4).
  */
-export function Galerie({ scene, guide, jeu }: Props) {
+export function Galerie({ scene, guide, jeu, audioguide }: Props) {
   // US-4.3 : on ne s'abonne qu'à « est-on en 2006 ? » (pas de re-rendu à chaque année)
   const auDebut = useMusee((s) => s.annee === ANNEE_DEBUT);
   const oeuvreOuverte = useMusee((s) => s.oeuvreOuverte);
@@ -170,6 +172,7 @@ export function Galerie({ scene, guide, jeu }: Props) {
                 Mode simple
               </Link>
             ) : null}
+            {audioguide}
           </div>
           <div className="flex flex-col items-end gap-2">
             <Annee />
