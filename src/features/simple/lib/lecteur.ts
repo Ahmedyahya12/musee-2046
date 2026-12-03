@@ -26,7 +26,7 @@ export type LecteurVisite = {
   actif: boolean;
   enPause: boolean;
   /** Œuvre en cours (null à l'arrêt) */
-  idEnCours: string | null;
+  enCours: Oeuvre | null;
   /** Rang de l'œuvre en cours (0 = première) et nombre d'œuvres de la visite */
   rang: number;
   total: number;
@@ -46,7 +46,7 @@ export type LecteurVisite = {
 export function useLecteurVisite(oeuvres: Oeuvre[]): LecteurVisite {
   const voix = useVoix();
   // Œuvres de la visite lancée (la liste affichée au moment du clic)
-  const [ids, setIds] = useState<string[]>([]);
+  const [visite, setVisite] = useState<Oeuvre[]>([]);
   const actif = voix.cle === CLE_VISITE && voix.statut !== "arret";
   const rang = actif ? Math.max(voix.morceau, 0) : -1;
 
@@ -64,16 +64,16 @@ export function useLecteurVisite(oeuvres: Oeuvre[]): LecteurVisite {
   }, []);
 
   const lancer = useCallback(() => {
-    setIds(oeuvres.map((o) => o.id));
+    setVisite(oeuvres);
     lire(CLE_VISITE, oeuvres.map(texteAudioguide));
   }, [oeuvres]);
 
   return {
     actif,
     enPause: actif && voix.statut === "pause",
-    idEnCours: actif ? (ids[rang] ?? null) : null,
+    enCours: actif ? (visite[rang] ?? null) : null,
     rang,
-    total: ids.length,
+    total: visite.length,
     lancer,
     basculerPause: () => (voix.statut === "pause" ? reprendre() : pause()),
     precedente: precedent,

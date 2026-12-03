@@ -57,6 +57,28 @@ export function ModeSimple() {
   const courant = Math.min(index, liste.length - 1);
   // V2 (phase 3B) : lecteur « Écouter toute la visite » (les œuvres affichées, filtre compris)
   const lecteur = useLecteurVisite(liste);
+  const idLu = lecteur.enCours?.id ?? null;
+
+  // Mobile (une œuvre à la fois) : la carte affichée suit l'œuvre lue (ajustement pendant le rendu)
+  const [idSuivi, setIdSuivi] = useState<string | null>(null);
+  if (idLu !== idSuivi) {
+    setIdSuivi(idLu);
+    const i = idLu ? liste.findIndex((o) => o.id === idLu) : -1;
+    if (i >= 0) setIndex(i);
+  }
+
+  // La carte lue défile en haut de l'écran (une carte peut être plus haute que l'écran : son début d'abord),
+  // sans animation en mouvement réduit ; le focus reste sur les commandes
+  useEffect(() => {
+    if (!idLu) return;
+    const image = requestAnimationFrame(() => {
+      const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document
+        .getElementById(idCarte(idLu))
+        ?.scrollIntoView({ block: "start", behavior: reduit ? "auto" : "smooth" });
+    });
+    return () => cancelAnimationFrame(image);
+  }, [idLu]);
 
   useApparition(listeRef, `${filtre}:${toutVoir}:${courant}`);
   useIndicateur(filtresRef, filtre);
@@ -196,6 +218,7 @@ export function ModeSimple() {
                   enLecture={enCours === o.id}
                   lire={lire}
                   masqueeSurMobile={!toutVoir && i !== courant}
+                  etatVisite={o.id === idLu ? (lecteur.enPause ? "pause" : "lecture") : null}
                 />
               ))}
             </ul>

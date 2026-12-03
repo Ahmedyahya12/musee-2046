@@ -3,6 +3,7 @@ import { IconeSalle, IconeSon, ImageOeuvre } from "@/components/ui";
 import { ROUTES } from "@/lib/constantes";
 import { creditImage, SALLES, texteAudio } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
+import { TEXTES_LECTEUR } from "../lib/lecteur";
 
 type Props = {
   oeuvre: Oeuvre;
@@ -11,6 +12,8 @@ type Props = {
   lire: (cle: string, texte: string) => void;
   /** W5 : masquée sur mobile quand on lit une œuvre à la fois (toujours visible sur desktop) */
   masqueeSurMobile: boolean;
+  /** V2 (phase 3B) : carte lue par « Écouter toute la visite » (en lecture ou en pause), sinon null */
+  etatVisite?: "lecture" | "pause" | null;
 };
 
 export const idCarte = (id: string) => `carte-${id}`;
@@ -20,7 +23,14 @@ export const idCarte = (id: string) => `carte-${id}`;
  * Sprint 9 : année en grand, pastille colorée, carte qui se soulève au survol ET au focus clavier,
  * image qui zoome doucement (simple.css) ; apparition en cascade (classe simple-apparait).
  */
-export function LigneOeuvre({ oeuvre: o, lectureDisponible, enLecture, lire, masqueeSurMobile }: Props) {
+export function LigneOeuvre({
+  oeuvre: o,
+  lectureDisponible,
+  enLecture,
+  lire,
+  masqueeSurMobile,
+  etatVisite = null,
+}: Props) {
   const credit = creditImage(o.imageCredit, o.id);
   return (
     <li className={`simple-apparait ${masqueeSurMobile ? "hidden sm:block" : ""}`}>
@@ -28,8 +38,14 @@ export function LigneOeuvre({ oeuvre: o, lectureDisponible, enLecture, lire, mas
         id={idCarte(o.id)}
         tabIndex={-1}
         aria-labelledby={`titre-${o.id}`}
-        className="simple-carte border-ligne rounded-vitre shadow-vitre-sm flex h-full flex-col gap-3 border bg-white p-4 sm:p-5"
+        // Carte lue : bordure épaisse ET mention écrite (pas seulement la couleur)
+        className={`simple-carte rounded-vitre shadow-vitre-sm flex h-full scroll-mt-4 flex-col gap-3 bg-white p-4 sm:p-5 ${etatVisite ? "border-encre border-[3px]" : "border-ligne border"}`}
       >
+        {etatVisite ? (
+          <p className="bg-encre text-papier rounded-bouton self-start px-3 py-1 text-[15px] font-bold">
+            {etatVisite === "pause" ? TEXTES_LECTEUR.enPause : TEXTES_LECTEUR.enCours}
+          </p>
+        ) : null}
         {/* I3 : image chargée à l'approche (lazy), crédit en petit */}
         {o.image ? (
           <figure className="m-0 flex flex-col gap-1">
