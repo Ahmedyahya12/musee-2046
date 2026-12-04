@@ -4,7 +4,8 @@ import { m } from "motion/react";
 import { useEffect, useLayoutEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import { Bouton } from "@/components/ui";
 import textes from "@/data/livre-or.json";
-import { decouperEncre, estDroiteAGauche } from "../lib/ecriture";
+import { contientGrossierete } from "@/lib/bienveillance";
+import { caracteres, decouperEncre, estDroiteAGauche, longueurMot, MIN_MOT } from "../lib/ecriture";
 import { Plume } from "./Plume";
 
 export const MAX_MOT = 120;
@@ -14,6 +15,7 @@ const ID_AUTRE_MOT = "livre-autre-mot";
 const ID_CONSIGNE = "livre-consigne";
 const ID_COMPTEUR = "livre-compteur";
 const ID_ERREUR = "livre-erreur";
+const ID_CONSEIL = "livre-conseil";
 const ID_PRENOM = "livre-prenom";
 /** Le trait de chaque ligne est à 76 % de l'interligne (même valeur que --base-ligne dans le CSS) */
 const BASE_LIGNE = 0.76;
@@ -130,7 +132,15 @@ export function PageEcriture({
     requestAnimationFrame(() => document.getElementById(ID_AUTRE_MOT)?.focus());
   };
 
-  const decrit = [ID_CONSIGNE, ID_COMPTEUR, erreur ? ID_ERREUR : null].filter(Boolean).join(" ");
+  // Défi mascotte : prévenir l'erreur AVANT l'envoi (ce qui manque, ou un mot que le filtre refusera)
+  const longueur = longueurMot(texte);
+  const tropCourt = !signe && longueur > 0 && longueur < MIN_MOT;
+  const refuse = !signe && longueur > 0 && contientGrossierete(texte);
+  const conseil = erreur ? null : refuse ? "refuse" : tropCourt ? "court" : null;
+
+  const decrit = [ID_CONSIGNE, ID_COMPTEUR, erreur ? ID_ERREUR : null, conseil ? ID_CONSEIL : null]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <form noValidate onSubmit={soumettre} className="flex flex-1 flex-col gap-[inherit]">
@@ -200,6 +210,21 @@ export function PageEcriture({
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1 text-sm">
         <p id={ID_ERREUR} className="text-tampon font-medium">
           {erreur ? `Erreur : ${erreur}` : null}
+        </p>
+        {/* Visible : ce qui manque, en chiffres ; annoncé (aria-live) : seulement quand la situation change */}
+        <p id={ID_CONSEIL} className="text-encre font-medium">
+          {conseil === "refuse"
+            ? textes.conseilBienveillance
+            : conseil === "court"
+              ? textes.encore.replace("{n}", caracteres(MIN_MOT - longueur))
+              : null}
+        </p>
+        <p aria-live="polite" className="sr-only">
+          {conseil === "refuse"
+            ? textes.conseilBienveillance
+            : conseil === "court"
+              ? textes.conseilCourt
+              : ""}
         </p>
         <p id={ID_COMPTEUR} className="font-chiffre text-encre-douce ml-auto">
           {texte.length}/{MAX_MOT}

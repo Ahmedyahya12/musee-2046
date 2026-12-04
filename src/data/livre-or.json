@@ -68,5 +68,8 @@
   "erreurCourt": "Votre mot doit faire au moins 5 caractères.",
   "boutonSigne": "Livre signé ✓",
   "ecrireAutre": "Écrire un autre mot",
-  "page": "Page"
+  "page": "Page",
+  "encore": "Encore {n} pour signer.",
+  "conseilCourt": "Votre mot est trop court : 5 caractères au moins.",
+  "conseilBienveillance": "Ce mot ne passera pas le filtre de bienveillance : reformulez-le avec douceur."
 }

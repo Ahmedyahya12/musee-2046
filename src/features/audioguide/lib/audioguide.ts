@@ -189,6 +189,12 @@ function direBravo(texte: string) {
   }
 }
 
+/**
+ * Défi mascotte : une phrase de la mascotte dite à voix haute SEULEMENT si l'audioguide est actif
+ * (le visiteur a choisi le son), juste APRÈS la phrase en cours, sans la couper (même chemin que le Bravo).
+ */
+export const direAvecAudioguide = (texte: string) => direBravo(texte);
+
 /** Nombre de boutons montés (la galerie en place un pour mobile et un pour ordinateur) */
 let montages = 0;
 let arreterSuivi: (() => void) | null = null;

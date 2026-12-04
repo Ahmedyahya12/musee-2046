@@ -3,13 +3,13 @@
 import { m, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useState } from "react";
-import { BoutonSon, LienBouton, PortraitGuide, Vitre } from "@/components/ui";
+import { BoutonSon, LienBouton, Vitre } from "@/components/ui";
 import { AvecMouvement } from "@/components/ui/Mouvement";
 import { DesertVivant } from "@/components/decor/DesertVivant";
 import exemples from "@/data/reves-exemples.json";
 import textes from "@/data/livre-or.json";
-import { guidePourMessages, useGuideChoisi } from "@/lib/guides";
 import { ANNEE_FIN, ROUTES } from "@/lib/constantes";
+import { Mascotte, signalerMascotte } from "@/features/mascotte";
 import { FUTUR } from "@/lib/oeuvres";
 import { rangPour } from "@/lib/rang";
 import { useMusee } from "@/store";
@@ -23,7 +23,7 @@ import { useLivre } from "./lib/useLivre";
 import "./livre.css";
 
 /*
- * Hauteur d'écran : < 800 px → mot du guide caché, titre plus petit, marges réduites (place au livre) ;
+ * Hauteur d'écran : < 800 px → message d'arrivée de la mascotte caché (portrait gardé), titre plus petit, marges réduites (place au livre) ;
  * < 500 px (téléphone en paysage) → titre masqué visuellement.
  * Classes écrites en toutes lettres (Tailwind ne voit pas les classes construites par interpolation).
  */
@@ -36,7 +36,7 @@ const CLASSES_TITRE =
   "relative z-10 mx-auto flex max-w-[60ch] shrink-0 flex-col items-center gap-2 px-4 text-center [@media(max-height:499.98px)]:sr-only";
 const CLASSES_H1 =
   "font-titre text-[28px] leading-tight font-semibold sm:text-[40px] [@media(max-height:799.98px)]:text-[24px]";
-const CLASSES_GUIDE = "flex items-start gap-3 text-left [@media(max-height:799.98px)]:hidden";
+const CLASSES_GUIDE = "w-full text-left";
 
 const CLASSES_PAGE = "bg-sable text-encre relative flex min-h-svh flex-col overflow-x-clip";
 const CLASSES_KHAIMA =
@@ -69,7 +69,6 @@ export function MurDesReves() {
   const livre = useLivre();
   const total = FUTUR.length;
   const nombre = FUTUR.filter((o) => sauves.includes(o.id)).length;
-  const guide = useGuideChoisi();
   const oublierTout = useMusee((s) => s.oublierTout);
   const pointsJeu = useMusee((s) => s.score);
   const reduit = useReducedMotion() ?? false;
@@ -100,7 +99,11 @@ export function MurDesReves() {
   const partager = (mot: NouveauMot, date: string | undefined) => {
     void livre.partager(mot, date).then((resultat) => {
       if (resultat.ok) setStatut(`${textes.statut} Il est partagé avec tous les visiteurs.`);
-      else setStatut(`${textes.statut} Il reste sur cet appareil : ${resultat.message}`);
+      else {
+        setStatut(`${textes.statut} Il reste sur cet appareil : ${resultat.message}`);
+        // Défi mascotte : elle rassure (affiché sans annonce : le role="status" ci-dessous l'annonce déjà)
+        signalerMascotte("livreHorsLigne", {}, { annoncer: false });
+      }
     });
   };
 
@@ -139,17 +142,10 @@ export function MurDesReves() {
         {/* Titre et mot du guide : masqués visuellement sur un téléphone en paysage (place au livre) */}
         <div className={CLASSES_TITRE}>
           <h1 className={CLASSES_H1}>{textes.titrePage}</h1>
-          {/* C4 (Sprint 6) : accueil dans le ton du guide choisi (neutre en visite libre) */}
+          {/* Défi mascotte : le guide choisi (Nour en visite libre) accueille et aide à écrire. Dans la
+              page, jamais par-dessus le livre ; écran bas : seul le portrait reste (et les erreurs). */}
           <div className={CLASSES_GUIDE}>
-            {guide && guide !== "libre" ? (
-              <PortraitGuide guide={guide} className="size-11 flex-none" />
-            ) : null}
-            <p className="text-encre text-[15px] leading-relaxed sm:text-base">
-              {guide && guide !== "libre" ? (
-                <span className="font-bold">{guidePourMessages(guide).nom} : </span>
-              ) : null}
-              {guidePourMessages(guide).messages.reves}
-            </p>
+            <Mascotte disposition="ligne" contexte="reves" fondMasqueSiBas />
           </div>
         </div>
 

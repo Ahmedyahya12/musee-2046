@@ -6,9 +6,10 @@ import { Bouton } from "@/components/ui";
 import exemples from "@/data/reves-exemples.json";
 import textes from "@/data/livre-or.json";
 import { useMusee } from "@/store";
-import { MIN_MOT, paginer } from "../lib/ecriture";
+import { caracteres, MIN_MOT, paginer } from "../lib/ecriture";
 import { useSignature } from "../lib/useHydrate";
 import type { MotLivre, NouveauMot } from "@/lib/livreStockage";
+import { effacerErreurMascotte, signalerMascotte } from "@/features/mascotte";
 import { contientGrossierete, MESSAGE_BIENVEILLANCE } from "@/lib/bienveillance";
 import { autresObjectifsFaits } from "@/lib/mission";
 import { rangPour } from "@/lib/rang";
@@ -201,16 +202,21 @@ export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
   const signerLeLivre = (): boolean => {
     if (signe || envoiEnCours.current) return true;
     const mot = texte.trim().replace(/\s+/g, " ");
+    // Défi mascotte : à chaque refus, la mascotte explique quoi faire (l'erreur reste aussi sous le champ)
     if (!mot) {
       setErreur(textes.erreurVide);
+      signalerMascotte("livreVide");
       return false;
     }
-    if (Array.from(mot).length < MIN_MOT) {
+    const longueur = Array.from(mot).length;
+    if (longueur < MIN_MOT) {
       setErreur(textes.erreurCourt);
+      signalerMascotte("livreCourt", { manque: caracteres(MIN_MOT - longueur) });
       return false;
     }
     if (contientGrossierete(mot) || contientGrossierete(prenom)) {
       setErreur(MESSAGE_BIENVEILLANCE);
+      signalerMascotte("livreRefuse");
       return false;
     }
     const position = 0; // le mot sera le premier du livre (les plus récents d'abord)
@@ -359,7 +365,11 @@ export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
               signe={signe}
               onTexte={(valeur) => {
                 setTexte(valeur);
-                if (erreur) setErreur(null);
+                // L'erreur s'efface dès que le visiteur corrige : celle du champ ET l'explication de la mascotte
+                if (erreur) {
+                  setErreur(null);
+                  effacerErreurMascotte();
+                }
               }}
               onPrenom={setPrenomSaisi}
               onSigner={signerLeLivre}

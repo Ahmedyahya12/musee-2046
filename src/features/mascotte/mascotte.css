@@ -1,0 +1,75 @@
+/*
+ * Mascotte (défi « Faire revenir une mascotte d'antan ») : CSS GLOBAL de la feature, classes
+ * préfixées « mascotte- » (pas de CSS module, voir CLAUDE.md). Aucune animation en mouvement réduit.
+ */
+
+/* Muette : portrait atténué (le badge « bulle barrée » le dit aussi, pas seulement la couleur) */
+.mascotte-portrait[data-muette="oui"] .mascotte-rebond {
+  filter: grayscale(0.7);
+  opacity: 0.75;
+}
+
+/* ─── Micro-interactions (jamais en mouvement réduit) ─────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Au repos : il « respire » doucement */
+  .mascotte-portrait:not([data-muette="oui"]) {
+    animation: mascotte-respire 5s ease-in-out infinite;
+  }
+  /* Quand il parle (nouvelle phrase, Bravo) : un léger rebond */
+  .mascotte-rebond {
+    animation: mascotte-rebond 0.6s cubic-bezier(0.3, 0.7, 0.3, 1.4);
+  }
+}
+@keyframes mascotte-respire {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.04;
+  }
+}
+@keyframes mascotte-rebond {
+  0% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 -8px;
+  }
+  65% {
+    translate: 0 1px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+/* ─── Mode insistant : il s'agite (toutes les 4 s), pour bien se faire remarquer ─ */
+@media (prefers-reduced-motion: no-preference) {
+  /* L'image ronde tourne DANS le bouton : le cercle ne déborde jamais sur les boutons voisins */
+  .mascotte-portrait[data-insistant="oui"] .mascotte-rebond > span {
+    animation: mascotte-agite 4s ease-in-out infinite;
+  }
+  .mascotte-insistant {
+    animation: mascotte-agite 4s ease-in-out infinite 0.2s;
+  }
+}
+@keyframes mascotte-agite {
+  0%,
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+  84% {
+    rotate: -4deg;
+  }
+  88% {
+    rotate: 4deg;
+  }
+  92% {
+    rotate: -3deg;
+  }
+  96% {
+    rotate: 2deg;
+  }
+}
