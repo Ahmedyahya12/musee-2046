@@ -17,12 +17,17 @@ export function Piste() {
   if (visite || !commencee) return null;
 
   return (
-    <div className="pointer-events-none grid grid-cols-[1fr_auto_1fr] items-end gap-2">
-      <div className="justify-self-start">
+    // Défi mascotte : sur mobile, la bulle du guide prend toute la largeur au-dessus de la piste
+    // (ligne 1) ; portrait, avatar et commandes restent côte à côte (ligne 2). jeu-piste : observée
+    // par la galerie (la place des panneaux suit la hauteur de la bulle).
+    <div className="jeu-piste pointer-events-none grid grid-cols-[1fr_auto_1fr] items-end gap-2">
+      <div className="justify-self-start max-sm:contents">
         <GuideCoin />
       </div>
-      <Avatar />
-      <div className="justify-self-end">
+      <div className="max-sm:row-start-2">
+        <Avatar />
+      </div>
+      <div className="justify-self-end max-sm:row-start-2">
         <CommandesMarche />
       </div>
     </div>

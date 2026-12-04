@@ -46,7 +46,8 @@
 
 /* ─── Mode insistant : il s'agite (toutes les 4 s), pour bien se faire remarquer ─ */
 @media (prefers-reduced-motion: no-preference) {
-  .mascotte-portrait[data-insistant="oui"] {
+  /* L'image ronde tourne DANS le bouton : le cercle ne déborde jamais sur les boutons voisins */
+  .mascotte-portrait[data-insistant="oui"] .mascotte-rebond > span {
     animation: mascotte-agite 4s ease-in-out infinite;
   }
   .mascotte-insistant {

@@ -37,6 +37,8 @@ const SELECTEUR_FLECHES = '[role="group"][aria-label="Se déplacer"]';
 /** Panneaux de gauche (Mission de features/jeu, ou fiche) et ce qui peut se trouver dessous (bulle et avatar du jeu) */
 const SELECTEUR_PANNEAUX = 'section[aria-label="Mission"], section[aria-labelledby="titre-cartel"]';
 const SELECTEURS_SOUS_PANNEAU = ".jeu-bulle, .jeu-avatar";
+/** Défi mascotte : la piste grandit avec la bulle du guide (message, mode insistant) : on la suit */
+const SELECTEUR_PISTE = ".jeu-piste";
 
 /**
  * Sprint 10 (lot 2) : morceaux d'interface du mini-jeu (features/jeu), assemblés par la page.
@@ -162,7 +164,15 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
     const d = colonneDroite.current;
     const b = zoneBarre.current;
     if (!c || !d || !b) return;
+    let piste: Element | null = null;
     const mesurer = () => {
+      // La piste n'existe qu'une fois la mission commencée : on l'observe dès qu'elle apparaît
+      const p = c.querySelector(SELECTEUR_PISTE);
+      if (p && p !== piste) {
+        if (piste) observateur.unobserve(piste);
+        observateur.observe(p);
+        piste = p;
+      }
       const haut = d.getBoundingClientRect().bottom + MARGE_FICHE;
       const fleches = c.querySelector(SELECTEUR_FLECHES)?.getBoundingClientRect().top ?? Infinity;
       const bas = Math.min(fleches, b.getBoundingClientRect().top) - MARGE_FICHE;
@@ -183,13 +193,17 @@ export function Galerie({ scene, guide, jeu, audioguide }: Props) {
         );
       }
     };
+    const observateur = new ResizeObserver(() => mesurer());
     mesurer();
-    const observateur = new ResizeObserver(mesurer);
     observateur.observe(c);
     observateur.observe(d);
     // À l'ouverture d'une fiche : les flèches ont pu apparaître (mission commencée) depuis la mesure
     const desabonner = useMusee.subscribe((etat, avant) => {
-      if (etat.oeuvreOuverte !== avant.oeuvreOuverte || etat.missionDepliee !== avant.missionDepliee)
+      if (
+        etat.oeuvreOuverte !== avant.oeuvreOuverte ||
+        etat.missionDepliee !== avant.missionDepliee ||
+        etat.missionCommencee !== avant.missionCommencee
+      )
         requestAnimationFrame(mesurer);
     });
     return () => {

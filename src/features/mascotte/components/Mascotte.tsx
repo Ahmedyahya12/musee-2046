@@ -82,7 +82,7 @@ type Props = {
 };
 
 const classeIcone =
-  "rounded-bouton border-encre/35 bg-sable-clair text-encre pointer-events-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border px-2.5 text-sm font-medium";
+  "rounded-bouton border-encre/35 bg-sable-clair text-encre pointer-events-auto inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 border px-2 text-sm font-medium whitespace-nowrap";
 
 /**
  * Défi « Faire revenir une mascotte d'antan » : la mascotte, c'est le GUIDE CHOISI (sinon Nour), avec
@@ -104,6 +104,11 @@ export function Mascotte({
   const parole = useParole();
   // Un seul message à la fois : pendant un « Bravo » de la mission, la bulle s'efface (le portrait rebondit)
   const bravo = useMusee((s) => (contexte === "musee" ? (s.bravo?.n ?? 0) : 0));
+  // Mobile, dans le musée : une feuille (Mission, fiche) ouverte prend la place ; la bulle se cache
+  // (portrait et boutons restent) et revient à la fermeture
+  const feuilleOuverte = useMusee(
+    (s) => contexte === "musee" && (s.oeuvreOuverte !== null || s.missionDepliee),
+  );
   const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const portrait = useRef<HTMLButtonElement>(null);
 
@@ -269,7 +274,7 @@ export function Mascotte({
   const bulle =
     bulleVisible && !bravo && (texte || aides) ? (
       <div
-        className={`mascotte-bulle ${insistant ? "mascotte-insistant border-porte border-2 text-base" : "border"} ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
+        className={`mascotte-bulle ${insistant ? "mascotte-insistant border-porte border-2 text-base" : "border"} ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} ${disposition === "coin" ? `max-sm:col-span-3 max-sm:row-start-1 ${feuilleOuverte ? "max-sm:hidden" : ""}` : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
       >
         {insistant ? (
           <p className="bg-porte text-encre rounded-bouton self-start px-2 text-xs font-bold tracking-wide uppercase">
@@ -303,10 +308,11 @@ export function Mascotte({
 
   if (disposition === "coin") {
     return (
-      <div className="flex max-w-44 flex-col items-start gap-1.5 sm:max-w-72">
+      // Mobile : « contents », la bulle et la ligne du portrait se placent dans la grille de la piste
+      <div className="flex max-w-44 flex-col items-start gap-1.5 max-sm:contents sm:max-w-72">
         {suivi}
         {bulle}
-        <div className="flex items-end sm:gap-1">
+        <div className="flex items-end max-sm:col-start-1 max-sm:row-start-2 max-sm:justify-self-start sm:gap-1">
           {boutonPortrait}
           {boutonsControle}
         </div>

@@ -7,8 +7,8 @@
     "nomReduire": "Réduire {nom} (il ne reste que son portrait)",
     "faireTaire": "Faire taire",
     "nomFaireTaire": "Faire taire {nom} (plus aucune bulle ni voix)",
-    "titreReglages": "{nom}, votre compagnon de visite",
-    "descriptionReglages": "Choisissez combien {nom} vous parle. Ces réglages restent sur cet appareil.",
+    "titreReglages": "Réglages de {nom}",
+    "descriptionReglages": "{nom} est votre compagnon de visite : choisissez combien il vous parle. Ces réglages restent sur cet appareil.",
     "niveau": "Niveau de parole",
     "niveaux": {
       "discrete": {
