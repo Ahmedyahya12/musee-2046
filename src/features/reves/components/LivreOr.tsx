@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Bouton } from "@/components/ui";
 import exemples from "@/data/reves-exemples.json";
 import textes from "@/data/livre-or.json";
+import registre from "@/data/registre.json";
 import { useMusee } from "@/store";
 import { caracteres, MIN_MOT, paginer } from "../lib/ecriture";
 import { useSignature } from "../lib/useHydrate";
@@ -15,6 +16,7 @@ import { autresObjectifsFaits } from "@/lib/mission";
 import { rangPour } from "@/lib/rang";
 import { POINTS } from "@/store/sliceJeu";
 import { Feuille } from "./Feuille";
+import { IconeLanterne } from "./IconesRegistre";
 import { ContenuLecture, type MessageLivre } from "./PageLecture";
 import { ID_BOUTON_LIRE, ID_MOT, PageEcriture } from "./PageEcriture";
 
@@ -48,6 +50,13 @@ const DUREE_REDUITE = 400;
 
 type Tour = { ancienne: number; nouvelle: number };
 
+/** Défi Data Detective : le focus revient ici quand le registre se ferme */
+export const ID_VERIFIER = "verifier-chiffre";
+
+/** « Vérifier ce chiffre » : lien en ligne, zone cliquable étendue à 44 px de haut sans décaler le texte */
+const CLASSES_VERIFIER =
+  "text-encre relative inline-flex h-5 items-center gap-1 align-bottom font-semibold whitespace-nowrap underline underline-offset-4 after:absolute after:-inset-x-1 after:-inset-y-3 after:content-['']";
+
 type Props = {
   /** Musée vivant : mots de tous les visiteurs (les plus récents d'abord), sans doublon */
   mots: MotLivre[];
@@ -59,6 +68,8 @@ type Props = {
   onSigne: () => void;
   /** Le mot quitte la page : il s'envole vers son étoile depuis ce rectangle */
   onEnvol: (texte: string, depuis: DOMRect) => void;
+  /** Défi Data Detective : ouvre le registre du gardien (« Vérifier ce chiffre ») */
+  onVerifier?: () => void;
 };
 
 const signatureVisiteur = (prenom?: string | null) => (prenom ?? "").trim() || textes.visiteur.sansPrenom;
@@ -79,7 +90,7 @@ function lieuDuMot(m: MotLivre): string {
  * à feuilleter (boutons ou ← →). Page de droite : la page à écrire.
  * Moins de 600 px de large : une seule page à la fois (d'abord la page à écrire, « Lire le livre »).
  */
-export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
+export function LivreOr({ mots, total, onPartager, onSigne, onEnvol, onVerifier }: Props) {
   const reduit = useReducedMotion() ?? false;
   const ecranBas = useEcranBas();
   const signature = useSignature();
@@ -304,6 +315,17 @@ export function LivreOr({ mots, total, onPartager, onSigne, onEnvol }: Props) {
             {total !== null && total > 0 ? (
               <p className="text-encre-douce -mt-2 text-sm">
                 {total} voyageur{total > 1 ? "s ont" : " a"} signé le livre de 2046
+                {/* Défi Data Detective : seul ajout au livre. Cible de 44 px par une marge invisible (::after),
+                    sans changer la hauteur de la ligne ; le lien ne se coupe jamais en deux. */}
+                {onVerifier ? (
+                  <>
+                    {" "}
+                    <button id={ID_VERIFIER} type="button" onClick={onVerifier} className={CLASSES_VERIFIER}>
+                      <IconeLanterne taille={16} />
+                      {registre.lien}
+                    </button>
+                  </>
+                ) : null}
               </p>
             ) : null}
 

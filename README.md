@@ -10,7 +10,7 @@
 
 **[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
-[Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi CESI — Mascotte](#11-défi-cesi--mascotte) · [Documentation backend](docs/BACKEND.md)
+[Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi CESI — Mascotte](#11-défi-cesi--mascotte) · [Défi BGH — Data Detective](#12-défi-bgh--data-detective) · [Documentation backend](docs/BACKEND.md)
 
 `Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Web Speech API` · `Supabase` · `Vercel`
 
@@ -33,9 +33,10 @@
 9. [Outils de mesure utilisés](#9-outils-de-mesure-utilisés)
 10. [Contenu et sources](#10-contenu-et-sources)
 11. [Défi CESI — Mascotte](#11-défi-cesi--mascotte)
-12. [Lancer le projet](#12-lancer-le-projet)
-13. [Limites connues et pistes](#13-limites-connues-et-pistes)
-14. [Équipe, méthode et licence](#14-équipe-méthode-et-licence)
+12. [Défi BGH — Data Detective](#12-défi-bgh--data-detective)
+13. [Lancer le projet](#13-lancer-le-projet)
+14. [Limites connues et pistes](#14-limites-connues-et-pistes)
+15. [Équipe, méthode et licence](#15-équipe-méthode-et-licence)
 
 ---
 
@@ -460,7 +461,55 @@ Règle d'or : **un seul message à la fois**. Pendant un « Bravo ! » de la mis
 
 ---
 
-## 12. Lancer le projet
+## 12. Défi BGH — Data Detective
+
+Défi « Data Detective : peut-on faire confiance à ce résultat ? », proposé par **BGH Experts & Conseils**.
+
+**Pour aller plus loin :** [documentation complète du défi (`docs/DEFI-DATA-DETECTIVE.md`)](docs/DEFI-DATA-DETECTIVE.md) · [captures](docs/defi-data-detective/)
+
+### Le résultat choisi
+
+Le compteur du livre d'or, sur `/reves` : « **N voyageurs ont signé le livre de 2046** ». Notre idée, **« Le registre du gardien »** : comme les gardiens des manuscrits de Chinguetti vérifiaient chaque copie, le gardien du musée vérifie chaque signature avant de la compter.
+
+> **Règle :** 1 voyageur compté = 1 signature unique (même identifiant = même signature). Même auteur, même texte, moins de 2 minutes d'écart et identifiants différents : doublon probable, à décider par un humain.
+
+| Exigence                | Réponse                                                                                                                                                                                                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Source et règle         | La règle est affichée. « Le ciel en direct » l'applique aux vraies signatures déjà chargées, en lecture seule (« Vérifié sur les 60 derniers messages reçus »).                                                        |
+| Rejouer une anomalie    | Un scénario de données inventées, séparé du vrai livre : **affiché 14 → corrigé 13**. Le doublon sûr (même identifiant reçu deux fois) et le doublon probable (double clic à 3 s) sont montrés, chacun avec sa preuve. |
+| Décision et traçabilité | « Accepter la correction » (13 → 12) ou « Laisser à vérifier », avec un motif obligatoire. L'historique « Décisions du gardien » reste après un rechargement (clé `khaima-registre`).                                  |
+
+Le vrai compteur, le vrai livre et Supabase ne sont **jamais modifiés**. Il n'y a ni nouvelle dépendance ni nouvel appel réseau.
+
+### Où trouver le contrôle
+
+Sur `/reves`, page de gauche du livre : le lien **« Vérifier ce chiffre »** suit le compteur. Sur téléphone, il faut d'abord ouvrir cette page avec « Lire le livre ».
+
+### Rejouer le cas
+
+1. Ouvrir `/reves`, puis cliquer sur **« Vérifier ce chiffre »**.
+2. Cliquer sur **« Rejouer une anomalie »** : on voit 14 → 13, avec les preuves.
+3. Essayer **« Accepter la correction »** sans motif : la décision est refusée et le message dit pourquoi.
+4. Écrire un motif, puis accepter : 13 → 12, et la décision apparaît dans « Décisions du gardien ».
+5. Recharger la page : la décision est toujours là. **« Réinitialiser la démonstration »** remet le scénario à zéro.
+
+### Captures (1280 × 800)
+
+![Le registre du gardien ouvert](docs/defi-data-detective/1-resultat.png)
+
+_Le registre ouvert sur le vrai livre : la règle, puis 6 copies reçues → 6 signatures uniques, aucun doublon._
+
+![Le scénario rejoué, 14 → 13](docs/defi-data-detective/2-incoherence.png)
+
+_Le scénario de démonstration : 14 copies affichées, 13 signatures uniques, avec la preuve de chaque doublon (identifiants, heures, raison)._
+
+![La décision enregistrée, 13 → 12](docs/defi-data-detective/3-decision.png)
+
+_La décision du gardien, enregistrée avec son motif : correction acceptée, résultat corrigé 13 → 12, et l'étoile en double s'éteint._
+
+---
+
+## 13. Lancer le projet
 
 **Prérequis :** Node.js 20 ou plus récent.
 
@@ -490,7 +539,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<clé publique>
 
 ---
 
-## 13. Limites connues et pistes
+## 14. Limites connues et pistes
 
 **Limites assumées :**
 
@@ -509,7 +558,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<clé publique>
 
 ---
 
-## 14. Équipe, méthode et licence
+## 15. Équipe, méthode et licence
 
 <img src="docs/assets/nebrase.png" alt="Logo de l'équipe Nebrase : une lanterne dorée qui éclaire la nuit, reliée à des circuits" width="96" align="left" />
 
