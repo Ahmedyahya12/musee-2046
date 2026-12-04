@@ -189,5 +189,11 @@
     "mention": "Scénario de démonstration",
     "reinitialiser": "Réinitialiser la démonstration",
     "reinitialisee": "Démonstration réinitialisée. Le vrai livre n'a pas changé."
+  },
+  "ciel": {
+    "resume": "{total} copies reçues : {allumees} étoiles allumées, {eteintes} éteinte{se}, {douteuses} à vérifier.",
+    "allumee": "Étoile pleine : signature comptée",
+    "eteinte": "Étoile vide : copie en double, éteinte",
+    "douteuse": "Étoile en pointillés : doublon probable, à vérifier"
   }
 }

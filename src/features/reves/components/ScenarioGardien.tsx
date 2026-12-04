@@ -13,6 +13,7 @@ import {
   useRegistre,
 } from "../lib/decisions";
 import { analyser, type Copie, type Source } from "../lib/registre";
+import { CielGardien } from "./CielGardien";
 import { IconeCoche, IconeEtoileDouble, IconeParchemin, IconeSablier } from "./IconesRegistre";
 import { CLASSES_TITRE_SECTION, Comparaison, ListeDoublons, remplir } from "./PreuvesRegistre";
 
@@ -125,9 +126,12 @@ export function ScenarioGardien() {
   const [statut, setStatut] = useState("");
 
   // Le résultat corrigé tient compte de la dernière décision sur chaque doublon probable
-  const corrige =
-    ANALYSE_DEMO.uniques -
-    ANALYSE_DEMO.probables.filter((p) => derniereDecision(decisions, p.cle)?.choix === "acceptee").length;
+  const acceptes = new Set(
+    ANALYSE_DEMO.probables
+      .filter((p) => derniereDecision(decisions, p.cle)?.choix === "acceptee")
+      .map((p) => p.cle),
+  );
+  const corrige = ANALYSE_DEMO.uniques - acceptes.size;
 
   const rejouer = () => {
     rejouerScenario();
@@ -165,6 +169,7 @@ export function ScenarioGardien() {
             gauche={{ libelle: textes.scenario.affiche, valeur: ANALYSE_DEMO.copies }}
             droite={{ libelle: textes.scenario.corrige, valeur: corrige }}
           />
+          <CielGardien copies={COPIES_DEMO} analyse={ANALYSE_DEMO} acceptes={acceptes} />
           <ListeDoublons
             analyse={ANALYSE_DEMO}
             decision={(cle) => <Decision doublon={cle} corrige={corrige} onDecide={setStatut} />}
