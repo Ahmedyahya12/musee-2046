@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconeFleche, PortraitGuide } from "@/components/ui";
 import { useMusee } from "@/store";
 import { texteChemin, type Chemin } from "../lib/chemin";
 import { nomMascotte, useMascotte } from "../lib/guide";
-import { effacerMessage, phrase, signaler, useParole } from "../lib/parole";
+import { direInsistant, effacerMessage, INSISTANT_MS, phrase, signaler, useParole } from "../lib/parole";
 import { changerReglages, useReglagesMascotte } from "../lib/reglages";
 import { useSituationsMusee } from "../lib/situations";
 import { avecNom, INTERFACE as T } from "../lib/textes";
@@ -96,16 +96,28 @@ export function Mascotte({
   classeBulle = "",
 }: Props) {
   const id = useMascotte();
-  const { reduite, muette, niveau } = useReglagesMascotte();
+  const { reduite, muette, niveau, insistant } = useReglagesMascotte();
   const parole = useParole();
   // Un seul message à la fois : pendant un « Bravo » de la mission, la bulle s'efface (le portrait rebondit)
   const bravo = useMusee((s) => (contexte === "musee" ? (s.bravo?.n ?? 0) : 0));
   const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const portrait = useRef<HTMLButtonElement>(null);
 
+  // Mode insistant : une phrase toutes les 10 s, tant qu'il est coché (jamais réactivé tout seul)
+  useEffect(() => {
+    if (!insistant || muette) return;
+    const premier = setTimeout(direInsistant, 2000);
+    const suivants = setInterval(direInsistant, INSISTANT_MS);
+    return () => {
+      clearTimeout(premier);
+      clearInterval(suivants);
+    };
+  }, [insistant, muette]);
+
   if (!id) return null;
   const nom = nomMascotte(id);
-  const bulleVisible = !reduite && !muette;
+  // Mode insistant : il revient même réduit (c'est le principe… et la raison de le désactiver)
+  const bulleVisible = !muette && (!reduite || insistant);
   // Message du moment, sinon le fond : conseil du musée, ou arrivée sur la page (pas en Discrète)
   const fond =
     niveau === "discrete" ? null : contexte === "musee" ? message : phrase(id, FOND[contexte], {}, 0);
@@ -134,6 +146,7 @@ export function Mascotte({
       aria-haspopup={bulleVisible ? "dialog" : undefined}
       title={avecNom(muette ? T.muetActif : reduite ? T.reduiteActive : nomPortrait, nom)}
       data-muette={muette ? "oui" : undefined}
+      data-insistant={insistant && !muette ? "oui" : undefined}
       className={`mascotte-portrait pointer-events-auto relative flex-none rounded-full ${disposition === "coin" ? "size-12 sm:size-[72px]" : "size-14"}`}
     >
       {/* Rebond quand il parle (nouvelle phrase, Bravo) : la clé relance l'animation CSS */}
@@ -211,9 +224,22 @@ export function Mascotte({
       {contenuChemin}
     </button>
   );
+  const boutonInsistant = insistant ? (
+    <button
+      type="button"
+      onClick={() => {
+        effacerMessage();
+        appliquer({ insistant: false });
+      }}
+      className="rounded-bouton border-encre min-h-11 w-full border-2 bg-white px-2 py-1 text-sm font-bold"
+    >
+      {T.desactiverInsistant}
+    </button>
+  ) : null;
   const aides =
-    boutonChemin || aide ? (
+    boutonChemin || aide || boutonInsistant ? (
       <>
+        {boutonInsistant}
         {boutonChemin}
         {aide}
       </>
@@ -222,8 +248,13 @@ export function Mascotte({
   const bulle =
     bulleVisible && !bravo && (texte || aides) ? (
       <div
-        className={`mascotte-bulle ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 border px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
+        className={`mascotte-bulle ${insistant ? "mascotte-insistant border-porte border-2 text-base" : "border"} ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
       >
+        {insistant ? (
+          <p className="bg-porte text-encre rounded-bouton self-start px-2 text-xs font-bold tracking-wide uppercase">
+            {T.etiquetteInsistant}
+          </p>
+        ) : null}
         {/* Mobile, dans le musée : le conseil permanent laisse la place au bouton du chemin (qui le dit) */}
         {texte ? (
           <p

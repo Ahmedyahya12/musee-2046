@@ -38,7 +38,9 @@
     "ouvrirLivre": "Ouvrir le livre d'or",
     "devant": "devant vous",
     "derriere": "derrière vous",
-    "ici": "ici même"
+    "ici": "ici même",
+    "desactiverInsistant": "Désactiver le mode insistant",
+    "etiquetteInsistant": "Mode insistant"
   },
   "guides": {
     "mariem": {
@@ -70,7 +72,13 @@
       "livreHorsLigne": [
         "Le livre en ligne ne répond pas : votre mot reste sur cet appareil. Rien n'est perdu."
       ],
-      "aide": ["Par ici ! {chemin}.", "Je vous ouvre la voie. {chemin}."]
+      "aide": ["Par ici ! {chemin}.", "Je vous ouvre la voie. {chemin}."],
+      "insistant": [
+        "Petite vérification : avez-vous regardé à droite ? Et à gauche ? Parfait, je repasse dans dix secondes.",
+        "En 2046, les compagnons d'interface savent se taire. Pas en mode insistant !",
+        "Je peux vous aider à cliquer ? À lire ? À respirer ? Je suis très polyvalente.",
+        "Toujours là ! Je voulais juste vous dire que j'étais toujours là."
+      ]
     },
     "cheikh": {
       "arriveeMission": [
@@ -103,7 +111,13 @@
       "livreCourt": ["C'est un bon début, mon enfant, mais il manque {manque}."],
       "livreRefuse": ["Mon enfant, ces mots-là blessent. Dis-le avec douceur, et le livre l'accueillera."],
       "livreHorsLigne": ["Le livre lointain ne répond pas, mon enfant. Ton mot reste ici, en sécurité."],
-      "aide": ["Suis-moi, mon enfant. {chemin}.", "Écoute ton grand-père. {chemin}."]
+      "aide": ["Suis-moi, mon enfant. {chemin}.", "Écoute ton grand-père. {chemin}."],
+      "insistant": [
+        "Mon enfant, as-tu bu un peu d'eau ? Une visite, ça donne soif.",
+        "Laisse-moi te raconter une histoire… Ah, tu es occupé. Je recommence dans dix secondes.",
+        "De mon temps, les guides parlaient peu. Moi, je rattrape le temps perdu.",
+        "Je ne te dérange pas, mon enfant ? Je demande, je demande…"
+      ]
     },
     "nour": {
       "arriveeMission": ["Bip ! C'est parti ! Suis ma bulle !", "Mission lancée ! On y va ?"],
@@ -118,7 +132,13 @@
       "livreCourt": ["Encore {manque} !"],
       "livreRefuse": ["Oups ! Mot pas gentil. Essaie autrement !"],
       "livreHorsLigne": ["Pas de réseau ! Ton mot reste ici. Bip !"],
-      "aide": ["Hop ! {chemin} !", "Suis la lumière ! {chemin} !"]
+      "aide": ["Hop ! {chemin} !", "Suis la lumière ! {chemin} !"],
+      "insistant": [
+        "Bip ! Bip ! Tu m'as oubliée ?",
+        "Coucou ! Encore moi !",
+        "Une aide ? Deux aides ? Trois aides ?",
+        "Bip ! Regarde comme je brille !"
+      ]
     }
   }
 }

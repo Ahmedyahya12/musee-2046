@@ -19,9 +19,10 @@ export type Situation =
   | "livreCourt"
   | "livreRefuse"
   | "livreHorsLigne"
-  | "aide";
+  | "aide"
+  | "insistant";
 
-type Categorie = "erreur" | "aide" | "arrivee" | "reussite" | "spontanee" | "bavardage";
+type Categorie = "erreur" | "aide" | "arrivee" | "reussite" | "spontanee" | "bavardage" | "insistant";
 
 const CATEGORIES: Record<Situation, Categorie> = {
   arriveeMission: "arrivee",
@@ -35,6 +36,7 @@ const CATEGORIES: Record<Situation, Categorie> = {
   livreRefuse: "erreur",
   livreHorsLigne: "erreur",
   aide: "aide",
+  insistant: "insistant",
 };
 
 /**
@@ -61,6 +63,7 @@ const DUREE_MS: Record<Categorie, number> = {
   reussite: 8_000,
   spontanee: 10_000,
   bavardage: 6_000,
+  insistant: 9_000,
 };
 
 type Phrases = Record<string, string | string[]>;
@@ -170,4 +173,25 @@ export function apresBravo() {
   // L'écart minimal a déjà été vérifié à la réception
   derniereSpontanee = 0;
   signaler(situation, params);
+}
+
+/** Mode insistant : toutes les 10 s (le niveau ne compte plus) */
+export const INSISTANT_MS = 10_000;
+
+/**
+ * Bonus du défi, mode insistant (façon vieux trombone de bureau) : une phrase drôle et bienveillante
+ * à chaque appel, quel que soit le niveau. Jamais à voix haute (l'audioguide n'est pas interrompu
+ * par ces plaisanteries). Muette : rien.
+ */
+export function direInsistant() {
+  const reglages = reglagesMascotte();
+  if (reglages.muette || !reglages.insistant || bravoAffiche()) return;
+  const id = mascottePour(useMusee.getState().guide);
+  clearTimeout(minuterie);
+  message = { texte: phrase(id, "insistant"), situation: "insistant", n: ++compteur, annoncer: true };
+  notifier();
+  minuterie = setTimeout(() => {
+    message = null;
+    notifier();
+  }, DUREE_MS.insistant);
 }

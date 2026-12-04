@@ -43,3 +43,32 @@
     translate: 0 0;
   }
 }
+
+/* ─── Mode insistant : il s'agite (toutes les 4 s), pour bien se faire remarquer ─ */
+@media (prefers-reduced-motion: no-preference) {
+  .mascotte-portrait[data-insistant="oui"] {
+    animation: mascotte-agite 4s ease-in-out infinite;
+  }
+  .mascotte-insistant {
+    animation: mascotte-agite 4s ease-in-out infinite 0.2s;
+  }
+}
+@keyframes mascotte-agite {
+  0%,
+  80%,
+  100% {
+    rotate: 0deg;
+  }
+  84% {
+    rotate: -4deg;
+  }
+  88% {
+    rotate: 4deg;
+  }
+  92% {
+    rotate: -3deg;
+  }
+  96% {
+    rotate: 2deg;
+  }
+}
