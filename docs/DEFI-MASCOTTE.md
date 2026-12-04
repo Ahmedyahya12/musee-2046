@@ -1,0 +1,75 @@
+# Défi « Faire revenir une mascotte d'antan » (CESI Arras)
+
+Mascotte originale de l'équipe Nebrase : les guides de Khaïma 2046 (Mariem, Cheikh Ahmed, Nour), aucun personnage protégé repris.
+
+**L'idée.** Dans Khaïma 2046, la mascotte est le **guide choisi** par le visiteur au début de la visite. Il devient un compagnon d'interface sous la khaïma, avec son portrait et son ton :
+
+- **Mariem**, ingénieure venue de 2046 : précise, enthousiaste, tournée vers le futur (vouvoiement) ;
+- **Cheikh Ahmed**, grand-père conteur : sage et chaleureux, il dit « mon enfant » ;
+- **Nour**, petite lumière du musée : joueuse, phrases courtes, « Bip ! ».
+
+En visite libre (sans guide), **Nour** accompagne quand même le visiteur. Il n'y a jamais de second personnage : c'est le même portrait, dans la même bulle que le guide du musée.
+
+Aucune IA externe, aucun appel réseau : tout est une mécanique contextuelle côté interface. Les phrases sont dans `src/data/mascotte.json`.
+
+## Les exigences du défi
+
+| Exigence                                  | Ce que nous avons fait                                                                                                                                                                                                                                                                                                                                | Où le voir dans le site                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **1. Intégration cohérente et originale** | Le guide choisi devient la mascotte : même portrait, même ton que dans la visite. Le portrait rebondit quand il parle et « respire » au repos, sans aucune animation si le mouvement est réduit.                                                                                                                                                      | Musée (en bas à gauche), livre d'or (`/reves`), mode simple (`/simple`) |
+| **1. Phrases selon le guide**             | Trois tons, deux variantes par situation.                                                                                                                                                                                                                                                                                                             | `src/data/mascotte.json`                                                |
+| **2. Réactivité au contexte**             | 7 situations, détaillées plus bas : arrivée, réussite, inactivité, erreur du livre d'or, allers-retours, nouvelle œuvre, aide demandée. Un seul message à la fois : pendant un « Bravo ! » de la mission, la bulle s'efface et le portrait rebondit ; la mascotte parle après.                                                                        | Musée, livre d'or, mode simple                                          |
+| **3. Aide réellement utile**              | Bouton **« Me montrer le chemin »**. La caméra va au prochain stand non visité de la salle choisie, sinon à la Porte de 2026, sinon au prochain souvenir gris, sinon au livre d'or. Une flèche ← ou → montre la direction, et le texte la dit aussi : « Prochaine œuvre : 2041, devant vous ».                                                        | Bulle de la mascotte, dans le musée pendant la mission                  |
+| **3. Prévenir l'erreur avant l'envoi**    | Sous le champ du livre d'or, avant d'envoyer : « Encore 2 caractères pour signer. », ou « Ce mot ne passera pas le filtre de bienveillance ». Après un envoi refusé, la mascotte explique quoi faire.                                                                                                                                                 | `/reves`                                                                |
+| **4. Contrôle laissé à l'utilisateur**    | **Réduire** : il ne reste que le portrait. **Faire taire** : plus aucune bulle ni voix ; un clic sur le portrait la réactive. Niveau de parole **Discrète / Normale / Bavarde**. Tous les réglages sont dans une fenêtre qui s'ouvre depuis le portrait.                                                                                              | Boutons à côté du portrait ; clic sur le portrait                       |
+| **4. Bonus : mode insistant**             | Volontairement envahissant et drôle, pour comparer avec le réglage sobre. Il parle toutes les 10 s, s'agite et revient même réduit. « Désactiver le mode insistant » l'arrête en un clic ; il ne se réactive jamais tout seul.                                                                                                                        | Réglages, case « Mode insistant (pour rire) »                           |
+| **4. Mémorisation**                       | `localStorage`, sous la clé dédiée `khaima-mascotte`. Les erreurs de stockage sont rattrapées, avec des valeurs par défaut. La sauvegarde de la visite n'est pas modifiée, donc aucune migration.                                                                                                                                                     | Recharger la page : les réglages restent                                |
+| **5. Accessibilité**                      | Tout se fait au clavier : portrait, réglages, boutons de la bulle. Échap ferme les réglages et rend le focus au portrait. Une seule région `aria-live="polite"` : rien au chargement, au plus une annonce toutes les 5 s, rien pendant un Bravo. Tout est écrit, donc compréhensible sans le son. Cibles d'au moins 44 px. Mouvement réduit respecté. | Partout                                                                 |
+| **5. Voix et audioguide**                 | La mascotte ne parle à voix haute que si l'audioguide est activé. Sa phrase passe après la phrase en cours, sans la couper. « Faire taire » coupe la mascotte, mais l'audioguide continue.                                                                                                                                                            | Musée, avec l'audioguide activé                                         |
+
+## Les situations gérées
+
+| Situation                | Quand                                                   | Mariem                                                                                                     | Cheikh Ahmed                                                                                                   | Nour                                                                  |
+| ------------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Arrivée : mission        | Début de la mission dans le musée                       | « C'est parti ! Je vous guide jusqu'en 2046 : suivez les conseils de ma bulle. »                           | « Allons-y, mon enfant. Je marche à tes côtés, ma bulle te dira où poser tes pas. »                            | « Bip ! C'est parti ! Suis ma bulle ! »                               |
+| Arrivée : livre d'or     | Ouverture de `/reves`                                   | « Le livre d'or de 2046 vous attend : une idée pour l'avenir, en 5 caractères au moins. »                  | « Le livre d'or attend ta parole, mon enfant. Écris une idée pour demain, cinq lettres au moins. »             | « Bip ! Écris ton idée. 5 caractères au moins ! »                     |
+| Arrivée : mode simple    | Ouverture de `/simple`                                  | « Mode simple : toutes les œuvres en texte. « Écouter toute la visite » les lit dans l'ordre des années. » | « Ici, mon enfant, tout est écrit en grand. Le bouton « Écouter toute la visite » te racontera chaque œuvre. » | « Bip ! Tout est en texte ici. Essaie « Écouter toute la visite » ! » |
+| Réussite : objectif      | Un objectif de la mission est atteint (après le Bravo)  | « Objectif rempli : mes souvenirs reprennent des couleurs ! »                                              | « Bien, mon enfant. Ton grand-père est fier de toi. »                                                          | « Bip bip ! Trop fort ! »                                             |
+| Réussite : souvenir      | Un souvenir du futur est sauvé (après le Bravo)         | « Ce souvenir me revient, merci ! »                                                                        | « Un souvenir de Mariem sauvé du sable. Merci, mon enfant. »                                                   | « Souvenir sauvé ! Bip ! »                                            |
+| Inactivité               | Aucune action pendant 45 s en mission (25 s en Bavarde) | « Vous hésitez ? Je peux vous montrer le chemin vers le prochain objectif. »                               | « Tu te reposes, mon enfant ? Si tu veux, je te montre le chemin. »                                            | « Psst ! Besoin d'aide ? »                                            |
+| Allers-retours           | 3 demi-tours en 60 s sans visiter de nouveau stand      | « Nous repassons au même endroit. Prochaine étape : Porte de 2026 : devant vous. »                         | « Mon enfant, nous tournons comme le vent autour d'une dune. Prochaine étape : … »                             | « On tourne en rond ! Essaie : … »                                    |
+| Livre d'or : texte vide  | Envoi d'une page vide                                   | « Le livre attend vos mots : écrivez une idée, puis signez. »                                              | « La page est encore blanche, mon enfant. Écris d'abord ton idée, puis signe. »                                | « La page est vide ! Écris un mot. »                                  |
+| Livre d'or : trop court  | Moins de 5 caractères                                   | « Presque ! Il manque 2 caractères pour pouvoir signer. »                                                  | « C'est un bon début, mon enfant, mais il manque 2 caractères. »                                               | « Encore 2 caractères ! »                                             |
+| Livre d'or : mot refusé  | Le filtre de bienveillance refuse le mot                | « Ce mot ne passe pas le filtre de bienveillance. Reformulez avec des mots doux, et ce sera parfait. »     | « Mon enfant, ces mots-là blessent. Dis-le avec douceur, et le livre l'accueillera. »                          | « Oups ! Mot pas gentil. Essaie autrement ! »                         |
+| Livre d'or : hors ligne  | Livre en ligne indisponible (repli local)               | « Le livre en ligne ne répond pas : votre mot reste sur cet appareil. Rien n'est perdu. »                  | « Le livre lointain ne répond pas, mon enfant. Ton mot reste ici, en sécurité. »                               | « Pas de réseau ! Ton mot reste ici. Bip ! »                          |
+| Aide demandée            | Clic sur « Me montrer le chemin »                       | « Par ici ! Prochaine œuvre : 2041, devant vous. »                                                         | « Suis-moi, mon enfant. Prochaine œuvre : 2041, devant vous. »                                                 | « Hop ! Prochaine œuvre : 2041, devant vous ! »                       |
+| Nouvelle œuvre (Bavarde) | Un stand est visité pour la première fois               | « Bien vu ! Cette œuvre compte pour la mission. »                                                          | « Encore une histoire de gagnée, mon enfant. »                                                                 | « Une œuvre de plus ! »                                               |
+| Mode insistant           | Toutes les 10 s, s'il est activé                        | « En 2046, les compagnons d'interface savent se taire. Pas en mode insistant ! »                           | « Laisse-moi te raconter une histoire… Ah, tu es occupé. Je recommence dans dix secondes. »                    | « Une aide ? Deux aides ? Trois aides ? »                             |
+
+**Ce que chaque niveau laisse dire :**
+
+| Niveau               | Situations                                                     | Fréquence                                                        |
+| -------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Discrète             | Erreurs et aide demandée seulement                             | Jamais d'elle-même                                               |
+| Normale (par défaut) | Arrivées, réussites, inactivité, allers-retours, erreurs, aide | Au plus une phrase spontanée toutes les 20 s ; inactivité à 45 s |
+| Bavarde              | Tout, plus un mot à chaque nouvelle œuvre                      | Toutes les 8 s au plus ; inactivité à 25 s                       |
+
+## Tester en 2 minutes (pour le jury)
+
+1. **Accueil :** choisir **Cheikh Ahmed** comme guide, puis commencer la mission en choisissant la salle **Santé**. La bulle en bas à gauche l'accueille, dans son ton de conteur.
+2. **Aide :** cliquer sur **« Me montrer le chemin »**. La caméra part vers 2012 ; la flèche → et le texte « Prochaine œuvre : 2012, devant vous » le disent.
+3. **Contrôle :**
+   1. cliquer sur **Réduire** : il ne reste que le portrait ;
+   2. cliquer sur le portrait : la bulle revient ;
+   3. cliquer sur **Faire taire**, puis de nouveau sur le portrait pour réactiver.
+4. **Réglages :**
+   1. cliquer sur le portrait pour ouvrir les réglages ;
+   2. choisir **Bavarde**, puis cocher **Mode insistant (pour rire)** ;
+   3. fermer avec **Échap** : le focus revient au portrait ;
+   4. au bout de quelques secondes, le guide insiste ; **« Désactiver le mode insistant »** l'arrête en un clic.
+5. **Inactivité :** ne plus toucher à rien pendant 45 s (25 s en Bavarde). Le guide propose son aide.
+6. **Livre d'or :** dans le menu, aller au livre d'or (ou à `/reves`, « Voir le livre quand même »). Taper « abc » : sous le champ, « Encore 2 caractères pour signer. ». Appuyer sur Entrée : Cheikh Ahmed explique ce qui manque.
+7. **Mémorisation :** recharger la page. Les réglages sont conservés.
+8. **Visite libre :** sans guide choisi, c'est **Nour** qui accompagne, et tout fonctionne de la même façon.
+
+Au clavier, Tab atteint le portrait, la bulle et ses boutons ; Entrée les active, Échap ferme les réglages.
