@@ -28,5 +28,142 @@
     "envoi": "à l'envoi depuis cet appareil",
     "appareil": "copie de cet appareil"
   },
-  "anonyme": "Un voyageur du temps"
+  "anonyme": "Un voyageur du temps",
+  "scenario": {
+    "titre": "Rejouer une anomalie",
+    "aide": "Le gardien rejoue un incident sur un petit livre inventé, séparé du vrai : le vrai compteur ne change jamais.",
+    "bouton": "Rejouer une anomalie",
+    "etiquette": "Scénario de démonstration : données inventées",
+    "recit": "Pendant une soirée, la page a reçu 14 copies. Celle d'Aïcha est arrivée deux fois : au chargement du livre, puis par le temps réel. Moussa a signé deux fois en 3 secondes.",
+    "affiche": "Affiché (copies reçues)",
+    "corrige": "Corrigé (signatures uniques)",
+    "copies": [
+      {
+        "id": "demo-01",
+        "prenom": "Brahim",
+        "billet": "DEMO-0101",
+        "texte": "Des oasis solaires dans chaque village.",
+        "date": "2026-12-04T18:00:12",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-02",
+        "prenom": "Mariama",
+        "billet": "DEMO-0102",
+        "texte": "Une école ouverte la nuit pour ceux qui travaillent le jour.",
+        "date": "2026-12-04T18:01:05",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-03",
+        "prenom": "Oumar",
+        "billet": "DEMO-0103",
+        "texte": "Des puits qui parlent toutes les langues.",
+        "date": "2026-12-04T18:01:40",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-04",
+        "prenom": "Khadija",
+        "billet": "DEMO-0104",
+        "texte": "Un hôpital mobile sur chaque route du désert.",
+        "date": "2026-12-04T18:02:30",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-05",
+        "prenom": "Sidi",
+        "billet": "DEMO-0105",
+        "texte": "Des trains qui roulent au soleil.",
+        "date": "2026-12-04T18:03:15",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-06",
+        "prenom": "Fatimetou",
+        "billet": "DEMO-0106",
+        "texte": "Une bibliothèque dans chaque khaïma.",
+        "date": "2026-12-04T18:04:02",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-07",
+        "prenom": "Aïcha",
+        "billet": "DEMO-0107",
+        "texte": "Que chaque enfant ait un ciel sans poussière.",
+        "date": "2026-12-04T18:05:20",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-07",
+        "prenom": "Aïcha",
+        "billet": "DEMO-0107",
+        "texte": "Que chaque enfant ait un ciel sans poussière.",
+        "date": "2026-12-04T18:05:20",
+        "recuA": "2026-12-04T18:12:01",
+        "source": "temps-reel"
+      },
+      {
+        "id": "demo-08",
+        "prenom": "Yacoub",
+        "billet": "DEMO-0108",
+        "texte": "Des maisons en terre qui gardent le frais.",
+        "date": "2026-12-04T18:06:10",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-09",
+        "prenom": "Salka",
+        "billet": "DEMO-0109",
+        "texte": "Un musée du futur dans chaque ville.",
+        "date": "2026-12-04T18:07:00",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-10",
+        "prenom": "Ely",
+        "billet": "DEMO-0110",
+        "texte": "Partager l'eau comme on partage le thé.",
+        "date": "2026-12-04T18:08:05",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-11",
+        "prenom": "Mounira",
+        "billet": "DEMO-0111",
+        "texte": "Des drones qui plantent des acacias.",
+        "date": "2026-12-04T18:09:00",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-12",
+        "prenom": "Moussa",
+        "billet": "DEMO-0112",
+        "texte": "Planter un arbre pour chaque élève.",
+        "date": "2026-12-04T18:09:40",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      },
+      {
+        "id": "demo-13",
+        "prenom": "Moussa",
+        "billet": "DEMO-0112",
+        "texte": "Planter un arbre pour chaque élève.",
+        "date": "2026-12-04T18:09:43",
+        "recuA": "2026-12-04T18:12:00",
+        "source": "chargement"
+      }
+    ]
+  }
 }
