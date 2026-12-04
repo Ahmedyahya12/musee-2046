@@ -10,7 +10,7 @@
 
 **[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
-[Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi mascotte (CESI Arras)](docs/DEFI-MASCOTTE.md) · [Documentation backend](docs/BACKEND.md)
+[Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi CESI — Mascotte](#11-défi-cesi--mascotte) · [Documentation backend](docs/BACKEND.md)
 
 `Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Web Speech API` · `Supabase` · `Vercel`
 
@@ -32,7 +32,7 @@
 8. [Qualité : performance, accessibilité, mobile, SEO](#8-qualité--performance-accessibilité-mobile-seo)
 9. [Outils de mesure utilisés](#9-outils-de-mesure-utilisés)
 10. [Contenu et sources](#10-contenu-et-sources)
-11. [Défi secondaire : la mascotte d'interface](#11-défi-secondaire--la-mascotte-dinterface)
+11. [Défi CESI — Mascotte](#11-défi-cesi--mascotte)
 12. [Lancer le projet](#12-lancer-le-projet)
 13. [Limites connues et pistes](#13-limites-connues-et-pistes)
 14. [Équipe, méthode et licence](#14-équipe-méthode-et-licence)
@@ -390,21 +390,73 @@ Les numéros sont des **numéros d'inventaire**, comme dans un vrai musée : les
 
 ---
 
-## 11. Défi secondaire : la mascotte d'interface
+## 11. Défi CESI — Mascotte
 
-Défi « Faire revenir une mascotte d'antan », proposé par le **CESI Arras**. Documentation complète et test en 2 minutes : [`docs/DEFI-MASCOTTE.md`](docs/DEFI-MASCOTTE.md).
+Défi « Faire revenir une mascotte d'antan », proposé par le **CESI Arras**.
 
-**L'idée :** pas de personnage collé dans un coin. La mascotte est **le guide que le visiteur a choisi** (Mariem, Cheikh Ahmed ou Nour ; Nour par défaut en visite libre), qui garde son portrait et son ton : Cheikh Ahmed parle comme un conteur, Mariem est précise et tournée vers le futur, Nour fait des phrases courtes et joueuses. Aucun personnage protégé n'est repris.
+**Pour aller plus loin :** [documentation complète du défi (`docs/DEFI-MASCOTTE.md`)](docs/DEFI-MASCOTTE.md) · [rapport du défi (PDF, 3 pages)](docs/defi-mascotte/rapport-defi-mascotte.pdf) · [tester sur le site](https://musee-2046-eight.vercel.app)
 
-| Exigence du défi            | Ce que fait Khaïma 2046                                                                                                                               |
-| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Intégration originale       | Le guide choisi, avec micro-interactions sobres (rebond quand il parle, clignement), désactivées en mouvement réduit                                  |
-| Réactivité au contexte      | Arrivée sur une page clé, objectif réussi (après le Bravo, jamais en même temps), inactivité, erreur au livre d'or, allers-retours sans nouveau stand |
-| Aide réellement utile       | « Me montrer le chemin » emmène au prochain objectif avec une flèche ; le livre d'or prévient l'erreur avant l'envoi                                  |
-| Contrôle laissé au visiteur | Réduire, Faire taire, niveaux Discrète / Normale / Bavarde, mode insistant (façon Clippy) pour comparer ; choix mémorisé dans `localStorage`          |
-| Accessibilité               | Tout au clavier, compréhensible sans le son, annonces espacées, `prefers-reduced-motion` respecté                                                     |
+### Le concept
 
-La mascotte ne parle à voix haute que si le visiteur a activé l'audioguide, et sa phrase passe toujours après la phrase en cours.
+Notre mascotte n'est pas un personnage collé dans un coin de l'écran : c'est **le guide que le visiteur a choisi** à l'entrée du musée, qui devient son compagnon d'interface sous la khaïma. Il garde son portrait et son ton, dans la même bulle que pendant la visite :
+
+- **Mariem**, ingénieure venue de 2046 : précise, enthousiaste, tournée vers le futur (« Ce souvenir me revient, merci ! ») ;
+- **Cheikh Ahmed**, grand-père conteur : sage et chaleureux (« Bien, mon enfant. Ton grand-père est fier de toi. ») ;
+- **Nour**, petite lumière du musée : joueuse, phrases courtes (« Bip bip ! Trop fort ! »). C'est elle qui accompagne le visiteur en visite libre.
+
+Le portrait rebondit quand il parle et « respire » au repos, sans aucune animation si le mouvement est réduit. Aucune IA externe ni appel réseau : tout est une mécanique contextuelle côté interface, et les phrases sont dans `src/data/mascotte.json`. Aucun personnage protégé n'est repris.
+
+### Les situations déclenchantes, et comment les reproduire
+
+Règle d'or : **un seul message à la fois**. Pendant un « Bravo ! » de la mission, la bulle s'efface et le portrait rebondit ; la mascotte parle juste après.
+
+| #   | Situation        | Comment la reproduire rapidement                                                                | Réaction (exemple avec Cheikh Ahmed)                                                |
+| --- | ---------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| 1   | Arrivée          | Choisir un guide et commencer la mission ; ou ouvrir le livre d'or (`/reves`) ou le mode simple | « Allons-y, mon enfant. Je marche à tes côtés, ma bulle te dira où poser tes pas. » |
+| 2   | Réussite         | Dans le musée, avancer jusqu'à 2026 pour franchir la Porte, ou ouvrir un stand gris après 2026  | « Un souvenir de Mariem sauvé du sable. Merci, mon enfant. »                        |
+| 3   | Inactivité       | En mission, ne plus rien toucher pendant 45 s (25 s en mode Bavarde)                            | « Tu te reposes, mon enfant ? Si tu veux, je te montre le chemin. »                 |
+| 4   | Erreur de saisie | Sur `/reves`, taper « abc » dans le livre d'or, puis Entrée                                     | Sous le champ : « Encore 2 caractères pour signer. », puis l'explication du guide   |
+| 5   | Allers-retours   | Faire 3 demi-tours en moins d'une minute sans ouvrir de nouveau stand                           | « Mon enfant, nous tournons comme le vent autour d'une dune. Prochaine étape : … »  |
+| 6   | Nouvelle œuvre   | En mode Bavarde, ouvrir un stand pour la première fois                                          | « Encore une histoire de gagnée, mon enfant. »                                      |
+| 7   | Aide demandée    | Cliquer sur « Me montrer le chemin » dans la bulle                                              | « Suis-moi, mon enfant. Prochaine œuvre : 2041, devant vous. »                      |
+
+**L'aide réellement utile :**
+
+- **« Me montrer le chemin »** emmène la caméra au prochain objectif : le prochain stand non visité de la salle choisie, sinon la Porte de 2026, sinon le prochain souvenir gris, sinon le livre d'or. Une flèche ← ou → indique la direction, et le texte la dit aussi.
+- **Le livre d'or prévient l'erreur avant l'envoi** : « Encore 2 caractères pour signer. » ou « Ce mot ne passera pas le filtre de bienveillance ». Si le livre en ligne ne répond pas, le guide explique que le mot reste sur l'appareil.
+
+### Régler ou couper l'intrusion (et activer le bonus)
+
+| Action                     | Comment                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **Réduire**                | Bouton « Réduire » à côté de la bulle : il ne reste que le portrait. Un clic sur le portrait fait revenir la bulle.   |
+| **Faire taire**            | Bouton « Faire taire » : plus aucune bulle ni voix. Un clic sur le portrait la réactive. L'audioguide, lui, continue. |
+| **Niveau d'intrusion**     | Clic sur le portrait pour ouvrir les réglages, puis **Discrète**, **Normale** (par défaut) ou **Bavarde**.            |
+| **Bonus : mode insistant** | Dans les mêmes réglages, case « Mode insistant (pour rire) ». « Désactiver le mode insistant » l'arrête en un clic.   |
+| **Mémorisation**           | Le choix est gardé dans `localStorage` (clé `khaima-mascotte`) : il reste après un rechargement de la page.           |
+
+| Niveau               | Ce que la mascotte dit                                          | Fréquence                                                        |
+| -------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Discrète             | Seulement les erreurs et l'aide demandée                        | Jamais d'elle-même                                               |
+| Normale (par défaut) | Arrivées, réussites, inactivité, allers-retours, erreurs, aide  | Au plus une phrase spontanée toutes les 20 s ; inactivité à 45 s |
+| Bavarde              | Tout, plus un mot à chaque nouvelle œuvre                       | Toutes les 8 s au plus ; inactivité à 25 s                       |
+| Mode insistant       | Volontairement envahissant, pour comparer avec le réglage sobre | Toutes les 10 s, même réduite ; ne se réactive jamais tout seul  |
+
+### Accessibilité
+
+- **Au clavier :** Tab atteint le portrait, la bulle et ses boutons ; Entrée les active ; Échap ferme les réglages et rend le focus au portrait. Cibles d'au moins 44 px.
+- **Sans le son :** tout est écrit. Une seule région `aria-live="polite"` : rien au chargement, au plus une annonce toutes les 5 s, rien pendant un Bravo. La mascotte ne parle à voix haute que si le visiteur a activé l'audioguide, et sa phrase passe après la phrase en cours.
+- **Mouvement réduit :** avec `prefers-reduced-motion`, le portrait ne bouge plus.
+
+### Tester en 2 minutes
+
+1. Choisir **Cheikh Ahmed**, puis commencer la mission avec la salle **Santé** : il accueille le visiteur dans sa bulle, en bas à gauche.
+2. Cliquer sur **« Me montrer le chemin »** : la caméra part vers 2012, avec la flèche → et le texte.
+3. **Réduire**, puis cliquer sur le portrait ; **Faire taire**, puis le réactiver.
+4. Ouvrir les réglages (clic sur le portrait), choisir **Bavarde**, cocher **Mode insistant (pour rire)**, fermer avec **Échap**, puis le désactiver.
+5. Ne plus rien toucher pendant 25 s : le guide propose son aide.
+6. Au livre d'or, taper « abc » : « Encore 2 caractères pour signer. »
+7. Recharger la page : les réglages sont conservés. Sans guide choisi, c'est **Nour** qui accompagne.
 
 ---
 
