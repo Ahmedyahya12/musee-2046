@@ -4,11 +4,11 @@
 
 **Un musée des réussites humaines de 2006 à 2046, pensé comme une khaïma du désert : on y entre avec un billet, on y marche dans le temps avec un guide, on y sauve des souvenirs qui s'effacent, et on y laisse un mot pour l'avenir.**
 
-### Bande-annonce : le projet en 56 secondes
+### Bande-annonce : le projet en 47 secondes
 
-[![Regarder la bande-annonce de Khaïma 2046 sur YouTube](https://img.youtube.com/vi/D5BWiWJ1ntU/maxresdefault.jpg)](https://www.youtube.com/watch?v=D5BWiWJ1ntU)
+[![Regarder la bande-annonce de Khaïma 2046 sur YouTube](https://img.youtube.com/vi/6SL1KhqpsaY/maxresdefault.jpg)](https://www.youtube.com/watch?v=6SL1KhqpsaY)
 
-**[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
+**[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
 [Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi mascotte (CESI Arras)](docs/DEFI-MASCOTTE.md) · [Documentation backend](docs/BACKEND.md)
 
@@ -469,7 +469,7 @@ Conception, développement, contenu.
 
 **Méthode :** travail itératif par étapes, une branche Git par fonctionnalité (`fix/ux-mobile`, `feat/salle-aventures`, `feat/audioguide`, `feat/audioguide-simple`, `feat/mascotte`, `fix/stands-allumes`), plan relu avant chaque étape, validation automatique et tests manuels avant chaque fusion (`--no-ff`), version 1 protégée par le tag `v1.0.0`. Le développement a été assisté par des outils d'IA (Claude Code), utilisés sous notre direction : chaque plan a été relu, chaque fait vérifié dans sa source, chaque fonctionnalité testée par l'équipe.
 
-**Bande-annonce :** [vidéo sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU), chaîne [Khaïma 2046](https://www.youtube.com/channel/UCgPSP6rp_65wpqFHZlGAWMQ). Voix off générée avec Piper TTS (voix `fr-siwis-medium`, CC BY 4.0). La bande-annonce présente la version 1.
+**Bande-annonce :** [vidéo sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY), chaîne [Khaïma 2046](https://www.youtube.com/channel/UCgPSP6rp_65wpqFHZlGAWMQ). Voix off générée avec Piper TTS (voix `fr-siwis-medium`, CC BY 4.0).
 
 **Licence :** le code est publié sous licence [MIT](LICENSE). Les images restent sous la licence de leurs auteurs (voir la section 10).
 
