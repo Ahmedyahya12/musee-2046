@@ -1,0 +1,32 @@
+{
+  "lien": "Vérifier ce chiffre",
+  "titre": "Le registre du gardien",
+  "description": "Comment le livre d'or compte ses voyageurs, et comment le vérifier.",
+  "intro": "Sous la khaïma, rien n'est compté deux fois, rien n'est perdu. Comme les gardiens des manuscrits de Chinguetti vérifiaient chaque copie, le gardien du musée vérifie chaque signature avant de la compter.",
+  "titreRegle": "La règle du gardien",
+  "regle": "1 voyageur compté = 1 signature unique (même identifiant = même signature).",
+  "reglePrudence": "Même auteur, même texte, moins de 2 minutes d'écart et identifiants différents : doublon probable, à décider par un humain.",
+  "titreDirect": "Le ciel en direct",
+  "mentionDirect": "Vérifié sur les 60 derniers messages reçus, en lecture seule : rien n'est modifié dans le livre.",
+  "compteurLivre": "Compteur du livre : {n} voyageur{s}.",
+  "horsLigne": "Mode hors ligne : le gardien vérifie les signatures gardées sur cet appareil.",
+  "attente": "Le livre en ligne n'a pas encore répondu : rien à vérifier pour l'instant.",
+  "copiesRecues": "Copies reçues",
+  "signaturesUniques": "Signatures uniques",
+  "aucunDoublon": "Aucun doublon : chaque copie reçue est une signature différente.",
+  "doublonSur": "Doublon sûr, corrigé automatiquement",
+  "doublonProbable": "Doublon probable, à décider par un humain",
+  "raisonSur": "Même identifiant reçu {n} fois : c'est la même signature, comptée une seule fois.",
+  "raisonProbable": "Même auteur, même texte, {ecart} d'écart, identifiants différents : sans doute un double clic.",
+  "preuve": "Preuve",
+  "identifiant": "Identifiant",
+  "recuA": "reçu à {heure}",
+  "signeA": "signé à {heure}",
+  "sources": {
+    "chargement": "au chargement du livre",
+    "temps-reel": "par le temps réel",
+    "envoi": "à l'envoi depuis cet appareil",
+    "appareil": "copie de cet appareil"
+  },
+  "anonyme": "Un voyageur du temps"
+}

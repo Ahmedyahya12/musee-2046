@@ -11,6 +11,7 @@ import {
   type StockageLivre,
 } from "@/lib/livreStockage";
 import { useMusee } from "@/store";
+import { type Copie, versCopie } from "./registre";
 import { useReves } from "./useHydrate";
 
 /** Au plus une annonce « nouveau mot » toutes les 10 s (aria-live) */
@@ -37,6 +38,9 @@ export function useLivre() {
   const [total, setTotal] = useState<number | null>(null);
   const [horsLigne, setHorsLigne] = useState(false);
   const [arrivee, setArrivee] = useState<Arrivee | null>(null);
+  // Défi Data Detective : chaque copie reçue, telle quelle (doublons compris), pour le registre du gardien.
+  // Lecture seule : ce journal ne change ni les mots affichés ni le compteur.
+  const [copies, setCopies] = useState<Copie[]>([]);
 
   useEffect(() => {
     let actif = true;
@@ -54,7 +58,10 @@ export function useLivre() {
         stockage.current = s;
         setEnLigne(mots);
         setTotal(nombre);
+        const recuA = Date.now();
+        setCopies(mots.map((m) => versCopie(m, "chargement", recuA)));
         desabonner = s.ecouter((mot) => {
+          setCopies((avant) => [...avant, versCopie(mot, "temps-reel", Date.now())]);
           setEnLigne((avant) =>
             avant.some((m) => memeMot(m, mot)) ? avant : [mot, ...avant].slice(0, LIMITE_MOTS),
           );
@@ -83,6 +90,7 @@ export function useLivre() {
     try {
       const enregistre = await s.ajouter(mot);
       if (dateLocale) useMusee.getState().lierReve(dateLocale, enregistre.id);
+      setCopies((avant) => [...avant, versCopie(enregistre, "envoi", Date.now())]);
       setEnLigne((avant) => fusionner([enregistre], avant).slice(0, LIMITE_MOTS));
       setTotal((t) => (t ?? 0) + 1);
       return { ok: true };
@@ -93,10 +101,13 @@ export function useLivre() {
     }
   };
 
-  const mots = fusionner(enLigne, motsLocaux(reves)).slice(0, LIMITE_MOTS);
+  const locaux = motsLocaux(reves);
+  const mots = fusionner(enLigne, locaux).slice(0, LIMITE_MOTS);
   return {
     mots,
     total: horsLigne ? reves.length : total,
+    // Hors ligne : le compteur compte les mots de cet appareil, le registre vérifie ces mêmes mots
+    copies: horsLigne ? locaux.map((m) => versCopie(m, "appareil", Date.parse(m.date) || 0)) : copies,
     horsLigne,
     arrivee,
     partager,

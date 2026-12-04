@@ -13,8 +13,9 @@ import { Mascotte, signalerMascotte } from "@/features/mascotte";
 import { FUTUR } from "@/lib/oeuvres";
 import { rangPour } from "@/lib/rang";
 import { useMusee } from "@/store";
-import { LivreOr } from "./components/LivreOr";
+import { ID_VERIFIER, LivreOr } from "./components/LivreOr";
 import { LumieresDorees } from "./components/LumieresDorees";
+import { Registre } from "./components/Registre";
 import { classesPolices } from "./lib/polices";
 import type { NouveauMot } from "@/lib/livreStockage";
 import { useSouvenirsSauves } from "./lib/useHydrate";
@@ -77,6 +78,8 @@ export function MurDesReves() {
   const [etoileEnAttente, setEtoileEnAttente] = useState(false);
   const [envol, setEnvol] = useState<Envol>(null);
   const [fini, setFini] = useState(false);
+  // Défi Data Detective : le registre du gardien (lecture seule du livre)
+  const [registreOuvert, setRegistreOuvert] = useState(false);
 
   const score = `${nombre}/${total} souvenirs sauvés${nombre > 0 ? " · merci !" : ""}`;
 
@@ -105,6 +108,12 @@ export function MurDesReves() {
         signalerMascotte("livreHorsLigne", {}, { annoncer: false });
       }
     });
+  };
+
+  // Radix ne rend pas toujours le focus (pas de Dialog.Trigger) : on le rend au lien « Vérifier ce chiffre »
+  const changerRegistre = (ouvert: boolean) => {
+    setRegistreOuvert(ouvert);
+    if (!ouvert) setTimeout(() => document.getElementById(ID_VERIFIER)?.focus(), 50);
   };
 
   const finEnvol = () => {
@@ -164,6 +173,14 @@ export function MurDesReves() {
             onPartager={partager}
             onSigne={surSigne}
             onEnvol={surEnvol}
+            onVerifier={() => setRegistreOuvert(true)}
+          />
+          <Registre
+            ouvert={registreOuvert}
+            onChange={changerRegistre}
+            total={livre.total}
+            copies={livre.copies}
+            horsLigne={livre.horsLigne}
           />
         </div>
 
