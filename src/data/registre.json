@@ -165,5 +165,29 @@
         "source": "chargement"
       }
     ]
+  },
+  "decision": {
+    "titre": "La décision du gardien",
+    "consigne": "Ce doublon n'est pas sûr : à vous de trancher, en disant pourquoi.",
+    "motif": "Motif de la décision",
+    "aideMotif": "Au moins 3 caractères.",
+    "erreurMotif": "Écrivez un motif d'au moins 3 caractères avant de décider.",
+    "accepter": "Accepter la correction",
+    "laisser": "Laisser à vérifier",
+    "choix": {
+      "acceptee": "correction acceptée",
+      "a-verifier": "laissé à vérifier"
+    },
+    "enregistree": "Décision enregistrée : {choix}, résultat corrigé {avant} → {apres}.",
+    "actuelle": "Décision actuelle : {choix}."
+  },
+  "historique": {
+    "titre": "Décisions du gardien",
+    "vide": "Aucune décision pour l'instant.",
+    "resultat": "Résultat corrigé {avant} → {apres}",
+    "motif": "Motif : « {motif} »",
+    "mention": "Scénario de démonstration",
+    "reinitialiser": "Réinitialiser la démonstration",
+    "reinitialisee": "Démonstration réinitialisée. Le vrai livre n'a pas changé."
   }
 }
