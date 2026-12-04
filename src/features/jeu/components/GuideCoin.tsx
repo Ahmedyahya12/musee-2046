@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { Mascotte } from "@/features/mascotte";
-import { ANNEE_FIN, ANNEE_PORTE } from "@/lib/constantes";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Mascotte, type Chemin } from "@/features/mascotte";
+import { ANNEE_FIN, ANNEE_PORTE, ROUTES } from "@/lib/constantes";
 import { FUTUR, OEUVRES } from "@/lib/oeuvres";
 import { SALLES } from "@/lib/salles";
 import type { Salle } from "@/lib/types";
@@ -72,6 +72,54 @@ function situation(s: EtatMusee, apresFelicitations = false): string {
   return "Par ici, ¤ ! La route continue →";
 }
 
+/** Moins d'un demi-an d'écart : la prochaine étape est « ici même » */
+const ICI = 0.5;
+
+/** La plus proche devant, sinon la plus proche derrière (liste triée par années) */
+const plusProche = <T extends { annee: number }>(liste: T[], annee: number) =>
+  liste.find((o) => o.annee >= annee - ICI) ?? liste.at(-1);
+
+/**
+ * Défi mascotte, « Me montrer le chemin » : prochaine étape de la mission, en valeur simple
+ * (« type|id|année|sens ») pour ne re-rendre que si elle change :
+ * 1. le prochain stand non visité de la salle choisie ; 2. sinon la Porte de 2026 ;
+ * 3. sinon le prochain souvenir gris ; 4. sinon le livre d'or ; mission finie : rien.
+ */
+function prochaineEtape(s: EtatMusee): string {
+  if (!s.missionCommencee) return "";
+  const sens = (annee: number) =>
+    Math.abs(annee - s.annee) < ICI ? "ici" : annee > s.annee ? "avant" : "arriere";
+  if (s.pavillon !== "libre") {
+    const salle = s.pavillon;
+    const oeuvre = plusProche(
+      OEUVRES.filter((o) => o.salle === salle && !s.standsVisites.includes(o.id)),
+      s.annee,
+    );
+    if (oeuvre) return `oeuvre|${oeuvre.id}|${oeuvre.annee}|${sens(oeuvre.annee)}`;
+  }
+  if (s.anneeMaxMission < ANNEE_PORTE) return `porte||${ANNEE_PORTE}|${sens(ANNEE_PORTE)}`;
+  const souvenir = plusProche(
+    FUTUR.filter((o) => !s.souvenirsSauves.includes(o.id)),
+    s.annee,
+  );
+  if (souvenir) return `souvenir|${souvenir.id}|${souvenir.annee}|${sens(souvenir.annee)}`;
+  return s.livreSigne ? "" : "livre";
+}
+
+/** Valeur simple → chemin de la mascotte (la caméra va à l'œuvre visée, ou à l'année de la Porte) */
+function versChemin(valeur: string): Chemin | null {
+  if (!valeur) return null;
+  if (valeur === "livre") return { type: "livre", href: ROUTES.reves };
+  const [type, id, annee, sens] = valeur.split("|");
+  const etat = useMusee.getState();
+  return {
+    type: type as "oeuvre" | "porte" | "souvenir",
+    annee: Number(annee),
+    sens: sens as "avant" | "arriere" | "ici",
+    aller: () => (id ? etat.viser(id) : etat.viserAnnee(Number(annee))),
+  };
+}
+
 /**
  * J3 : le guide en coin (bas à gauche, au-dessus de la barre) : portrait (72 px, 48 px sur mobile)
  * et bulle courte selon la situation, jamais coupée. Défi mascotte : affiché par features/mascotte
@@ -89,6 +137,8 @@ export function GuideCoin() {
   const voulu = aMontrer ? avecFelicitations : conseilsNormaux;
   const [affiche, setAffiche] = useState(voulu);
   const dernierChangement = useRef(0);
+  const etape = useMusee(prochaineEtape);
+  const chemin = useMemo(() => versChemin(etape), [etape]);
 
   // Les 6 s comptent à partir du moment où les félicitations sont réellement affichées
   useEffect(() => {
@@ -127,6 +177,7 @@ export function GuideCoin() {
     <Mascotte
       disposition="coin"
       contexte="musee"
+      chemin={chemin}
       classeBulle="jeu-bulle"
       message={
         court === long ? (

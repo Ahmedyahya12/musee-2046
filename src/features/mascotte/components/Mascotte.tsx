@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState, type ReactNode } from "react";
-import { PortraitGuide } from "@/components/ui";
+import { IconeFleche, PortraitGuide } from "@/components/ui";
 import { useMusee } from "@/store";
+import { texteChemin, type Chemin } from "../lib/chemin";
 import { nomMascotte, useMascotte } from "../lib/guide";
-import { effacerMessage, phrase, useParole } from "../lib/parole";
+import { effacerMessage, phrase, signaler, useParole } from "../lib/parole";
 import { changerReglages, useReglagesMascotte } from "../lib/reglages";
 import { useSituationsMusee } from "../lib/situations";
 import { avecNom, INTERFACE as T } from "../lib/textes";
@@ -66,8 +68,8 @@ type Props = {
   contexte: Contexte;
   /** Musée : le conseil permanent de la bulle (sinon : le message d'arrivée de la page) */
   message?: ReactNode;
-  /** Musée : la prochaine étape en mots (allers-retours) */
-  prochaine?: () => string | null;
+  /** Musée : la prochaine étape de la mission (« Me montrer le chemin ») */
+  chemin?: Chemin | null;
   /** /reves : le message d'arrivée est masqué sur un écran bas (la place va au livre) */
   fondMasqueSiBas?: boolean;
   /** Bouton(s) d'aide propres à la page (ex. « Me montrer le chemin » dans le musée) */
@@ -88,7 +90,7 @@ export function Mascotte({
   disposition,
   contexte,
   message,
-  prochaine = () => null,
+  chemin = null,
   fondMasqueSiBas = false,
   aide,
   classeBulle = "",
@@ -175,19 +177,69 @@ export function Mascotte({
     </>
   ) : null;
 
+  const texteDuChemin = chemin ? texteChemin(chemin) : null;
+  // « Me montrer le chemin » : la caméra va à la prochaine étape, la bulle la dit (flèche ET texte)
+  const classeChemin =
+    "rounded-bouton border-encre group flex min-h-11 w-full items-center gap-2 border-[1.5px] bg-white px-2 py-1 text-left text-sm font-semibold no-underline";
+  const contenuChemin = chemin ? (
+    <>
+      {chemin.type === "livre" || chemin.sens === "ici" ? null : (
+        <IconeFleche direction={chemin.sens === "avant" ? "droite" : "gauche"} taille={20} />
+      )}
+      <span className="flex min-w-0 flex-col">
+        <span>{chemin.type === "livre" ? T.ouvrirLivre : T.montrerChemin}</span>
+        <span className="text-encre-moyenne text-xs font-normal">{texteDuChemin}</span>
+      </span>
+    </>
+  ) : null;
+  const direAide = () => {
+    if (texteDuChemin) signaler("aide", { chemin: texteDuChemin });
+  };
+  const boutonChemin = !chemin ? null : chemin.type === "livre" ? (
+    <Link href={chemin.href} onClick={direAide} className={classeChemin}>
+      {contenuChemin}
+    </Link>
+  ) : (
+    <button
+      type="button"
+      onClick={() => {
+        chemin.aller();
+        direAide();
+      }}
+      className={classeChemin}
+    >
+      {contenuChemin}
+    </button>
+  );
+  const aides =
+    boutonChemin || aide ? (
+      <>
+        {boutonChemin}
+        {aide}
+      </>
+    ) : null;
+
   const bulle =
-    bulleVisible && !bravo && (texte || aide) ? (
+    bulleVisible && !bravo && (texte || aides) ? (
       <div
         className={`mascotte-bulle ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 border px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
       >
-        {texte ? <p aria-live="polite">{texte}</p> : null}
-        {aide}
+        {/* Mobile, dans le musée : le conseil permanent laisse la place au bouton du chemin (qui le dit) */}
+        {texte ? (
+          <p
+            aria-live="polite"
+            className={fondSeul && boutonChemin && disposition === "coin" ? "max-sm:hidden" : ""}
+          >
+            {texte}
+          </p>
+        ) : null}
+        {aides}
       </div>
     ) : null;
 
   const reglages = <ReglagesMascotte ouvert={reglagesOuverts} onChange={setReglagesOuverts} nom={nom} />;
 
-  const suivi = contexte === "musee" ? <SuiviMusee prochaine={prochaine} /> : null;
+  const suivi = contexte === "musee" ? <SuiviMusee prochaine={() => texteDuChemin} /> : null;
 
   if (disposition === "coin") {
     return (

@@ -29,7 +29,16 @@
     "muetActif": "{nom} est muet : cliquez sur son portrait pour le réactiver.",
     "reduiteActive": "{nom} est réduit : cliquez sur son portrait pour le réafficher.",
     "voixAudioguide": "Sa voix ne s'entend que si l'audioguide est activé, après la phrase en cours.",
-    "prochaineParDefaut": "ouvrir la Mission pour voir la prochaine étape"
+    "prochaineParDefaut": "ouvrir la Mission pour voir la prochaine étape",
+    "montrerChemin": "Me montrer le chemin",
+    "cheminOeuvre": "Prochaine œuvre : {annee}, {ou}",
+    "cheminPorte": "Porte de {annee} : {ou}",
+    "cheminSouvenir": "Souvenir gris : {annee}, {ou}",
+    "cheminLivre": "Le livre d'or vous attend en 2046",
+    "ouvrirLivre": "Ouvrir le livre d'or",
+    "devant": "devant vous",
+    "derriere": "derrière vous",
+    "ici": "ici même"
   },
   "guides": {
     "mariem": {
@@ -60,7 +69,8 @@
       ],
       "livreHorsLigne": [
         "Le livre en ligne ne répond pas : votre mot reste sur cet appareil. Rien n'est perdu."
-      ]
+      ],
+      "aide": ["Par ici ! {chemin}.", "Je vous ouvre la voie. {chemin}."]
     },
     "cheikh": {
       "arriveeMission": [
@@ -92,7 +102,8 @@
       "livreVide": ["La page est encore blanche, mon enfant. Écris d'abord ton idée, puis signe."],
       "livreCourt": ["C'est un bon début, mon enfant, mais il manque {manque}."],
       "livreRefuse": ["Mon enfant, ces mots-là blessent. Dis-le avec douceur, et le livre l'accueillera."],
-      "livreHorsLigne": ["Le livre lointain ne répond pas, mon enfant. Ton mot reste ici, en sécurité."]
+      "livreHorsLigne": ["Le livre lointain ne répond pas, mon enfant. Ton mot reste ici, en sécurité."],
+      "aide": ["Suis-moi, mon enfant. {chemin}.", "Écoute ton grand-père. {chemin}."]
     },
     "nour": {
       "arriveeMission": ["Bip ! C'est parti ! Suis ma bulle !", "Mission lancée ! On y va ?"],
@@ -106,7 +117,8 @@
       "livreVide": ["La page est vide ! Écris un mot."],
       "livreCourt": ["Encore {manque} !"],
       "livreRefuse": ["Oups ! Mot pas gentil. Essaie autrement !"],
-      "livreHorsLigne": ["Pas de réseau ! Ton mot reste ici. Bip !"]
+      "livreHorsLigne": ["Pas de réseau ! Ton mot reste ici. Bip !"],
+      "aide": ["Hop ! {chemin} !", "Suis la lumière ! {chemin} !"]
     }
   }
 }

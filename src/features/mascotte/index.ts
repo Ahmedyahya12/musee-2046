@@ -3,3 +3,4 @@
 import "./mascotte.css";
 
 export { Mascotte } from "./components/Mascotte";
+export type { Chemin } from "./lib/chemin";
