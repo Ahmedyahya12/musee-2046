@@ -271,7 +271,9 @@ Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md). La version 2 n'a **
 - **Compteur** : le nombre de voyageurs qui ont signé le livre de 2046.
 - **Bureau du conservateur** (`/admin`) : statistiques (signatures par jour, guides préférés, missions accomplies, score moyen) et modération (masquer, afficher, supprimer).
 
-**Accès au Bureau du conservateur :** [`/admin`](https://musee-2046-eight.vercel.app/admin/). La page est protégée par Supabase Auth et les inscriptions sont fermées. Aucun identifiant n'est publié dans ce dépôt : un accès de démonstration est communiqué au jury dans le rendu privé de la Nuit de l'Info.
+**Accès au Bureau du conservateur :** [`/admin`](https://musee-2046-eight.vercel.app/admin/). La page est protégée par Supabase Auth et les inscriptions sont fermées.
+
+**Accès pour le jury (statistiques et modération) :** e-mail `ahmed3yahya3@gmail.com` · mot de passe `A897527A` (accès temporaire, désactivé après la Nuit de l'Info).
 
 ### Sécurité
 
