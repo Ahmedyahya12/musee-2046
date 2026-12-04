@@ -2,8 +2,11 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { PortraitGuide } from "@/components/ui";
+import { useMusee } from "@/store";
 import { nomMascotte, useMascotte } from "../lib/guide";
+import { effacerMessage, phrase, useParole } from "../lib/parole";
 import { changerReglages, useReglagesMascotte } from "../lib/reglages";
+import { useSituationsMusee } from "../lib/situations";
 import { avecNom, INTERFACE as T } from "../lib/textes";
 import { ReglagesMascotte } from "./ReglagesMascotte";
 
@@ -46,11 +49,27 @@ function IconeTaire() {
 
 export type Disposition = "coin" | "ligne";
 
+/** Page où vit la mascotte : ses situations et son message d'arrivée en dépendent */
+export type Contexte = "musee" | "reves" | "simple";
+
+const FOND: Record<Exclude<Contexte, "musee">, string> = { reves: "arriveeReves", simple: "arriveeSimple" };
+
+/** Situations du musée (monté seulement dans le musée : les hooks ne sont jamais conditionnels) */
+function SuiviMusee({ prochaine }: { prochaine: () => string | null }) {
+  useSituationsMusee(prochaine);
+  return null;
+}
+
 type Props = {
   /** coin : musée (portrait sous la bulle, colonne étroite) ; ligne : /simple, /reves (dans la page) */
   disposition: Disposition;
-  /** Texte de la bulle */
+  contexte: Contexte;
+  /** Musée : le conseil permanent de la bulle (sinon : le message d'arrivée de la page) */
   message?: ReactNode;
+  /** Musée : la prochaine étape en mots (allers-retours) */
+  prochaine?: () => string | null;
+  /** /reves : le message d'arrivée est masqué sur un écran bas (la place va au livre) */
+  fondMasqueSiBas?: boolean;
   /** Bouton(s) d'aide propres à la page (ex. « Me montrer le chemin » dans le musée) */
   aide?: ReactNode;
   /** Classe en plus sur la bulle (musée : jeu-bulle, mesurée par la galerie) */
@@ -65,18 +84,35 @@ const classeIcone =
  * son portrait et sa bulle. Le portrait est un bouton : réglages (Dialog), ou réactivation si la
  * mascotte est réduite ou muette. « Réduire » et « Faire taire » sont à côté du portrait.
  */
-export function Mascotte({ disposition, message, aide, classeBulle = "" }: Props) {
+export function Mascotte({
+  disposition,
+  contexte,
+  message,
+  prochaine = () => null,
+  fondMasqueSiBas = false,
+  aide,
+  classeBulle = "",
+}: Props) {
   const id = useMascotte();
-  const { reduite, muette } = useReglagesMascotte();
+  const { reduite, muette, niveau } = useReglagesMascotte();
+  const parole = useParole();
+  // Un seul message à la fois : pendant un « Bravo » de la mission, la bulle s'efface (le portrait rebondit)
+  const bravo = useMusee((s) => (contexte === "musee" ? (s.bravo?.n ?? 0) : 0));
   const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const portrait = useRef<HTMLButtonElement>(null);
 
   if (!id) return null;
   const nom = nomMascotte(id);
   const bulleVisible = !reduite && !muette;
+  // Message du moment, sinon le fond : conseil du musée, ou arrivée sur la page (pas en Discrète)
+  const fond =
+    niveau === "discrete" ? null : contexte === "musee" ? message : phrase(id, FOND[contexte], {}, 0);
+  const texte = parole ? parole.texte : fond;
+  const fondSeul = !parole;
 
   // Réduire / Faire taire : les boutons disparaissent, le focus va au portrait (toujours là)
   const appliquer = (partiel: Parameters<typeof changerReglages>[0]) => {
+    if (partiel.muette) effacerMessage();
     changerReglages(partiel);
     requestAnimationFrame(() => portrait.current?.focus());
   };
@@ -98,7 +134,10 @@ export function Mascotte({ disposition, message, aide, classeBulle = "" }: Props
       data-muette={muette ? "oui" : undefined}
       className={`mascotte-portrait pointer-events-auto relative flex-none rounded-full ${disposition === "coin" ? "size-12 sm:size-[72px]" : "size-14"}`}
     >
-      <PortraitGuide guide={id} className="size-full" />
+      {/* Rebond quand il parle (nouvelle phrase, Bravo) : la clé relance l'animation CSS */}
+      <span key={`${parole?.n ?? 0}-${bravo}`} className="mascotte-rebond block size-full">
+        <PortraitGuide guide={id} className="size-full" />
+      </span>
       {muette ? (
         <span className="bg-encre text-sable-clair absolute -right-1 -bottom-1 flex size-6 items-center justify-center rounded-full">
           <IconeTaire />
@@ -137,20 +176,23 @@ export function Mascotte({ disposition, message, aide, classeBulle = "" }: Props
   ) : null;
 
   const bulle =
-    bulleVisible && (message || aide) ? (
+    bulleVisible && !bravo && (texte || aide) ? (
       <div
-        className={`mascotte-bulle bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 border px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
+        className={`mascotte-bulle ${fondSeul && fondMasqueSiBas ? "[@media(max-height:799.98px)]:hidden" : ""} bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto flex flex-col gap-1.5 border px-2.5 py-1.5 text-sm leading-snug font-medium ${classeBulle}`}
       >
-        {message ? <p aria-live="polite">{message}</p> : null}
+        {texte ? <p aria-live="polite">{texte}</p> : null}
         {aide}
       </div>
     ) : null;
 
   const reglages = <ReglagesMascotte ouvert={reglagesOuverts} onChange={setReglagesOuverts} nom={nom} />;
 
+  const suivi = contexte === "musee" ? <SuiviMusee prochaine={prochaine} /> : null;
+
   if (disposition === "coin") {
     return (
       <div className="flex max-w-44 flex-col items-start gap-1.5 sm:max-w-72">
+        {suivi}
         {bulle}
         <div className="flex items-end sm:gap-1">
           {boutonPortrait}
@@ -163,6 +205,7 @@ export function Mascotte({ disposition, message, aide, classeBulle = "" }: Props
 
   return (
     <div className="flex items-start gap-3">
+      {suivi}
       {boutonPortrait}
       {bulleVisible ? (
         <div className="flex min-w-0 flex-1 flex-col items-start gap-2">

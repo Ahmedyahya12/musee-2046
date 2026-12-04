@@ -4,7 +4,42 @@
  */
 
 /* Muette : portrait atténué (le badge « bulle barrée » le dit aussi, pas seulement la couleur) */
-.mascotte-portrait[data-muette="oui"] > span:first-child {
+.mascotte-portrait[data-muette="oui"] .mascotte-rebond {
   filter: grayscale(0.7);
   opacity: 0.75;
+}
+
+/* ─── Micro-interactions (jamais en mouvement réduit) ─────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Au repos : il « respire » doucement */
+  .mascotte-portrait:not([data-muette="oui"]) {
+    animation: mascotte-respire 5s ease-in-out infinite;
+  }
+  /* Quand il parle (nouvelle phrase, Bravo) : un léger rebond */
+  .mascotte-rebond {
+    animation: mascotte-rebond 0.6s cubic-bezier(0.3, 0.7, 0.3, 1.4);
+  }
+}
+@keyframes mascotte-respire {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.04;
+  }
+}
+@keyframes mascotte-rebond {
+  0% {
+    translate: 0 0;
+  }
+  35% {
+    translate: 0 -8px;
+  }
+  65% {
+    translate: 0 1px;
+  }
+  100% {
+    translate: 0 0;
+  }
 }

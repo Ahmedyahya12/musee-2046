@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { EnteteAube } from "@/components/decor/EnteteAube";
 import { BarreLecture, IconeSalle } from "@/components/ui";
 import { useLecture } from "@/lib/audio/useLecture";
+import { Mascotte } from "@/features/mascotte";
 import { ROUTES } from "@/lib/constantes";
 import { OEUVRES, SALLES } from "@/lib/oeuvres";
 import type { Salle } from "@/lib/types";
@@ -129,6 +130,9 @@ export function ModeSimple() {
           <BarreReglages />
           {disponible && <LecteurVisite lecteur={lecteur} />}
         </div>
+
+        {/* Défi mascotte : le guide choisi (Nour en visite libre), dans la page, jamais par-dessus les cartes */}
+        <Mascotte disposition="ligne" contexte="simple" />
 
         <main id="contenu" className="flex flex-col gap-7">
           <h1 className="font-titre text-3xl font-semibold sm:text-4xl">Khaïma 2046, le musée du futur</h1>

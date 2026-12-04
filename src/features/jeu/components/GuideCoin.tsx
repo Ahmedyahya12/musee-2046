@@ -126,6 +126,7 @@ export function GuideCoin() {
   return (
     <Mascotte
       disposition="coin"
+      contexte="musee"
       classeBulle="jeu-bulle"
       message={
         court === long ? (

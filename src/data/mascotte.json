@@ -26,9 +26,87 @@
     },
     "insistant": "Mode insistant (pour rire)",
     "aideInsistant": "Volontairement envahissant, pour comparer avec le réglage sobre. Il se désactive en un clic et ne revient jamais tout seul.",
-    "actions": "Afficher",
     "muetActif": "{nom} est muet : cliquez sur son portrait pour le réactiver.",
     "reduiteActive": "{nom} est réduit : cliquez sur son portrait pour le réafficher.",
-    "voixAudioguide": "Sa voix ne s'entend que si l'audioguide est activé, après la phrase en cours."
+    "voixAudioguide": "Sa voix ne s'entend que si l'audioguide est activé, après la phrase en cours.",
+    "prochaineParDefaut": "ouvrir la Mission pour voir la prochaine étape"
+  },
+  "guides": {
+    "mariem": {
+      "arriveeMission": [
+        "C'est parti ! Je vous guide jusqu'en 2046 : suivez les conseils de ma bulle.",
+        "La mission commence. En 2046, on apprend en marchant : allons-y !"
+      ],
+      "arriveeReves": "Le livre d'or de 2046 vous attend : une idée pour l'avenir, en 5 caractères au moins.",
+      "arriveeSimple": "Mode simple : toutes les œuvres en texte. « Écouter toute la visite » les lit dans l'ordre des années.",
+      "objectif": [
+        "Excellent ! En 2046, on raconte encore ce genre d'exploit.",
+        "Objectif rempli : mes souvenirs reprennent des couleurs !"
+      ],
+      "souvenir": ["Ce souvenir me revient, merci !", "Un souvenir de plus : 2046 se dessine à nouveau."],
+      "inactivite": [
+        "Vous hésitez ? Je peux vous montrer le chemin vers le prochain objectif.",
+        "Besoin d'un coup de main ? « Me montrer le chemin » et j'ouvre la voie."
+      ],
+      "tourneEnRond": [
+        "Nous repassons au même endroit. Prochaine étape : {prochaine}.",
+        "On fait des allers-retours ! Je vous propose : {prochaine}."
+      ],
+      "stand": ["Bien vu ! Cette œuvre compte pour la mission.", "Encore une œuvre : on avance vers 2046."],
+      "livreVide": ["Le livre attend vos mots : écrivez une idée, puis signez."],
+      "livreCourt": ["Presque ! Il manque {manque} pour pouvoir signer."],
+      "livreRefuse": [
+        "Ce mot ne passe pas le filtre de bienveillance. Reformulez avec des mots doux, et ce sera parfait."
+      ],
+      "livreHorsLigne": [
+        "Le livre en ligne ne répond pas : votre mot reste sur cet appareil. Rien n'est perdu."
+      ]
+    },
+    "cheikh": {
+      "arriveeMission": [
+        "Allons-y, mon enfant. Je marche à tes côtés, ma bulle te dira où poser tes pas.",
+        "La route commence ici, mon enfant. Prends ton temps : le désert récompense les patients."
+      ],
+      "arriveeReves": "Le livre d'or attend ta parole, mon enfant. Écris une idée pour demain, cinq lettres au moins.",
+      "arriveeSimple": "Ici, mon enfant, tout est écrit en grand. Le bouton « Écouter toute la visite » te racontera chaque œuvre.",
+      "objectif": [
+        "Bien, mon enfant. Ton grand-père est fier de toi.",
+        "Voilà une étape franchie. Les anciens en parleront au coin du feu."
+      ],
+      "souvenir": [
+        "Un souvenir de Mariem sauvé du sable. Merci, mon enfant.",
+        "Ce souvenir brille de nouveau, comme une étoile au-dessus de la khaïma."
+      ],
+      "inactivite": [
+        "Tu te reposes, mon enfant ? Si tu veux, je te montre le chemin.",
+        "Le vent s'est arrêté, et toi aussi. Demande-moi le chemin quand tu veux."
+      ],
+      "tourneEnRond": [
+        "Mon enfant, nous tournons comme le vent autour d'une dune. Prochaine étape : {prochaine}.",
+        "On a déjà marché ici. Écoute ton grand-père : {prochaine}."
+      ],
+      "stand": [
+        "Encore une histoire de gagnée, mon enfant.",
+        "Retiens bien celle-ci : elle te servira un jour."
+      ],
+      "livreVide": ["La page est encore blanche, mon enfant. Écris d'abord ton idée, puis signe."],
+      "livreCourt": ["C'est un bon début, mon enfant, mais il manque {manque}."],
+      "livreRefuse": ["Mon enfant, ces mots-là blessent. Dis-le avec douceur, et le livre l'accueillera."],
+      "livreHorsLigne": ["Le livre lointain ne répond pas, mon enfant. Ton mot reste ici, en sécurité."]
+    },
+    "nour": {
+      "arriveeMission": ["Bip ! C'est parti ! Suis ma bulle !", "Mission lancée ! On y va ?"],
+      "arriveeReves": "Bip ! Écris ton idée. 5 caractères au moins !",
+      "arriveeSimple": "Bip ! Tout est en texte ici. Essaie « Écouter toute la visite » !",
+      "objectif": ["Bip bip ! Trop fort !", "Objectif réussi ! Youpi !"],
+      "souvenir": ["Souvenir sauvé ! Bip !", "Encore un ! Ça brille !"],
+      "inactivite": ["Tu dors ? Bip ! Je te montre le chemin ?", "Psst ! Besoin d'aide ?"],
+      "tourneEnRond": ["On tourne en rond ! Essaie : {prochaine}.", "Hop, par là : {prochaine} !"],
+      "stand": ["Une œuvre de plus !", "Bip ! Bien vu !"],
+      "livreVide": ["La page est vide ! Écris un mot."],
+      "livreCourt": ["Encore {manque} !"],
+      "livreRefuse": ["Oups ! Mot pas gentil. Essaie autrement !"],
+      "livreHorsLigne": ["Pas de réseau ! Ton mot reste ici. Bip !"]
+    }
   }
 }
