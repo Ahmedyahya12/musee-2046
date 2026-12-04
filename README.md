@@ -2,17 +2,19 @@
 
 # Khaïma 2046 — le musée du futur
 
-**Un musée des réussites humaines de 2006 à 2046, pensé comme une khaïma du désert : on y entre avec un billet, on y marche dans le temps, on y sauve des souvenirs qui s'effacent, et on y laisse un mot pour l'avenir.**
+**Un musée des réussites humaines de 2006 à 2046, pensé comme une khaïma du désert : on y entre avec un billet, on y marche dans le temps avec un guide, on y sauve des souvenirs qui s'effacent, et on y laisse un mot pour l'avenir.**
 
-### Bande-annonce : le projet en 56 secondes
+### Bande-annonce : le projet en 47 secondes
 
-[![Regarder la bande-annonce de Khaïma 2046 sur YouTube](https://img.youtube.com/vi/D5BWiWJ1ntU/maxresdefault.jpg)](https://www.youtube.com/watch?v=D5BWiWJ1ntU)
+[![Regarder la bande-annonce de Khaïma 2046 sur YouTube](https://img.youtube.com/vi/6SL1KhqpsaY/maxresdefault.jpg)](https://www.youtube.com/watch?v=6SL1KhqpsaY)
 
-**[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
+**[Regarder la bande-annonce sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY)** : l'histoire, le parcours du visiteur et comment jouer, en voix off et sous-titrée en français.
 
-[Site en ligne](https://musee-2046-brown.vercel.app) · [Bande-annonce (YouTube)](https://www.youtube.com/watch?v=D5BWiWJ1ntU) · [Mode simple (accessible)](https://musee-2046-brown.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Documentation backend](docs/BACKEND.md)
+[Site en ligne](https://musee-2046-eight.vercel.app) · [Mode simple (accessible)](https://musee-2046-eight.vercel.app/simple/) · [Rapport du projet (PDF)](docs/rapport/rapport-khaima-2046.pdf) · [Défi mascotte (CESI Arras)](docs/DEFI-MASCOTTE.md) · [Documentation backend](docs/BACKEND.md)
 
-`Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Supabase` · `Vercel`
+`Next.js 16` · `TypeScript` · `Tailwind CSS v4` · `Zustand` · `React Three Fiber` · `Web Speech API` · `Supabase` · `Vercel`
+
+**Version 2** · 15 œuvres · 6 salles · audioguide · mascotte-guide
 
 </div>
 
@@ -21,61 +23,83 @@
 ## Sommaire
 
 1. [Le projet en une minute](#1-le-projet-en-une-minute)
-2. [Réponse au sujet](#2-réponse-au-sujet)
-3. [Parcours du visiteur](#3-parcours-du-visiteur)
-4. [Architecture technique](#4-architecture-technique)
-5. [Choix techniques et compromis](#5-choix-techniques-et-compromis)
-6. [Backend : le musée vivant](#6-backend--le-musée-vivant)
-7. [Qualité : performance, accessibilité, mobile, SEO](#7-qualité--performance-accessibilité-mobile-seo)
-8. [Outils de mesure utilisés](#8-outils-de-mesure-utilisés)
-9. [Contenu et sources](#9-contenu-et-sources)
-10. [Lancer le projet](#10-lancer-le-projet)
-11. [Limites connues et pistes](#11-limites-connues-et-pistes)
-12. [Équipe et licence](#12-équipe-et-licence)
+2. [Nouveautés de la version 2](#2-nouveautés-de-la-version-2)
+3. [Réponse au sujet](#3-réponse-au-sujet)
+4. [Parcours du visiteur](#4-parcours-du-visiteur)
+5. [Architecture technique](#5-architecture-technique)
+6. [Choix techniques et compromis](#6-choix-techniques-et-compromis)
+7. [Backend : le musée vivant](#7-backend--le-musée-vivant)
+8. [Qualité : performance, accessibilité, mobile, SEO](#8-qualité--performance-accessibilité-mobile-seo)
+9. [Outils de mesure utilisés](#9-outils-de-mesure-utilisés)
+10. [Contenu et sources](#10-contenu-et-sources)
+11. [Défi secondaire : la mascotte d'interface](#11-défi-secondaire--la-mascotte-dinterface)
+12. [Lancer le projet](#12-lancer-le-projet)
+13. [Limites connues et pistes](#13-limites-connues-et-pistes)
+14. [Équipe, méthode et licence](#14-équipe-méthode-et-licence)
 
 ---
 
 ## 1. Le projet en une minute
 
-En 2046, Mariem, ingénieure de Nouakchott, est revenue avec des souvenirs du futur. Ils s'effacent. Le visiteur entre dans la **Khaïma 2046**, prend son billet, choisit un guide et parcourt un chemin de sable qui va de **2006** (le passé, réel et sourcé) à **2046** (le futur, imaginé). En chemin, il découvre douze œuvres réparties en cinq salles, franchit la Porte de 2026, sauve les cinq souvenirs du futur, puis signe le livre d'or : son idée pour 2046 rejoint celles des autres visiteurs, en direct.
+En 2046, Mariem, ingénieure de Nouakchott, est revenue avec des souvenirs du futur. Ils s'effacent. Le visiteur entre dans la **Khaïma 2046**, prend son billet, choisit un guide et parcourt un chemin de sable qui va de **2006** (le passé, réel et sourcé) à **2046** (le futur, imaginé). En chemin, il découvre **quinze œuvres réparties en six salles**, franchit la Porte de 2026, sauve les cinq souvenirs du futur, puis signe le livre d'or : son idée pour 2046 rejoint celles des autres visiteurs, en direct. Un **audioguide** peut raconter toute la visite, et le guide choisi l'accompagne comme une **mascotte** qui aide sans jamais s'imposer.
 
-| Ce que le visiteur fait                         | Ce que le projet démontre                                |
-| ----------------------------------------------- | -------------------------------------------------------- |
-| Prend un billet et choisit un guide             | Une expérience personnalisée sans compte ni mot de passe |
-| Marche dans un musée en 3D                      | Une scène WebGL légère, chargée à la demande             |
-| Accomplit une mission (objectifs, score, temps) | De la gamification sans pression ni pénalité             |
-| Bascule en mode simple                          | Une version 100 % accessible, sans 3D ni animation       |
-| Signe le livre d'or                             | Un backend sécurisé, en temps réel, avec modération      |
-
----
-
-## 2. Réponse au sujet
-
-Le sujet 2026 demande un **musée des réussites de l'humanité entre 2006 et 2046**, avec des visites guidées et des salles thématiques, des souvenirs du futur qui s'effacent, un musée **ouvert à toutes et tous** et l'envie de **construire l'avenir**.
-
-| Exigence du sujet                     | Réponse dans Khaïma 2046                                                                              |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Réussites de 2006 à 2046              | 12 œuvres : 7 du passé (réelles, datées, sourcées) et 5 du futur (imaginées, signalées comme telles)  |
-| Visites guidées                       | 3 guides au choix (Mariem, Cheikh Ahmed, Nour), visite guidée et bulle de conseils pendant la mission |
-| Salles thématiques                    | 5 salles : IA & Numérique, Santé, Environnement, Espace, Éducation & Société                          |
-| « Vos souvenirs du futur s'effacent » | Les stands du futur sont gris et effacés : le visiteur doit les sauver un par un                      |
-| « Le temps presse »                   | Un temps de mission affiché, sans pénalité (masquable)                                                |
-| Ouvert à toutes et tous               | Mode simple, navigation clavier, lecteur d'écran, lecture vocale, mouvement réduit                    |
-| Donner envie de construire l'avenir   | Le livre d'or : « Qu'inventerez-vous avant 2046 ? », partagé en direct entre visiteurs                |
-| « Faites-nous rêver »                 | Identité saharienne (khaïma, aube, dunes), billet en 3D, mission, ciel d'étoiles                      |
+| Ce que le visiteur fait                         | Ce que le projet démontre                                    |
+| ----------------------------------------------- | ------------------------------------------------------------ |
+| Prend un billet et choisit un guide             | Une expérience personnalisée sans compte ni mot de passe     |
+| Choisit sa salle et marche dans un musée en 3D  | Une scène WebGL légère, chargée à la demande                 |
+| Accomplit une mission (objectifs, score, temps) | De la gamification sans pression ni pénalité                 |
+| Active l'audioguide                             | Une visite entièrement racontée, avec description des images |
+| Règle ou fait taire son guide                   | Une mascotte d'interface utile, contextuelle et contrôlable  |
+| Bascule en mode simple                          | Une version 100 % accessible, sans 3D ni animation           |
+| Signe le livre d'or                             | Un backend sécurisé, en temps réel, avec modération          |
 
 ---
 
-## 3. Parcours du visiteur
+## 2. Nouveautés de la version 2
+
+La version 1 était complète et en ligne. La version 2 a été développée pendant la Nuit de l'Info, en six étapes, chacune sur sa propre branche Git, testée puis fusionnée : la version 1 n'a jamais été cassée (tag `v1.0.0`).
+
+| Étape | Nouveauté                                    | Ce qui change pour le visiteur                                                                                                                                                                                             |
+| ----- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | **Expérience de la mission, mobile d'abord** | Un seul panneau ouvert à la fois ; sur téléphone, Mission et fiches s'ouvrent en feuille depuis le bas sans cacher le chemin ; message « Bravo ! … Il vous reste N objectifs » ; Porte de 2026 annoncée dans les deux sens |
+| 1     | **Choix de la salle**                        | Le visiteur choisit sa première salle dès l'écran de départ ; les salles affichent trois états distincts (choisie, terminée, à faire) ; un clic amène au prochain stand non visité                                         |
+| 2     | **Salle « Aventures humaines »**             | Trois réussites collectives réelles et sourcées : M-Pesa (2007), Solar Impulse 2 (2016), la première image d'un trou noir (2019)                                                                                           |
+| 3     | **Audioguide du musée**                      | Un clic pour l'activer, puis chaque stand est lu quand on s'arrête devant, avec la description de l'image ; « Vous quittez… » quand on s'éloigne ; Pause, Reprendre, Couper                                                |
+| 3     | **Audioguide du mode simple**                | « Écouter toute la visite » : lecture œuvre par œuvre, Précédent, Suivant, carte en cours mise en évidence, respect du filtre de salle                                                                                     |
+| M     | **Mascotte-guide** (défi CESI Arras)         | Le guide choisi devient un compagnon contextuel : aide en cas d'inactivité ou d'erreur, « Me montrer le chemin », niveaux Discrète / Normale / Bavarde, mode insistant, choix mémorisé                                     |
+| Fix   | **Cohérence visuelle**                       | Les stands du passé restent toujours allumés ; un souvenir du futur est sauvé dès qu'on ouvre sa fiche, par n'importe quel chemin, et la fiche l'indique : « Souvenir sauvé ! »                                            |
+
+---
+
+## 3. Réponse au sujet
+
+Le sujet 2026 demande un **musée des réussites de l'humanité entre 2006 et 2046**, avec des visites guidées, des salles thématiques, des collections insolites, des expositions permanentes ou éphémères, des souvenirs du futur qui s'effacent, un musée **ouvert à toutes et tous** et l'envie de **construire l'avenir**.
+
+| Exigence du sujet                            | Réponse dans Khaïma 2046                                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Réussites de 2006 à 2046                     | 15 œuvres : 10 du passé (réelles, datées, sourcées) et 5 du futur (imaginées, signalées comme telles)                    |
+| Visites guidées                              | 3 guides au choix (Mariem, Cheikh Ahmed, Nour), visite guidée, audioguide complet et mascotte-guide pendant la mission   |
+| Salles thématiques                           | 6 salles : IA & Numérique, Santé, Environnement, Espace, Éducation & Société, Aventures humaines                         |
+| Collections insolites, collectifs passionnés | La salle « Aventures humaines » : argent par SMS au Kenya, avion solaire, 200 chercheurs pour photographier un trou noir |
+| « Vos souvenirs du futur s'effacent »        | Les stands du futur sont gris et effacés : le visiteur doit les sauver un par un                                         |
+| « Le temps presse »                          | Un temps de mission affiché, sans pénalité (masquable)                                                                   |
+| Ouvert à toutes et tous                      | Mode simple, audioguide avec audiodescription, navigation clavier, lecteur d'écran, mouvement réduit                     |
+| Donner envie de construire l'avenir          | Le livre d'or : « Qu'inventerez-vous avant 2046 ? », partagé en direct entre visiteurs                                   |
+| « Faites-nous rêver »                        | Identité saharienne (khaïma, aube, dunes), billet en 3D, mission, ciel d'étoiles                                         |
+
+---
+
+## 4. Parcours du visiteur
 
 ```
-Accueil ──► Guichet (prénom) ──► Billet 3D ──► Choix du guide ──► Mission
+Accueil ──► Guichet (prénom) ──► Billet 3D ──► Choix du guide ──► Mission (choix de la salle)
                                                                     │
          ┌──────────────────────────────────────────────────────────┘
          ▼
    Musée 3D (2006 → 2046)
-   · avatar contrôlable, flèches au sol, enseignes d'année
-   · 5 salles, Porte de 2026, 5 souvenirs à sauver
+   · avatar contrôlable, enseignes d'année, 6 salles
+   · Porte de 2026, 5 souvenirs à sauver
+   · audioguide (un clic) · mascotte-guide (« Me montrer le chemin »)
          │
          ▼
    Livre d'or (/reves) ──► « Mission accomplie » (score, temps, rang)
@@ -84,19 +108,19 @@ Accueil ──► Guichet (prénom) ──► Billet 3D ──► Choix du guide
    Réservé : Bureau du conservateur (/admin)
 ```
 
-| Route          | Rôle                                                                     |
-| -------------- | ------------------------------------------------------------------------ |
-| `/`            | Accueil, guichet et billet d'entrée                                      |
-| `/guide`       | Choix du guide (cartes en 3D)                                            |
-| `/musee`       | Musée 3D et mission                                                      |
-| `/oeuvre/[id]` | Fiche détaillée d'une œuvre (12 pages générées)                          |
-| `/simple`      | Mode simple : toutes les œuvres en texte, gros caractères, lecture audio |
-| `/reves`       | Livre d'or partagé                                                       |
-| `/admin`       | Bureau du conservateur (connexion, statistiques, modération), non indexé |
+| Route          | Rôle                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `/`            | Accueil, guichet et billet d'entrée                                                    |
+| `/guide`       | Choix du guide (cartes en 3D)                                                          |
+| `/musee`       | Musée 3D, mission, audioguide et mascotte                                              |
+| `/oeuvre/[id]` | Fiche détaillée d'une œuvre (15 pages générées)                                        |
+| `/simple`      | Mode simple : toutes les œuvres en texte, gros caractères, « Écouter toute la visite » |
+| `/reves`       | Livre d'or partagé                                                                     |
+| `/admin`       | Bureau du conservateur (connexion, statistiques, modération), non indexé               |
 
 ---
 
-## 4. Architecture technique
+## 5. Architecture technique
 
 ### Vue d'ensemble
 
@@ -105,8 +129,10 @@ Accueil ──► Guichet (prénom) ──► Billet 3D ──► Choix du guide
 │                                                                    │
 │  Next.js 16 (export statique)                                      │
 │  ├─ Pages (App Router)      → HTML pré-rendu, servi par Vercel     │
-│  ├─ Features (React)        → accueil, galerie, scene, jeu, reves… │
+│  ├─ Features (React)        → galerie, scene, jeu, audioguide,     │
+│  │                            mascotte, reves, simple…             │
 │  ├─ Store Zustand persisté  → progression, billet, préférences     │
+│  ├─ Voix (Web Speech API)   → audioguide, lecture, mascotte        │
 │  └─ Scène 3D (R3F)          → chargée uniquement sur /musee        │
 │                                                                    │
 │            │ supabase-js (chargé uniquement sur /reves et /admin)  │
@@ -128,18 +154,20 @@ src/
 ├─ features/             Une fonctionnalité = un dossier, importé via son index.ts
 │  ├─ accueil/           Accueil, guichet, billet
 │  ├─ choix-guide/       Cartes des guides
-│  ├─ galerie/           Barre du temps, menu, cartel
+│  ├─ galerie/           Barre du temps, menu, cartel, navigation entre œuvres
 │  ├─ scene/             Scène 3D : chemin, stands, caméra, enseignes
-│  ├─ jeu/               Mission, objectifs, score, avatar, guide, salles
+│  ├─ jeu/               Mission, objectifs, score, avatar, salles, messages Bravo
+│  ├─ audioguide/        Bouton, lecture automatique, textes de l'audioguide   (V2)
+│  ├─ mascotte/          Compagnon d'interface, situations, réglages            (V2)
 │  ├─ guide/             Visite guidée
 │  ├─ oeuvre/            Fiches d'œuvre et galerie d'images
-│  ├─ simple/            Mode simple accessible
+│  ├─ simple/            Mode simple accessible et lecteur de visite
 │  ├─ reves/             Livre d'or
 │  └─ admin/             Bureau du conservateur
 ├─ components/           Composants partagés (ui/, decor/)
 ├─ store/                Store Zustand découpé en slices
-├─ lib/                  Types, constantes, salles, mission, Supabase, stockage
-├─ data/                 Contenu en JSON (œuvres, guides, textes)
+├─ lib/                  Types, salles, mission, voix, Supabase, stockage
+├─ data/                 Contenu en JSON (œuvres, guides, audioguide, mascotte…)
 └─ styles/tokens.css     Design tokens (couleurs, polices, espacements)
 ```
 
@@ -147,11 +175,11 @@ src/
 
 ---
 
-## 5. Choix techniques et compromis
+## 6. Choix techniques et compromis
 
 Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **ce que nous avons accepté en échange**.
 
-### 5.1 Next.js 16 (App Router), en export statique
+### 6.1 Next.js 16 (App Router), en export statique
 
 **Ce que nous utilisons de Next.js :**
 
@@ -159,8 +187,8 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 | ------------------------------------------- | -------------------------------------------------------------------------- |
 | App Router, `layout.tsx`, `template.tsx`    | Structure des pages, transitions entre pages                               |
 | Server Components                           | Pages et fiches d'œuvre rendues au build, sans JavaScript inutile          |
-| Client Components (`"use client"`)          | Uniquement là où il y a de l'interaction (jeu, livre, billet)              |
-| `output: "export"` + `generateStaticParams` | Tout le site, y compris les 12 fiches d'œuvre, est généré en HTML statique |
+| Client Components (`"use client"`)          | Uniquement là où il y a de l'interaction (jeu, livre, billet, voix)        |
+| `output: "export"` + `generateStaticParams` | Tout le site, y compris les 15 fiches d'œuvre, est généré en HTML statique |
 | `dynamic(..., { ssr: false })`              | La scène 3D et le guichet ne sont chargés que lorsqu'on en a besoin        |
 | `next/font/local`                           | Polices auto-hébergées, préchargées, sans requête vers un service externe  |
 | Metadata API                                | Titres, descriptions, Open Graph, `noindex` sur `/admin`                   |
@@ -170,7 +198,7 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 
 **Compromis accepté :** pas de rendu serveur à la demande ni de routes API. Toute la logique dynamique se fait donc dans le navigateur ou dans la base (Supabase).
 
-### 5.2 Gestion d'état : Zustand (et pas Redux)
+### 6.2 Gestion d'état : Zustand (et pas Redux)
 
 | Critère                    | Zustand                      | Redux Toolkit                           |
 | -------------------------- | ---------------------------- | --------------------------------------- |
@@ -179,24 +207,24 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 | Persistance                | Middleware `persist` intégré | Bibliothèque supplémentaire             |
 | Lecture dans une boucle 3D | `getState()` sans re-rendu   | Moins direct                            |
 
-**Notre usage :** un store unique découpé en **slices** (`sliceTemps`, `sliceSouvenirs`, `sliceGuide`, `slicePreferences`, `sliceJeu`), persisté dans le navigateur, avec **migrations versionnées** (version 8). Ainsi, la progression d'un visiteur n'est jamais perdue quand le format des données évolue.
+**Notre usage :** un store unique découpé en **slices** (`sliceTemps`, `sliceSouvenirs`, `sliceGuide`, `slicePreferences`, `sliceJeu`), persisté dans le navigateur, avec **migrations versionnées** (version 8). La version 2 n'a ajouté **aucun champ sauvegardé** : les champs nouveaux (panneau ouvert, message Bravo, stand en face de l'avatar) sont des états d'affichage non persistés. La progression des visiteurs de la version 1 est donc conservée telle quelle.
 
-**Point clé pour la 3D :** la boucle de rendu (`useFrame`, 60 images par seconde) lit l'état avec des refs et `getState()`, sans provoquer de re-rendu React à chaque image.
+**Point clé pour la 3D :** la boucle de rendu (`useFrame`, 60 images par seconde) lit l'état avec des refs et `getState()`, sans provoquer de re-rendu React à chaque image. Le stand « en face » de l'avatar n'est écrit dans le store que lorsqu'il change, avec un seuil d'entrée et un seuil de sortie pour éviter tout clignotement.
 
 **Compromis accepté :** moins d'outillage de débogage que Redux, ce qui est acceptable à cette échelle.
 
-### 5.3 Style : Tailwind CSS v4 et design tokens
+### 6.3 Style : Tailwind CSS v4 et design tokens
 
-- **Tokens** dans `src/styles/tokens.css` (bloc `@theme`) : couleurs (sable, dune, or, cuir, nuit, couleurs des salles), polices, rayons. Toute la charte vient de là.
+- **Tokens** dans `src/styles/tokens.css` (bloc `@theme`) : couleurs (sable, dune, or, cuir, nuit, couleurs des 6 salles), polices, rayons. Toute la charte vient de là.
 - **Utilitaires maison** (`@utility vitre`) pour l'effet de verre dépoli cohérent sur tout le site.
-- **Container queries** : les composants s'adaptent à la place dont **ils** disposent, pas seulement à la taille de l'écran (par exemple les libellés de la frise).
-- **CSS global préfixé** pour les objets complexes en CSS 3D (`livre-*`, `billet-*`, `guichet-*`).
+- **Container queries** : les composants s'adaptent à la place dont **ils** disposent, pas seulement à la taille de l'écran.
+- **CSS global préfixé** pour les objets complexes en CSS 3D (`livre-*`, `billet-*`, `guichet-*`, `mascotte-*`).
 
 **Pourquoi :** rapidité d'écriture, cohérence garantie par les tokens, aucun CSS inutilisé envoyé au navigateur.
 
 **Compromis découvert et documenté :** la règle Turbopack qui applique Tailwind à tous les `.css` empêche l'usage des CSS Modules. Nous l'avons identifié, contourné (CSS global préfixé) et inscrit dans les règles du projet.
 
-### 5.4 3D et animation
+### 6.4 3D, animation et son
 
 | Besoin                                         | Technologie                           | Pourquoi ce choix                                                                                     |
 | ---------------------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
@@ -205,25 +233,27 @@ Chaque choix est présenté avec **ce que nous utilisons**, **pourquoi**, et **c
 | Animations d'interface                         | `motion` (avec `LazyMotion`)          | Animations fluides, chargées par morceaux                                                             |
 | Confettis de bienvenue                         | `canvas-confetti` (import dynamique)  | Léger, désactivé en mouvement réduit                                                                  |
 | Enseignes et années dans la scène              | Textures canvas                       | Texte net dans la 3D sans police 3D ni DOM supplémentaire                                             |
-| Voix des guides, lecture                       | Web Speech API                        | Natif du navigateur, aucun fichier audio                                                              |
-| Ambiance sonore                                | Web Audio API (vent procédural)       | Aucun fichier son à télécharger                                                                       |
+| Audioguide, lecture, voix de la mascotte       | Web Speech API, module `lib/voix.ts`  | Natif du navigateur, aucun fichier audio ; une seule voix à la fois, texte découpé en phrases         |
+| Ambiance sonore                                | Web Audio API (vent procédural)       | Aucun fichier son ; le vent baisse automatiquement pendant la lecture                                 |
 
-**Règles appliquées :** three.js n'est chargé que sur `/musee`, après le premier affichage. Seules les propriétés `transform` et `opacity` sont animées (accélération GPU). Avec `prefers-reduced-motion`, toutes les animations sont coupées ou remplacées par un simple fondu.
+**Le module de voix (V2) :** toutes les lectures passent par `lib/voix.ts` : choix d'une voix française, file d'attente, lecture phrase par phrase (Chrome coupe les lectures longues après une quinzaine de secondes), pause fiable par reprise au début de la phrase, insertion d'un message après la phrase en cours. L'audioguide ne parle jamais sans un premier clic du visiteur, comme l'exigent les navigateurs.
 
-**Compromis accepté :** la 3D reste la partie la plus lourde du site. C'est pourquoi le mode simple existe et propose tout le contenu sans 3D.
+**Règles appliquées :** three.js n'est chargé que sur `/musee`, après le premier affichage. Seules les propriétés `transform` et `opacity` sont animées. Avec `prefers-reduced-motion`, toutes les animations sont coupées ou remplacées par un simple fondu.
 
-### 5.5 Composants et qualité du code
+**Compromis accepté :** la 3D reste la partie la plus lourde du site. C'est pourquoi le mode simple existe et propose tout le contenu sans 3D, avec son propre lecteur audio.
+
+### 6.5 Composants et qualité du code
 
 - **Radix UI Dialog** pour les fenêtres : piège du focus, retour du focus, fermeture avec Échap et attributs ARIA corrects.
 - **TypeScript strict** : le contrat des données (`Oeuvre`, `Reve`, `Salle`) est typé, et les erreurs de contenu sont détectées au build.
 - **ESLint** (avec frontières entre features), **Prettier** (avec tri des classes Tailwind), **Husky + lint-staged** avant chaque commit.
-- **Une commande de validation** : `npm run validate` enchaîne lint, vérification des types, formatage et build.
+- **Une commande de validation** : `npm run validate` enchaîne lint, vérification des types, formatage et build. Elle a été lancée après chaque commit de la version 2.
 
 ---
 
-## 6. Backend : le musée vivant
+## 7. Backend : le musée vivant
 
-Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
+Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md). La version 2 n'a **pas modifié la base de données**.
 
 ### Pourquoi Supabase
 
@@ -237,8 +267,10 @@ Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
 
 - **Livre d'or partagé** : les mots de tous les visiteurs (prénom, n° de billet, date, mission accomplie).
 - **Temps réel** : un mot signé sur un téléphone apparaît en direct sur les autres écrans.
-- **Compteur** : « N voyageurs ont signé le livre de 2046 ».
+- **Compteur** : le nombre de voyageurs qui ont signé le livre de 2046.
 - **Bureau du conservateur** (`/admin`) : statistiques (signatures par jour, guides préférés, missions accomplies, score moyen) et modération (masquer, afficher, supprimer).
+
+**Accès au Bureau du conservateur :** [`/admin`](https://musee-2046-eight.vercel.app/admin/). La page est protégée par Supabase Auth et les inscriptions sont fermées. Aucun identifiant n'est publié dans ce dépôt : un accès de démonstration est communiqué au jury dans le rendu privé de la Nuit de l'Info.
 
 ### Sécurité
 
@@ -250,20 +282,20 @@ Détails complets dans [`docs/BACKEND.md`](docs/BACKEND.md).
 | Clé publique uniquement         | Aucune clé secrète dans le code ni dans le dépôt (`.env.local` ignoré par Git) |
 | Contraintes SQL                 | Longueur des textes, format du billet et valeurs de guide vérifiés par la base |
 | Trigger anti-spam               | Limite du nombre de signatures par minute et par billet                        |
-| Filtre de bienveillance         | Les mots grossiers sont refusés avant l'envoi                                  |
+| Filtre de bienveillance         | Les mots grossiers sont refusés, et l'erreur est expliquée **avant** l'envoi   |
 | Affichage sûr                   | Aucun HTML injecté : React échappe tous les textes des visiteurs               |
 
 ### Résilience
 
-Si Supabase ne répond pas en moins de 4 secondes, le livre bascule automatiquement en **mode local** (le mot reste sur l'appareil) : la page ne casse jamais. La bibliothèque Supabase (environ 50 Ko compressés) n'est chargée que sur `/reves` et `/admin`.
+Si Supabase ne répond pas en moins de 4 secondes, le livre bascule automatiquement en **mode local** (le mot reste sur l'appareil) et la mascotte l'explique au visiteur : la page ne casse jamais. La bibliothèque Supabase (environ 50 Ko compressés) n'est chargée que sur `/reves` et `/admin`.
 
 ---
 
-## 7. Qualité : performance, accessibilité, mobile, SEO
+## 8. Qualité : performance, accessibilité, mobile, SEO
 
-### 7.1 Résultats mesurés
+### 8.1 Résultats mesurés
 
-Mesures réalisées avec **PageSpeed Insights** (Lighthouse exécuté sur les serveurs de Google) sur la version en ligne.
+Mesures réalisées avec **PageSpeed Insights** (Lighthouse exécuté sur les serveurs de Google) sur la version en ligne. Les nouveautés de la version 2 (audioguide, mascotte) n'ajoutent aucune dépendance ni aucun fichier audio.
 
 | Page                           | Appareil            | Performance | Accessibilité | Bonnes pratiques | SEO     |
 | ------------------------------ | ------------------- | ----------- | ------------- | ---------------- | ------- |
@@ -272,9 +304,7 @@ Mesures réalisées avec **PageSpeed Insights** (Lighthouse exécuté sur les se
 | Fiche d'œuvre `/oeuvre/crispr` | Mobile              | **99**      | **100**       | **100**          | **100** |
 | Mode simple `/simple`          | Mobile (Lighthouse) | **99**      | **100**       | **100**          | **100** |
 
-Lors du premier audit, toutes les pages obtenaient déjà 100 en Accessibilité, Bonnes pratiques et SEO. Seule la performance a demandé un travail ciblé, décrit ci-dessous.
-
-### 7.2 Performance : ce que nous avons optimisé
+### 8.2 Performance : ce que nous avons optimisé
 
 | Problème mesuré                                  | Action                                                                     | Résultat                                              |
 | ------------------------------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------- |
@@ -286,38 +316,40 @@ Lors du premier audit, toutes les pages obtenaient déjà 100 en Accessibilité,
 | JavaScript ancien inutile                        | `browserslist` ciblant les navigateurs modernes                            | Code plus léger                                       |
 | Fichiers inutilisés (plus de 9 Mo)               | Supprimés du dépôt                                                         | Déploiement allégé                                    |
 
-### 7.3 Accessibilité
+### 8.3 Accessibilité
 
-- **Mode simple** (`/simple`) : toutes les œuvres en texte, taille de texte réglable (A− / A+), lecture à voix haute, sans 3D.
-- **Clavier** : tout le site se parcourt avec Tab, Entrée, Échap et les flèches. Le focus est toujours visible.
-- **Lecteurs d'écran** : textes alternatifs précis sur chaque image, tableaux équivalents aux graphiques, `aria-live` utilisé seulement lors d'une action (pas d'annonces en continu).
-- **Mouvement réduit** : avec `prefers-reduced-motion`, plus de rotations, d'envols ni de parallaxe.
-- **Contraste** : niveau AA vérifié sur chaque couleur, y compris les 5 couleurs des salles.
+- **Mode simple** (`/simple`) : toutes les œuvres en texte, taille réglable (A− / A+), lecteur « Écouter toute la visite » avec commandes toujours accessibles, sans 3D.
+- **Audioguide avec audiodescription** : chaque œuvre est lue avec la description de son image (« Sur l'image : … »), pour les personnes aveugles ou qui lisent difficilement.
+- **Clavier** : tout le site se parcourt avec Tab, Entrée, Échap et les flèches, y compris les réglages de la mascotte. Le focus est toujours visible.
+- **Lecteurs d'écran** : textes alternatifs précis, `aria-live` utilisé seulement lors d'une action, avec un espacement minimal entre deux annonces et rien au chargement.
+- **Mouvement réduit** : avec `prefers-reduced-motion`, plus de rotations, d'envols, de rebonds ni de parallaxe.
+- **Contraste** : niveau AA vérifié sur chaque couleur, y compris les 6 couleurs des salles.
 - **Cibles tactiles** : au moins 44 px.
-- **Couleur jamais seule** : chaque salle a une couleur, une icône et un nom.
+- **Couleur jamais seule** : chaque salle a une couleur, une icône et un nom ; les états « choisie », « terminée » et « sauvé » sont aussi écrits.
 - **Sans compte** : aucun mot de passe ni formulaire d'inscription pour visiter.
 
-### 7.4 Mobile et responsive
+### 8.4 Mobile et responsive
 
-- Testé de **360 px** (petit téléphone) à **1440 px** (grand écran), en portrait et en paysage, et en zoom 200 %.
+- Testé de **360 px** à **1440 px**, en portrait et en paysage, et en zoom 200 %, avec des captures automatiques à chaque étape de la version 2 (360 × 640, 390 × 844, 768 × 1024, 1024 × 768, 1280 × 800).
+- Sur téléphone, la Mission et les fiches s'ouvrent en feuille depuis le bas : le chemin et l'avatar restent toujours visibles.
 - Commandes tactiles dédiées au jeu (▲ ▼ ◀ ▶) avec arrêt garanti au relâchement du doigt.
 - Densité de pixels limitée à 1,5 et antialiasing coupé dans la scène 3D sur mobile.
 - Vérifié sur un vrai téléphone, sur le site en ligne.
 
-### 7.5 SEO et partage
+### 8.5 SEO et partage
 
 - Titre et description uniques par page, langue déclarée, structure de titres logique.
 - Balises **Open Graph** et **Twitter** avec une image de partage de 1200 × 630 px.
-- Les 12 fiches d'œuvre sont des pages HTML statiques indexables.
+- Les 15 fiches d'œuvre sont des pages HTML statiques indexables.
 - `/admin` est exclu de l'indexation (`noindex`).
 
-### 7.6 Sobriété numérique
+### 8.6 Sobriété numérique
 
-Images en WebP, 3D chargée seulement là où elle sert, aucune police ni aucun son téléchargés depuis un service tiers, bibliothèque Supabase chargée sur deux pages seulement, et site statique servi par un CDN.
+Images en WebP, 3D chargée seulement là où elle sert, voix et sons générés par le navigateur (aucun fichier audio), aucune police téléchargée depuis un service tiers, bibliothèque Supabase chargée sur deux pages seulement, et site statique servi par un CDN.
 
 ---
 
-## 8. Outils de mesure utilisés
+## 9. Outils de mesure utilisés
 
 | Outil                                           | Ce que nous avons vérifié                                                                            |
 | ----------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -326,33 +358,57 @@ Images en WebP, 3D chargée seulement là où elle sert, aucune police ni aucun 
 | Chrome DevTools, mode appareil                  | Rendu de 360 à 1440 px, portrait et paysage                                                          |
 | Chrome DevTools, onglet Network                 | Poids des pages, réseau lent (Slow 4G), mode hors ligne                                              |
 | Chrome DevTools, onglet Rendering               | Émulation de `prefers-reduced-motion`, polices réellement utilisées                                  |
+| Chrome sans interface (scripts de test)         | Captures à plusieurs tailles, mesure des chevauchements, ordre des appels de la synthèse vocale      |
 | [opengraph.xyz](https://www.opengraph.xyz)      | Aperçu du lien partagé sur les réseaux sociaux                                                       |
 | Navigation au clavier seul                      | Parcours complet sans souris                                                                         |
-| Téléphone réel                                  | Parcours complet sur le site en ligne                                                                |
+| Téléphone réel                                  | Parcours complet sur le site en ligne, avec le son                                                   |
 | `npm run validate`                              | Lint, types, formatage et build à chaque modification                                                |
 
 ---
 
-## 9. Contenu et sources
+## 10. Contenu et sources
 
-Les œuvres du **passé** sont **réelles, datées et sourcées** (lien Wikipédia dans chaque fiche). Les œuvres du **futur** sont **imaginées** et présentées comme des « souvenirs du futur ».
+Les œuvres du **passé** sont **réelles, datées et sourcées** (lien vers la source dans chaque fiche). Les œuvres du **futur** sont **imaginées** et présentées comme des « souvenirs du futur ». Aucun fait non vérifié n'a été écrit : quand deux sources se contredisaient (une date, un chiffre), la donnée a été retirée.
 
-| Œuvre                         | Année     | Image                                                                   | Crédit                                                |
-| ----------------------------- | --------- | ----------------------------------------------------------------------- | ----------------------------------------------------- |
-| Le smartphone tactile         | 2007      | Le premier iPhone à Macworld 2007                                       | ArnoldReinhold, Wikimedia Commons, CC BY-SA 4.0       |
-| La Grande Muraille verte      | 2007      | Vue aérienne du Sahel                                                   | Agenzia Dire, Wikimedia Commons, CC BY-SA 4.0         |
-| L'école gratuite en ligne     | 2008      | Illustration                                                            | Illustration originale, Khaïma 2046                   |
-| Les ciseaux génétiques CRISPR | 2012      | Protéine Cas9 (PDB 4un3)                                                | David Goodsell, Wikimedia Commons, CC BY 3.0          |
-| Les ondes gravitationnelles   | 2015      | Observatoire LIGO de Livingston                                         | Caltech/MIT/LIGO Laboratory, domaine public           |
-| Les vaccins à ARN messager    | 2020      | Flacon et seringue de la première vaccination (Science Museum, Londres) | The wub, Wikimedia Commons, CC BY-SA 4.0              |
-| Le télescope James Webb       | 2021      | Vue d'artiste                                                           | NASA, domaine public                                  |
-| Les 5 œuvres du futur         | 2031–2045 | Illustrations                                                           | Générées par IA ou originales, signalées comme telles |
+| N°   | Œuvre                             | Année     | Salle               | Image                                                                   | Crédit                                                |
+| ---- | --------------------------------- | --------- | ------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------- |
+| 1    | Le smartphone tactile             | 2007      | IA & Numérique      | Le premier iPhone à Macworld 2007                                       | ArnoldReinhold, Wikimedia Commons, CC BY-SA 4.0       |
+| 2    | La Grande Muraille verte          | 2007      | Environnement       | Vue aérienne du Sahel                                                   | Agenzia Dire, Wikimedia Commons, CC BY-SA 4.0         |
+| 13   | M-Pesa, l'argent par SMS          | 2007      | Aventures humaines  | Un agent M-Pesa à Nairobi                                               | Fiona Graham, Wikimedia Commons, CC BY-SA 2.0         |
+| 3    | L'école gratuite en ligne         | 2008      | Éducation & Société | Illustration                                                            | Illustration originale, Khaïma 2046                   |
+| 4    | Les ciseaux génétiques CRISPR     | 2012      | Santé               | Protéine Cas9 (PDB 4un3)                                                | David Goodsell, Wikimedia Commons, CC BY 3.0          |
+| 5    | Les ondes gravitationnelles       | 2015      | Espace              | Observatoire LIGO de Livingston                                         | Caltech/MIT/LIGO Laboratory, domaine public           |
+| 14   | Solar Impulse 2, le tour du monde | 2016      | Aventures humaines  | L'avion HB-SIB pendant son escale à Hawaï                               | Anthony Quintano, Wikimedia Commons, CC BY 2.0        |
+| 15   | La première image d'un trou noir  | 2019      | Aventures humaines  | M87*, Event Horizon Telescope                                           | EHT Collaboration, ESO, CC BY 4.0                     |
+| 6    | Les vaccins à ARN messager        | 2020      | Santé               | Flacon et seringue de la première vaccination (Science Museum, Londres) | The wub, Wikimedia Commons, CC BY-SA 4.0              |
+| 7    | Le télescope James Webb           | 2021      | Espace              | Vue d'artiste                                                           | NASA, domaine public                                  |
+| 8–12 | Les 5 œuvres du futur             | 2031–2045 | 4 salles            | Illustrations                                                           | Générées par IA ou originales, signalées comme telles |
 
-Les images sous licence CC BY-SA ont été redimensionnées et converties, comme indiqué dans leur crédit.
+Les numéros sont des **numéros d'inventaire**, comme dans un vrai musée : les œuvres arrivées en version 2 portent les numéros 13 à 15, et la navigation « œuvre précédente / suivante » suit l'ordre des années. Les images ont été redimensionnées et converties en WebP, comme indiqué dans leur crédit sur le site.
+
+**Sources des nouvelles œuvres :** [Wikipédia, M-Pesa](https://fr.wikipedia.org/wiki/M-Pesa) · [Wikipédia, Solar Impulse](https://fr.wikipedia.org/wiki/Solar_Impulse) · [ESO, communiqué eso1907](https://www.eso.org/public/news/eso1907/) · [Wikipédia, Event Horizon Telescope](https://fr.wikipedia.org/wiki/Event_Horizon_Telescope).
 
 ---
 
-## 10. Lancer le projet
+## 11. Défi secondaire : la mascotte d'interface
+
+Défi « Faire revenir une mascotte d'antan », proposé par le **CESI Arras**. Documentation complète et test en 2 minutes : [`docs/DEFI-MASCOTTE.md`](docs/DEFI-MASCOTTE.md).
+
+**L'idée :** pas de personnage collé dans un coin. La mascotte est **le guide que le visiteur a choisi** (Mariem, Cheikh Ahmed ou Nour ; Nour par défaut en visite libre), qui garde son portrait et son ton : Cheikh Ahmed parle comme un conteur, Mariem est précise et tournée vers le futur, Nour fait des phrases courtes et joueuses. Aucun personnage protégé n'est repris.
+
+| Exigence du défi            | Ce que fait Khaïma 2046                                                                                                                               |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Intégration originale       | Le guide choisi, avec micro-interactions sobres (rebond quand il parle, clignement), désactivées en mouvement réduit                                  |
+| Réactivité au contexte      | Arrivée sur une page clé, objectif réussi (après le Bravo, jamais en même temps), inactivité, erreur au livre d'or, allers-retours sans nouveau stand |
+| Aide réellement utile       | « Me montrer le chemin » emmène au prochain objectif avec une flèche ; le livre d'or prévient l'erreur avant l'envoi                                  |
+| Contrôle laissé au visiteur | Réduire, Faire taire, niveaux Discrète / Normale / Bavarde, mode insistant (façon Clippy) pour comparer ; choix mémorisé dans `localStorage`          |
+| Accessibilité               | Tout au clavier, compréhensible sans le son, annonces espacées, `prefers-reduced-motion` respecté                                                     |
+
+La mascotte ne parle à voix haute que si le visiteur a activé l'audioguide, et sa phrase passe toujours après la phrase en cours.
+
+---
+
+## 12. Lancer le projet
 
 **Prérequis :** Node.js 20 ou plus récent.
 
@@ -382,23 +438,26 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=<clé publique>
 
 ---
 
-## 11. Limites connues et pistes
+## 13. Limites connues et pistes
 
 **Limites assumées :**
 
 - Le score, le rang et la mention « mission accomplie » sont calculés dans le navigateur : ils ne sont pas vérifiés par le serveur. C'est acceptable pour un musée, et la modération permet de masquer tout abus.
 - La scène 3D reste exigeante pour les appareils très anciens : le mode simple est là pour eux.
+- La voix dépend des voix installées sur l'appareil : elle peut varier d'un navigateur à l'autre.
+- Quand plusieurs stands partagent la même année, l'audioguide lit celui qui est le plus en face de l'avatar ; un clic permet de choisir.
 - Le site est en français uniquement.
 
 **Pistes :**
 
 - Versions en arabe (hassaniya), pulaar, soninké et wolof.
-- Audiodescription complète des œuvres.
-- Expositions éphémères proposées et votées par les visiteurs.
+- Exposition éphémère : les meilleures idées du livre d'or, choisies par le conservateur, deviennent un stand du musée.
+- Contrôle de cohérence du compteur du livre d'or (doublons, décision tracée du conservateur).
+- Une œuvre du futur pour la salle Espace, et des illustrations pour les nouvelles œuvres.
 
 ---
 
-## 12. Équipe et licence
+## 14. Équipe, méthode et licence
 
 <img src="docs/assets/nebrase.png" alt="Logo de l'équipe Nebrase : une lanterne dorée qui éclaire la nuit, reliée à des circuits" width="96" align="left" />
 
@@ -408,11 +467,11 @@ Conception, développement, contenu.
 
 <br clear="left" />
 
-**Méthode :** travail itératif par sprints, une branche Git par fonctionnalité, validation automatique avant chaque fusion. Le développement a été assisté par des outils d'IA (Claude Code), utilisés sous notre direction : chaque plan a été relu, chaque fonctionnalité testée par l'équipe.
+**Méthode :** travail itératif par étapes, une branche Git par fonctionnalité (`fix/ux-mobile`, `feat/salle-aventures`, `feat/audioguide`, `feat/audioguide-simple`, `feat/mascotte`, `fix/stands-allumes`), plan relu avant chaque étape, validation automatique et tests manuels avant chaque fusion (`--no-ff`), version 1 protégée par le tag `v1.0.0`. Le développement a été assisté par des outils d'IA (Claude Code), utilisés sous notre direction : chaque plan a été relu, chaque fait vérifié dans sa source, chaque fonctionnalité testée par l'équipe.
 
-**Bande-annonce :** [vidéo sur YouTube](https://www.youtube.com/watch?v=D5BWiWJ1ntU), chaîne [Khaïma 2046](https://www.youtube.com/channel/UCgPSP6rp_65wpqFHZlGAWMQ). Voix off générée avec Piper TTS (voix `fr-siwis-medium`, CC BY 4.0).
+**Bande-annonce :** [vidéo sur YouTube](https://www.youtube.com/watch?v=6SL1KhqpsaY), chaîne [Khaïma 2046](https://www.youtube.com/channel/UCgPSP6rp_65wpqFHZlGAWMQ). Voix off générée avec Piper TTS (voix `fr-siwis-medium`, CC BY 4.0).
 
-**Licence :** le code est publié sous licence [MIT](LICENSE). Les images restent sous la licence de leurs auteurs (voir la section 9).
+**Licence :** le code est publié sous licence [MIT](LICENSE). Les images restent sous la licence de leurs auteurs (voir la section 10).
 
 <div align="center">
 
