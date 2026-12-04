@@ -118,6 +118,11 @@ export function effacerMessage() {
   notifier();
 }
 
+/** Livre d'or : le visiteur corrige son mot, l'explication de l'erreur n'a plus lieu d'être */
+export function effacerErreurMascotte() {
+  if (message && CATEGORIES[message.situation] === "erreur") effacerMessage();
+}
+
 const bravoAffiche = () => useMusee.getState().bravo !== null;
 
 /**

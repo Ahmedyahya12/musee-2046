@@ -39,3 +39,9 @@ export function paginer<T>(liste: T[], parPage = MESSAGES_PAR_PAGE): T[][] {
   for (let i = 0; i < liste.length; i += parPage) pages.push(liste.slice(i, i + parPage));
   return pages.length ? pages : [[]];
 }
+
+/** « 1 caractère », « 3 caractères » */
+export const caracteres = (n: number) => `${n} caractère${n > 1 ? "s" : ""}`;
+
+/** Longueur d'un mot telle que la compte la signature (espaces resserrés, caractères composés) */
+export const longueurMot = (texte: string) => Array.from(texte.trim().replace(/\s+/g, " ")).length;

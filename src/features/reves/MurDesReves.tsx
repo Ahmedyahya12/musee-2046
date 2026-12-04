@@ -9,7 +9,7 @@ import { DesertVivant } from "@/components/decor/DesertVivant";
 import exemples from "@/data/reves-exemples.json";
 import textes from "@/data/livre-or.json";
 import { ANNEE_FIN, ROUTES } from "@/lib/constantes";
-import { Mascotte } from "@/features/mascotte";
+import { Mascotte, signalerMascotte } from "@/features/mascotte";
 import { FUTUR } from "@/lib/oeuvres";
 import { rangPour } from "@/lib/rang";
 import { useMusee } from "@/store";
@@ -99,7 +99,11 @@ export function MurDesReves() {
   const partager = (mot: NouveauMot, date: string | undefined) => {
     void livre.partager(mot, date).then((resultat) => {
       if (resultat.ok) setStatut(`${textes.statut} Il est partagé avec tous les visiteurs.`);
-      else setStatut(`${textes.statut} Il reste sur cet appareil : ${resultat.message}`);
+      else {
+        setStatut(`${textes.statut} Il reste sur cet appareil : ${resultat.message}`);
+        // Défi mascotte : elle rassure (affiché sans annonce : le role="status" ci-dessous l'annonce déjà)
+        signalerMascotte("livreHorsLigne", {}, { annoncer: false });
+      }
     });
   };
 
