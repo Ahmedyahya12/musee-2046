@@ -169,11 +169,12 @@ export function ScenarioGardien() {
             gauche={{ libelle: textes.scenario.affiche, valeur: ANALYSE_DEMO.copies }}
             droite={{ libelle: textes.scenario.corrige, valeur: corrige }}
           />
-          <CielGardien copies={COPIES_DEMO} analyse={ANALYSE_DEMO} acceptes={acceptes} />
           <ListeDoublons
             analyse={ANALYSE_DEMO}
             decision={(cle) => <Decision doublon={cle} corrige={corrige} onDecide={setStatut} />}
           />
+
+          <CielGardien copies={COPIES_DEMO} analyse={ANALYSE_DEMO} acceptes={acceptes} />
 
           <section aria-labelledby="registre-historique" className="flex flex-col gap-2">
             <h4 id="registre-historique" className={CLASSES_TITRE_SECTION}>
