@@ -22,8 +22,8 @@ type Props = {
   teinteImage: Color;
   /** US-3.2 : souvenir du futur non sauvé → semi-transparent */
   efface?: boolean;
-  /** J2 (Sprint 10) : un autre pavillon est choisi → stand atténué */
-  attenue?: boolean;
+  /** Stand de la salle choisie : dalle au sol plus vive (mise en valeur, sans éteindre les autres) */
+  enValeur?: boolean;
   /** J2 : stand du pavillon choisi → arche « Pavillon … » (texte), sinon null */
   arche?: string | null;
   /** Mouvement réduit : les formes ne tournent pas */
@@ -34,7 +34,9 @@ type Props = {
 const HAUTEUR_SOCLE = 1.1;
 const EPAISSEUR_PLATEAU = 0.08;
 const OPACITE_EFFACEE = 0.5;
-const OPACITE_ATTENUEE = 0.3;
+/** Dalle au sol : normale, ou plus vive pour la salle choisie (léger halo) */
+const OPACITE_DALLE = 0.55;
+const OPACITE_DALLE_EN_VALEUR = 0.85;
 /** U3 : rotation lente des formes (radians par seconde) */
 const VITESSE_ROTATION = 0.35;
 const LARGEUR_PLAQUE = 0.86;
@@ -56,7 +58,7 @@ export function Oeuvre({
   couleursEnseigne,
   teinteImage,
   efface = false,
-  attenue = false,
+  enValeur = false,
   arche = null,
   reduit,
   onChoisir,
@@ -103,13 +105,14 @@ export function Oeuvre({
       // Dalle et enseigne (userData.fixe) gardent leur propre transparence
       if (!(objet instanceof Mesh) || objet.userData.fixe) return;
       const materiau = objet.material as Material;
-      const transparent = efface || attenue;
+      // Seul le futur non sauvé est transparent : le passé reste allumé, quelle que soit la salle choisie
+      const transparent = efface;
       materiau.transparent = transparent;
-      materiau.opacity = attenue ? OPACITE_ATTENUEE : efface ? OPACITE_EFFACEE : 1;
+      materiau.opacity = efface ? OPACITE_EFFACEE : 1;
       materiau.depthWrite = !transparent;
       materiau.needsUpdate = true;
     });
-  }, [efface, attenue, plaque]);
+  }, [efface, plaque]);
 
   // U3 : rotation lente (aucune si mouvement réduit). Mutation directe : aucun re-rendu React.
   useFrame((_, delta) => {
@@ -157,7 +160,7 @@ export function Oeuvre({
         <meshBasicMaterial
           color={couleurSalle}
           transparent
-          opacity={attenue ? 0.2 : 0.55}
+          opacity={enValeur ? OPACITE_DALLE_EN_VALEUR : OPACITE_DALLE}
           depthWrite={false}
           toneMapped={false}
         />
@@ -167,12 +170,7 @@ export function Oeuvre({
         <Billboard position-y={HAUTEUR_ENSEIGNE}>
           <mesh userData={{ fixe: true }}>
             <planeGeometry args={[LARGEUR_ENSEIGNE, LARGEUR_ENSEIGNE / RATIO_ENSEIGNE]} />
-            <meshBasicMaterial
-              map={enseigne.texture}
-              transparent
-              opacity={attenue ? 0.4 : 1}
-              toneMapped={false}
-            />
+            <meshBasicMaterial map={enseigne.texture} transparent toneMapped={false} />
           </mesh>
         </Billboard>
       ) : null}
