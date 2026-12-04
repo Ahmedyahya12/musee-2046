@@ -9,7 +9,7 @@ import type { Salle } from "@/lib/types";
 import { prenomAffiche } from "@/lib/visiteur";
 import { useMusee, type EtatMusee } from "@/store";
 
-/** La bulle ne change pas plus d'une fois toutes les 3 s (pas de clignotement ni de spam aria-live) */
+/** La bulle ne change pas plus d'une fois toutes les 3 s (pas de clignotement) ; annonces : features/mascotte */
 const INTERVALLE_MS = 3000;
 /** « Salle … complétée ! » reste 6 s, puis la bulle reprend les conseils (Porte, souvenirs, livre) */
 const DUREE_FELICITATIONS_MS = 6000;
@@ -123,8 +123,9 @@ function versChemin(valeur: string): Chemin | null {
 /**
  * J3 : le guide en coin (bas à gauche, au-dessus de la barre) : portrait (72 px, 48 px sur mobile)
  * et bulle courte selon la situation, jamais coupée. Défi mascotte : affiché par features/mascotte
- * (réglages, Réduire, Faire taire), aussi en visite libre (Nour). Annoncée (aria-live polite) seulement quand
- * le message change, et au plus une fois toutes les 3 s.
+ * (réglages, Réduire, Faire taire), aussi en visite libre (Nour).
+ * Annoncée par la mascotte (une seule région aria-live polite) seulement quand le message change,
+ * au plus une fois toutes les 5 s.
  */
 export function GuideCoin() {
   const billet = useMusee((s) => s.billet);
@@ -178,6 +179,7 @@ export function GuideCoin() {
       disposition="coin"
       contexte="musee"
       chemin={chemin}
+      messageAnnonce={long.replace("¤", prenom)}
       classeBulle="jeu-bulle"
       message={
         court === long ? (

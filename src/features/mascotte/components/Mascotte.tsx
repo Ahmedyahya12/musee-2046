@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { IconeFleche, PortraitGuide } from "@/components/ui";
 import { useMusee } from "@/store";
+import { useAnnonceLimitee } from "../lib/annonce";
 import { texteChemin, type Chemin } from "../lib/chemin";
 import { nomMascotte, useMascotte } from "../lib/guide";
 import { direInsistant, effacerMessage, INSISTANT_MS, phrase, signaler, useParole } from "../lib/parole";
@@ -68,6 +69,8 @@ type Props = {
   contexte: Contexte;
   /** Musée : le conseil permanent de la bulle (sinon : le message d'arrivée de la page) */
   message?: ReactNode;
+  /** Musée : le même conseil en texte, annoncé quand il change (au plus une fois toutes les 5 s) */
+  messageAnnonce?: string;
   /** Musée : la prochaine étape de la mission (« Me montrer le chemin ») */
   chemin?: Chemin | null;
   /** /reves : le message d'arrivée est masqué sur un écran bas (la place va au livre) */
@@ -90,6 +93,7 @@ export function Mascotte({
   disposition,
   contexte,
   message,
+  messageAnnonce,
   chemin = null,
   fondMasqueSiBas = false,
   aide,
@@ -102,6 +106,23 @@ export function Mascotte({
   const bravo = useMusee((s) => (contexte === "musee" ? (s.bravo?.n ?? 0) : 0));
   const [reglagesOuverts, setReglagesOuverts] = useState(false);
   const portrait = useRef<HTMLButtonElement>(null);
+
+  // Une seule région aria-live (polite) : les messages de la mascotte et, dans le musée, le conseil
+  // quand il change. Rien au chargement, au plus une annonce toutes les 5 s, rien si elle est réduite
+  // ou muette (le visiteur l'a fait taire). Les arrivées sur une page ne sont jamais annoncées.
+  const ecoute = !muette && (!reduite || insistant);
+  // Pendant un Bravo, rien : il a sa propre annonce (un seul message à la fois)
+  const aAnnoncer =
+    !ecoute || bravo
+      ? null
+      : parole
+        ? parole.annoncer
+          ? parole.texte
+          : null
+        : niveau === "discrete"
+          ? null
+          : (messageAnnonce ?? null);
+  const annonce = useAnnonceLimitee(aAnnoncer, parole?.n ?? "fond");
 
   // Mode insistant : une phrase toutes les 10 s, tant qu'il est coché (jamais réactivé tout seul)
   useEffect(() => {
@@ -257,20 +278,28 @@ export function Mascotte({
         ) : null}
         {/* Mobile, dans le musée : le conseil permanent laisse la place au bouton du chemin (qui le dit) */}
         {texte ? (
-          <p
-            aria-live="polite"
-            className={fondSeul && boutonChemin && disposition === "coin" ? "max-sm:hidden" : ""}
-          >
-            {texte}
-          </p>
+          <p className={fondSeul && boutonChemin && disposition === "coin" ? "max-sm:hidden" : ""}>{texte}</p>
         ) : null}
         {aides}
       </div>
     ) : null;
 
-  const reglages = <ReglagesMascotte ouvert={reglagesOuverts} onChange={setReglagesOuverts} nom={nom} />;
+  // Fermeture (Échap, ✕, Réduire, Faire taire) : le focus revient au portrait. Radix le rend à
+  // l'élément d'origine… après son propre délai : on passe juste après lui (le portrait est toujours là).
+  const changerReglagesOuverts = (ouvert: boolean) => {
+    setReglagesOuverts(ouvert);
+    if (!ouvert) setTimeout(() => portrait.current?.focus(), 50);
+  };
+  const reglages = <ReglagesMascotte ouvert={reglagesOuverts} onChange={changerReglagesOuverts} nom={nom} />;
 
-  const suivi = contexte === "musee" ? <SuiviMusee prochaine={() => texteDuChemin} /> : null;
+  const suivi = (
+    <>
+      {contexte === "musee" ? <SuiviMusee prochaine={() => texteDuChemin} /> : null}
+      <p aria-live="polite" className="sr-only">
+        {annonce ? `${nom} : ${annonce}` : ""}
+      </p>
+    </>
+  );
 
   if (disposition === "coin") {
     return (
