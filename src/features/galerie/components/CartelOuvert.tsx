@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ROUTES } from "@/lib/constantes";
 import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
+import { useMusee } from "@/store";
 import { adjacente, allerA } from "../lib/navigation";
 
 type Props = {
@@ -25,6 +26,8 @@ const domaine = (url: string) => {
 export function CartelOuvert({ oeuvre, ouvert, onChange }: Props) {
   const precedente = adjacente(oeuvre.id, -1);
   const suivante = adjacente(oeuvre.id, 1);
+  // Un souvenir du futur est sauvé dès que sa fiche s'ouvre (lib/navigation.ts) : la fiche le dit
+  const sauve = useMusee((s) => s.souvenirsSauves.includes(oeuvre.id));
 
   const rubriques = [
     { titre: "Qui ?", texte: oeuvre.qui },
@@ -40,7 +43,9 @@ export function CartelOuvert({ oeuvre, ouvert, onChange }: Props) {
             {numero(oeuvre.numero)} · {oeuvre.annee} · Salle {SALLES[oeuvre.salle].nom}
           </p>
           {oeuvre.futur ? (
-            <p className="rounded-bouton bg-brume/30 px-3 py-1 text-sm font-medium">Souvenir du futur</p>
+            <p className="rounded-bouton bg-brume/30 px-3 py-1 text-sm font-medium">
+              {sauve ? "Souvenir sauvé !" : "Souvenir du futur"}
+            </p>
           ) : null}
           <span className="flex-1" />
           {/* US-3.6 : la key coupe la lecture au changement d'œuvre ; la fermeture démonte le Dialog */}

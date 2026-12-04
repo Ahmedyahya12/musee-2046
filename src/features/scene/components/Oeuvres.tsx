@@ -21,7 +21,7 @@ const BLANC = new Color(1, 1, 1);
  */
 export function Oeuvres({ couleurs }: { couleurs: CouleursScene }) {
   const sauves = useMusee((s) => s.souvenirsSauves);
-  // J2 (mode jeu) : pavillon choisi → arches devant ses stands, les autres atténués
+  // J2 (mode jeu) : pavillon choisi → arches et dalles plus vives devant ses stands ; les autres restent allumés
   const pavillon = useMusee((s) => (MODE_NAVIGATION === "jeu" ? s.pavillon : null));
   const salleChoisie = pavillon && pavillon !== "libre" ? pavillon : null;
   const reduit = usePrefereMoinsDeMouvement();
@@ -58,7 +58,7 @@ export function Oeuvres({ couleurs }: { couleurs: CouleursScene }) {
             }}
             teinteImage={efface ? gris : BLANC}
             efface={efface}
-            attenue={salleChoisie !== null && p.oeuvre.salle !== salleChoisie}
+            enValeur={p.oeuvre.salle === salleChoisie}
             arche={p.oeuvre.salle === salleChoisie ? `Salle ${SALLES[p.oeuvre.salle].nom}` : null}
             reduit={reduit}
             onChoisir={choisir}
