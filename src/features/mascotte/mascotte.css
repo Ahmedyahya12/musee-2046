@@ -1,0 +1,10 @@
+/*
+ * Mascotte (défi « Faire revenir une mascotte d'antan ») : CSS GLOBAL de la feature, classes
+ * préfixées « mascotte- » (pas de CSS module, voir CLAUDE.md). Aucune animation en mouvement réduit.
+ */
+
+/* Muette : portrait atténué (le badge « bulle barrée » le dit aussi, pas seulement la couleur) */
+.mascotte-portrait[data-muette="oui"] > span:first-child {
+  filter: grayscale(0.7);
+  opacity: 0.75;
+}

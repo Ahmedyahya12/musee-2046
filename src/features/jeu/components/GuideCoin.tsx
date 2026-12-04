@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PortraitGuide } from "@/components/ui";
+import { Mascotte } from "@/features/mascotte";
 import { ANNEE_FIN, ANNEE_PORTE } from "@/lib/constantes";
 import { FUTUR, OEUVRES } from "@/lib/oeuvres";
 import { SALLES } from "@/lib/salles";
@@ -73,12 +73,12 @@ function situation(s: EtatMusee, apresFelicitations = false): string {
 }
 
 /**
- * J3 : le guide en coin (bas à gauche, au-dessus de la barre) : portrait (72 px, 56 px sur mobile)
- * et bulle courte selon la situation, jamais coupée. Annoncée (aria-live polite) seulement quand
+ * J3 : le guide en coin (bas à gauche, au-dessus de la barre) : portrait (72 px, 48 px sur mobile)
+ * et bulle courte selon la situation, jamais coupée. Défi mascotte : affiché par features/mascotte
+ * (réglages, Réduire, Faire taire), aussi en visite libre (Nour). Annoncée (aria-live polite) seulement quand
  * le message change, et au plus une fois toutes les 3 s.
  */
 export function GuideCoin() {
-  const guide = useMusee((s) => s.guide);
   const billet = useMusee((s) => s.billet);
   // Félicitations « Salle … complétée ! » : affichées 6 s, puis retour aux conseils normaux
   const avecFelicitations = useMusee((s) => situation(s));
@@ -107,7 +107,6 @@ export function GuideCoin() {
     return () => clearTimeout(minuterie);
   }, [voulu, affiche]);
 
-  if (!guide || guide === "libre") return null;
   // « court|long » : version courte sur mobile, longue ailleurs (jamais coupée)
   const [court, long = court] = affiche.split("|");
   const prenom = prenomAffiche(billet);
@@ -123,22 +122,21 @@ export function GuideCoin() {
       texte
     );
 
+  // Défi mascotte : le guide choisi (Nour en visite libre) devient la mascotte, avec ses réglages
   return (
-    <div className="flex max-w-44 flex-col items-start gap-1.5 sm:max-w-72">
-      <p
-        aria-live="polite"
-        className="jeu-bulle bg-sable-clair text-encre border-ligne shadow-vitre-sm rounded-vitre pointer-events-auto border px-2.5 py-1.5 text-sm leading-snug font-medium"
-      >
-        {court === long ? (
+    <Mascotte
+      disposition="coin"
+      classeBulle="jeu-bulle"
+      message={
+        court === long ? (
           avecPrenom(affiche)
         ) : (
           <>
             <span className="sm:hidden">{avecPrenom(court)}</span>
             <span className="hidden sm:inline">{avecPrenom(long)}</span>
           </>
-        )}
-      </p>
-      <PortraitGuide guide={guide} className="size-14 flex-none sm:size-[72px]" />
-    </div>
+        )
+      }
+    />
   );
 }

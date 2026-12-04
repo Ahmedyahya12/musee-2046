@@ -1,0 +1,34 @@
+{
+  "interface": {
+    "reglagesDe": "Réglages de {nom}",
+    "reafficher": "Réafficher {nom}",
+    "reactiver": "Réactiver {nom} (muet)",
+    "reduire": "Réduire",
+    "nomReduire": "Réduire {nom} (il ne reste que son portrait)",
+    "faireTaire": "Faire taire",
+    "nomFaireTaire": "Faire taire {nom} (plus aucune bulle ni voix)",
+    "titreReglages": "{nom}, votre compagnon de visite",
+    "descriptionReglages": "Choisissez combien {nom} vous parle. Ces réglages restent sur cet appareil.",
+    "niveau": "Niveau de parole",
+    "niveaux": {
+      "discrete": {
+        "nom": "Discrète",
+        "aide": "Seulement en cas d'erreur, ou quand vous demandez de l'aide."
+      },
+      "normale": {
+        "nom": "Normale",
+        "aide": "Conseils, arrivées, réussites et aide si vous semblez bloqué."
+      },
+      "bavarde": {
+        "nom": "Bavarde",
+        "aide": "Toutes les situations, plus souvent, et un mot à chaque œuvre."
+      }
+    },
+    "insistant": "Mode insistant (pour rire)",
+    "aideInsistant": "Volontairement envahissant, pour comparer avec le réglage sobre. Il se désactive en un clic et ne revient jamais tout seul.",
+    "actions": "Afficher",
+    "muetActif": "{nom} est muet : cliquez sur son portrait pour le réactiver.",
+    "reduiteActive": "{nom} est réduit : cliquez sur son portrait pour le réafficher.",
+    "voixAudioguide": "Sa voix ne s'entend que si l'audioguide est activé, après la phrase en cours."
+  }
+}
