@@ -467,7 +467,7 @@ Règle d'or : **un seul message à la fois**. Pendant un « Bravo ! » de la mis
 
 Défi « Data Detective : peut-on faire confiance à ce résultat ? », proposé par **BGH Experts & Conseils**.
 
-**Pour aller plus loin :** [documentation complète du défi (`docs/DEFI-DATA-DETECTIVE.md`)](docs/DEFI-DATA-DETECTIVE.md) · [captures](docs/defi-data-detective/)
+**Pour aller plus loin :** [démo vidéo (37 s)](https://youtu.be/enXH1K-24lk) · [rapport du défi (PDF, 3 pages)](docs/defi-data-detective/rapport/rapport-defi-data-detective.pdf) · [documentation complète (`docs/DEFI-DATA-DETECTIVE.md`)](docs/DEFI-DATA-DETECTIVE.md) · [captures](docs/defi-data-detective/)
 
 ### Le résultat choisi
 
