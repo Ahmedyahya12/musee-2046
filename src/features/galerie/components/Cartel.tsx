@@ -1,6 +1,7 @@
 import { Bouton, BoutonEcouter, IconeFermer, IconeSalle, ImageOeuvre, Vitre } from "@/components/ui";
 import { numero, SALLES, texteAudio } from "@/lib/oeuvres";
 import type { Oeuvre } from "@/lib/types";
+import { useMusee } from "@/store";
 import { ID_BOUTON_HISTOIRE } from "../lib/useClavier";
 
 type Props = {
@@ -25,6 +26,8 @@ type Props = {
  * gauche. Trop haute, la fiche défile à l'intérieur.
  */
 export function Cartel({ oeuvre, masque, onLire, onFermer, feuille = false }: Props) {
+  // Un souvenir du futur est sauvé dès que sa fiche s'ouvre (lib/navigation.ts) : la fiche le dit
+  const sauve = useMusee((s) => s.souvenirsSauves.includes(oeuvre.id));
   return (
     <Vitre
       as="section"
@@ -51,7 +54,12 @@ export function Cartel({ oeuvre, masque, onLire, onFermer, feuille = false }: Pr
         <div className="flex min-w-0 flex-col gap-1">
           <p className="font-chiffre text-encre-douce text-sm font-bold">
             {oeuvre.annee}
-            {oeuvre.futur ? <span className="font-texte font-medium"> · Souvenir du futur</span> : null}
+            {oeuvre.futur ? (
+              <span className="font-texte font-medium">
+                {" "}
+                · {sauve ? "Souvenir sauvé !" : "Souvenir du futur"}
+              </span>
+            ) : null}
           </p>
           <h2 id="titre-cartel" className="font-titre text-[24px] leading-tight font-semibold sm:text-[28px]">
             {oeuvre.titre}

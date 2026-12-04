@@ -57,8 +57,19 @@ export function naviguer(sens: 1 | -1): boolean {
   const cible = voisine(sens, etat.cible?.id ?? null, etat.oeuvreOuverte, etat.annee);
   if (!cible) return false;
   etat.viser(cible.id);
-  if (etat.oeuvreOuverte) etat.ouvrir(cible.id);
+  if (etat.oeuvreOuverte) ouvrirFiche(cible.id);
   return true;
+}
+
+/**
+ * Ouvrir la fiche d'un souvenir du futur le sauve, par tous les chemins (clic, Entrée, ← → fiche
+ * ouverte, « précédente / suivante ») : on sauve d'abord, puis on ouvre (même ordre que le clic,
+ * donc un seul Bravo, une seule phrase de la mascotte). Points : une seule fois (clé unique du store).
+ */
+function ouvrirFiche(id: string) {
+  const etat = useMusee.getState();
+  if (trouverOeuvre(id)?.futur && !etat.souvenirsSauves.includes(id)) etat.sauver(id);
+  etat.ouvrir(id);
 }
 
 /**
@@ -69,15 +80,12 @@ export function naviguer(sens: 1 | -1): boolean {
 export function ouvrirAvecSauvegarde(id: string) {
   const etat = useMusee.getState();
   if (etat.etapeGuide !== null) etat.quitterGuide();
-  const oeuvre = trouverOeuvre(id);
-  if (oeuvre?.futur && !etat.souvenirsSauves.includes(id)) etat.sauver(id);
   etat.viser(id);
-  etat.ouvrir(id);
+  ouvrirFiche(id);
 }
 
 /** Vise et ouvre une œuvre (clic sur précédente / suivante dans le cartel ouvert). */
 export function allerA(id: string) {
-  const etat = useMusee.getState();
-  etat.viser(id);
-  etat.ouvrir(id);
+  useMusee.getState().viser(id);
+  ouvrirFiche(id);
 }
